@@ -5,7 +5,9 @@
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const short = (a) => a ? `${a.slice(0, 4)}…${a.slice(-4)}` : '';
-  const tok = (m) => `<a class="mono" href="https://gmgn.ai/sol/token/${esc(m)}" target="_blank" rel="noopener noreferrer">${esc(short(m))}</a>`;
+  let META = {};
+  const tname = (m) => { const e = META[m]; if (!e || !e.name) return ''; return ` <span class="w-tok">${esc(e.name)}${e.symbol && e.symbol !== e.name ? ` (${esc(e.symbol)})` : ''}</span>${e.dex ? ` <span class="w-dex">${esc(e.dex)}</span>` : ''}`; };
+  const tok = (m) => `<a class="mono" href="https://gmgn.ai/sol/token/${esc(m)}" target="_blank" rel="noopener noreferrer">${esc(short(m))}</a>${tname(m)}`;
   const wal = (w) => `<a class="mono" href="https://solscan.io/account/${esc(w)}" target="_blank" rel="noopener noreferrer">${esc(w)}</a>`;
   const who = (l) => (l || []).map((u) => `<a href="https://x.com/${encodeURIComponent(u)}" target="_blank" rel="noopener noreferrer">@${esc(u)}</a>`).join(', ');
   const num = (n) => Number(n).toLocaleString('en-US');
@@ -56,7 +58,7 @@
       ['Public leaderboards are crowded', null, '<p>Wallets ranked on GMGN or Kolscan are copied by thousands of bots. The aim is to find good wallets before they get there.</p>'],
     ].map(([t, v, i], n) => fold(esc(t), v, i, { k: `k${n}` })).join('');
 
-    $('more').innerHTML = fold('Live', `${d.watch.length} wallets`, live, { k: 'live' }) +
+    $('more').innerHTML = fold('Live', `${d.watch.length} wallets`, '<p>The wallets our robot checks every 10 seconds: the ones on top, plus wallets that kept buying tokens just before an influencer named them. Each buy or sell shows here, then is copied on paper.</p>' + live, { k: 'live' }) +
       fold('How the wallets are found', `${d.pipeline.length} steps`, steps, { k: 'how' }) +
       fold('What we found', null, found, { k: 'found' }) +
       fold('What we know', null, know, { k: 'know' });
@@ -66,6 +68,7 @@
     const open = new Set([...document.querySelectorAll('details[open]')].map((x) => x.dataset.k));
     try {
       const d = await (await fetch(`${SRC}?t=${Date.now()}`, { cache: 'no-store' })).json();
+      META = d.meta || {};
       follow(d); more(d);
       document.querySelectorAll('details').forEach((x) => { if (open.has(x.dataset.k)) x.open = true; });
       $('liveLine').textContent = `Live · ${d.watch.length} wallets watched every 10 seconds · updated ${ago(d.generated)} · no real money`;

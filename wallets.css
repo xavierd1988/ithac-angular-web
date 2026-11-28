@@ -62,3 +62,5 @@
 .w-tree .w-steps > li > details > summary .t::before { content: counter(s) ". "; color: var(--muted); }
 .w-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: -6px 0 12px; color: var(--muted); font-size: 12.5px; }
 .w-legend .w-dot + .w-dot, .w-legend .w-dot:nth-of-type(2) { margin-left: 10px; }
+.w-tok { color: var(--ink); font-weight: 600; }
+.w-dex { display: inline-block; margin-left: 4px; padding: 0 7px; border-radius: 999px; color: var(--accent); background: #eef2fb; font-size: 11.5px; font-weight: 600; vertical-align: 1px; }
