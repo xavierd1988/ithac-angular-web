@@ -28,12 +28,12 @@
     if (!L.length) { $('follow').innerHTML = '<p class="lab-empty">None yet.</p>'; return; }
     $('follow').innerHTML = L.map((x) => {
       const bets = x.bets.map((b) => fold(`${tok(b.token)} <span class="w-row-meta">held ${b.hours} h</span>`, sol(b.sol),
-        kv([['Bought', esc(date(b.bought))], ['Held', `${b.hours} hours`], ['Result', sol(b.sol)], ['Named on X by', b.cited_by && b.cited_by.length ? who(b.cited_by) : '—']]), { vc: cls(b.sol), k: `b${x.wallet}${b.token}` })).join('');
+        kv([['Bought', esc(date(b.bought))], ['Sold', esc(date(b.bought + b.hours * 3600))], ['Named on X by', b.cited_by && b.cited_by.length ? who(b.cited_by) : 'nobody we follow']]), { vc: cls(b.sol), k: `b${x.wallet}${b.token}` })).join('');
       const op = x.open || [];
       const opHtml = op.map((p) => fold(`${tok(p.token)} <span class="w-row-meta">${p.since ? `since ${ago(p.since)}` : ''}</span>`, `$${num(Math.round(p.usd))}`,
-        kv([['Bought', p.since ? esc(date(p.since)) : 'unknown'], ['Worth now', `$${num(p.usd)}`]]), { k: `o${x.wallet}${p.token}` })).join('');
+        kv([['Bought', p.since ? esc(date(p.since)) : 'unknown']]), { k: `o${x.wallet}${p.token}` })).join('');
       return fold(`${esc(short(x.wallet))} <span class="w-row-meta">${x.won} of ${x.long} long bets won · last long bet ${ago(x.last_long)} · active ${ago(x.last_move)}</span>${op.length ? ` <span class="w-open">${op.length} in progress: ${op.map((p) => nm(p.token)).join(', ')}</span>` : ''}<span class="w-names">${x.bets.slice(0, 4).map((b) => `${nm(b.token)} <span class="${cls(b.sol)}">${b.sol > 0 ? '+' : ''}${b.sol.toFixed(2)}</span>`).join(' · ')}${x.bets.length > 4 ? ' …' : ''}</span>`, sol(x.sol),
-        kv([['Wallet', wal(x.wallet)], ['Long bets', `${x.long}, ${x.won} won`], ['Last long bet', x.last_long ? esc(date(x.last_long)) : '—'], ['Last activity (any transaction)', x.last_move ? `${esc(date(x.last_move))} (${ago(x.last_move)})` : '—'], ['Watched live', x.watched ? 'yes, every 10 seconds' : 'not yet']]) +
+        kv([['Wallet', wal(x.wallet)], ['Last long bet', x.last_long ? esc(date(x.last_long)) : '—'], ['Last activity', x.last_move ? esc(date(x.last_move)) : '—'], ['Watched live', x.watched ? 'yes, every 10 seconds' : 'not yet']]) +
         (op.length ? fold('Bets in progress', `${op.length}`, '<p>Pump.fun tokens it holds right now, worth at least $1. Checked every 3 minutes.</p>' + opHtml, { k: `p${x.wallet}` }) : '') +
         fold('Its long bets', `${x.bets.length}`, bets, { k: `l${x.wallet}` }),
         { vc: cls(x.sol), dot: dot(x.last_move), k: `w${x.wallet}` });
@@ -52,8 +52,8 @@
 
     const steps = `<ol class="w-steps">${d.pipeline.map((p) => `<li>${fold(`${esc(p.label)}`, `${num(p.n)}${p.of ? ` / ${p.of}` : ''}`, `<p>${esc(p.detail)}</p>`, { k: `s${p.key}` })}</li>`).join('')}</ol>`;
 
-    const funded = d.funded.map((f) => fold(`${tok(f.token)} <span class="w-row-meta">named by ${who(f.influencers.slice(0, 3))}</span>`, solAbs(f.sol),
-      kv([['Creator', wal(f.creator)], ['Sent to', `${f.wallets} wallet${f.wallets > 1 ? 's' : ''} that bought before the tweet`], ['Named on X by', who(f.influencers)]]), { k: `f${f.token}` })).join('');
+    const funded = d.funded.map((f) => fold(`${tok(f.token)} <span class="w-row-meta">named by ${who(f.influencers)}</span>`, solAbs(f.sol),
+      kv([['Creator', wal(f.creator)], ['Sent to', `${f.wallets} wallet${f.wallets > 1 ? 's' : ''} that bought before the tweet`]]), { k: `f${f.token}` })).join('');
     const serial = d.serial.map((c) => fold(`${esc(short(c.creator))}`, `${c.tokens.length} tokens`, `<ul class="w-feed">${c.tokens.map((t) => `<li><span>${tok(t.token)}</span><span></span><span>${who(t.influencers)}</span></li>`).join('')}</ul>`, { k: `c${c.creator}` })).join('');
     const found = fold('Creators who paid wallets that bought before the tweet', `${d.funded.length} tokens`, '<p>The wallet that created the token sent SOL to wallets that then bought it before an account followed on ITHAC named it.</p>' + funded, { k: 'ff' }) +
       fold('Creators behind several named tokens', `${d.serial.length}`, serial, { k: 'fs' });
