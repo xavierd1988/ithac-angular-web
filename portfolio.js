@@ -1,0 +1,67 @@
+// Paper portfolio: reads portfolio.json (rebuilt on the server every 30 seconds).
+(() => {
+  'use strict';
+  const SRC = 'https://api.ithacapp.com/new/portfolio.json';
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const short = (a) => a ? `${a.slice(0, 4)}…${a.slice(-4)}` : '';
+  const num = (n) => Number(n).toLocaleString('en-US');
+  let SU = null;
+  const usd = (x) => SU ? `$${num(Math.round(x * SU))}` : '';
+  const solv = (x, sign) => `${sign && x > 0 ? '+' : ''}${Number(x).toFixed(2)} SOL`;
+  const pct = (x) => x == null ? '—' : `${x > 0 ? '+' : ''}${Number(x).toFixed(1)}%`;
+  const cls = (x) => (x > 0 ? 'up' : x < 0 ? 'down' : '');
+  const ago = (t) => { if (!t) return '—'; const s = Date.now() / 1000 - t; return s < 90 ? 'just now' : s < 3600 ? `${Math.round(s / 60)} min` : s < 86400 ? `${Math.round(s / 3600)} h` : `${Math.round(s / 86400)} d`; };
+  const date = (t) => new Date(t * 1000).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  const tok = (p) => `<a href="https://gmgn.ai/sol/token/${esc(p.mint)}" target="_blank" rel="noopener noreferrer">${esc(p.name || short(p.mint))}</a>${p.dex ? ` <span class="w-dex">${esc(p.dex)}</span>` : ''}`;
+  const wal = (w) => `<a class="mono" href="https://solscan.io/account/${esc(w)}" target="_blank" rel="noopener noreferrer">${esc(short(w))}</a>`;
+  const fold = (title, value, inner, o = {}) => `<details data-k="${esc(o.k || '')}"><summary><span class="t">${title}</span>${value != null ? `<span class="v ${o.vc || ''}">${value}</span>` : ''}</summary><div class="in">${inner}</div></details>`;
+  const kv = (p) => `<dl class="w-kv">${p.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+
+  function top(d) {
+    const ga = d.equity.alert - d.start, gt = d.equity.their - d.start;
+    $('top').innerHTML = `
+      <div class="w-big"><b class="${cls(ga)}">${solv(d.equity.alert)}</b><span>value if we buy when the alert comes (${usd(d.equity.alert)}) · started with ${d.start} SOL</span></div>
+      <div class="w-big"><b class="${cls(ga)}">${pct(ga / d.start * 100)}</b><span>${solv(ga, true)} (${usd(ga)}) since ${esc(date(d.started))}</span></div>
+      <div class="w-big"><b>${d.open.length}</b><span>bets in progress · ${d.closed_stats.n} closed, ${d.closed_stats.won} won</span></div>`;
+  }
+  function curve(d) {
+    const c = d.curve; if (c.length < 2) { $('curve').innerHTML = '<p class="lab-empty">The line starts after a few minutes.</p>'; return; }
+    const W = 900, H = 220, P = 30;
+    const xs = c.map((p) => p[0]), ys = c.flatMap((p) => [p[1], p[2]]).concat([d.start]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), dy = (y1 - y0) || 0.01;
+    const X = (t) => P + (t - x0) / ((x1 - x0) || 1) * (W - 2 * P), Y = (v) => H - P - (v - y0) / dy * (H - 2 * P);
+    const line = (i) => c.map((p, k) => `${k ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(p[i]).toFixed(1)}`).join('');
+    $('curve').innerHTML = `<svg class="p-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Portfolio value over time">
+      <line x1="${P}" x2="${W - P}" y1="${Y(d.start)}" y2="${Y(d.start)}" stroke="#dde2ea" stroke-dasharray="4 4"/>
+      <text x="${P}" y="${Y(d.start) - 6}" font-size="11" fill="#4f5e72">start ${d.start} SOL</text>
+      <path d="${line(2)}" fill="none" stroke="#9db0d6" stroke-width="2"/>
+      <path d="${line(1)}" fill="none" stroke="#294882" stroke-width="2.5"/>
+      <text x="${W - P}" y="${Y(c[c.length - 1][1]) - 6}" font-size="12" font-weight="600" fill="#294882" text-anchor="end">${Number(c[c.length - 1][1]).toFixed(2)} SOL</text></svg>
+      <p class="p-legend"><span><span class="p-key a"></span>buying when the alert comes</span><span><span class="p-key t"></span>buying at the same price as them</span></p>`;
+  }
+  function open(d) {
+    $('open').innerHTML = d.open.length ? d.open.map((p) => fold(`${tok(p)} <span class="w-row-meta">${p.late ? 'joined late' : `in ${ago(p.t_in)} ago`}</span>`, pct(p.ret_alert),
+      kv([['Wallet copied', wal(p.wallet)], ['We bought', `${esc(date(p.t_in))}${p.late ? ' (already in progress when the portfolio started)' : ''}`], ['If bought at their price', pct(p.ret_their)], ['Price checked', `${ago(p.t_last || p.t_in)} ago`]]), { vc: cls(p.ret_alert), k: `o${p.wallet}${p.mint}` })).join('')
+      : '<p class="lab-empty">No bet in progress.</p>';
+  }
+  function more(d) {
+    const cl = d.closed.map((x) => fold(`${tok(x)} <span class="w-row-meta">${esc(short(x.wallet))}</span>`, pct(x.ret_alert),
+      kv([['In', esc(date(x.t_in))], ['Out', esc(date(x.t_out))], ['If bought at their price', pct(x.ret_their)], ['Result', `${solv(x.pnl_alert, true)} (${usd(x.pnl_alert)})`]]), { vc: cls(x.ret_alert), k: `c${x.wallet}${x.mint}${x.t_in}` })).join('');
+    const rules = `<p>Start: ${d.start} SOL. Each bet: ${d.stake} SOL. When a watched wallet with winning long bets buys a Pump.fun token, we buy on paper at the market price of the moment we see it, within about 10 seconds. When it sells, we sell. ${d.fee_pct}% costs are taken off on each buy and each sell. Every open bet is valued every 30 seconds from the token's latest trade.</p>
+      <p>The lighter line shows the same bets bought and sold at exactly their price, as if we had been next to them.</p>`;
+    $('more').innerHTML = fold('Closed bets', `${d.closed_stats.n}`, cl || '<p>None yet.</p>', { k: 'closed' }) +
+      fold('Skipped', `${d.skipped}`, '<p>Bets they sold before we could get in.</p>', { k: 'skip' }) +
+      fold('How it works', null, rules, { k: 'how' });
+  }
+  async function load() {
+    const keep = new Set([...document.querySelectorAll('details[open]')].map((x) => x.dataset.k));
+    try {
+      const d = await (await fetch(`${SRC}?t=${Date.now()}`, { cache: 'no-store' })).json();
+      SU = d.sol_usd; top(d); curve(d); open(d); more(d);
+      document.querySelectorAll('details').forEach((x) => { if (keep.has(x.dataset.k)) x.open = true; });
+      $('liveLine').textContent = `Live · valued every 30 seconds · updated ${ago(d.generated)} ago · no real money`;
+    } catch (e) { $('liveLine').textContent = 'Live data unavailable right now'; }
+  }
+  load(); setInterval(load, 30000);
+})();

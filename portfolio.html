@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#02093E">
+  <title>Paper portfolio · ITHAC</title>
+  <meta name="description" content="A paper portfolio that copies every bet of the wallets whose long bets win. Valued every 30 seconds. No real money.">
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon-royal-blue.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=20261120-royal-blue">
+  <link rel="stylesheet" href="./pumpfun.css?v=20261127-lab4">
+  <link rel="stylesheet" href="./wallets.css?v=20261128-w8">
+  <link rel="stylesheet" href="./portfolio.css?v=20261128-p1">
+</head>
+<body>
+  <header class="lab-top">
+    <div class="lab-wrap">
+      <a class="lab-back" href="./wallets.html">← Wallet investigation</a>
+      <h1>Paper portfolio</h1>
+      <p class="lab-lead">We copy every bet of the wallets to follow: in when they buy, out when they sell.</p>
+      <p class="lab-live"><span class="lab-diode" aria-hidden="true"></span><span id="liveLine">Live · loading…</span></p>
+    </div>
+  </header>
+  <main class="lab-wrap lab-main">
+    <section aria-label="Portfolio value"><div class="w-headline" id="top"><p class="lab-empty">Loading…</p></div></section>
+    <section class="lab-card" aria-labelledby="curveTitle">
+      <h2 id="curveTitle">Value over time</h2>
+      <div id="curve"></div>
+    </section>
+    <section class="lab-card w-live" aria-labelledby="openTitle">
+      <h2 id="openTitle">Bets in progress</h2>
+      <div class="w-tree" id="open"></div>
+    </section>
+    <section class="lab-card" aria-label="Details"><div class="w-tree" id="more"></div></section>
+  </main>
+  <footer class="lab-wrap lab-foot"><p>No real money. Nothing here is investment advice. Prices read on the Solana blockchain (Helius) from the token's latest trade.</p></footer>
+  <script src="./portfolio.js?v=20261128-p1" defer></script>
+</body>
+</html>
