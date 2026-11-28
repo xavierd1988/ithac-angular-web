@@ -48,7 +48,7 @@
   function more(d) {
     const cl = d.closed.map((x) => fold(`${tok(x)} <span class="w-row-meta">${esc(short(x.wallet))}</span>`, pct(x.ret_alert),
       kv([['In', esc(date(x.t_in))], ['Out', esc(date(x.t_out))], ['If bought at their price', pct(x.ret_their)], ['Result', `${solv(x.pnl_alert, true)} (${usd(x.pnl_alert)})`]]), { vc: cls(x.ret_alert), k: `c${x.wallet}${x.mint}${x.t_in}` })).join('');
-    const rules = `<p>Start: ${d.start} SOL. Each bet: ${d.stake} SOL. When a watched wallet with winning long bets buys a Pump.fun token, we buy on paper at the market price of the moment we see it, within about 10 seconds. When it sells, we sell. ${d.fee_pct}% costs are taken off on each buy and each sell. Every open bet is valued every 30 seconds from the token's latest trade.</p>
+    const rules = `<p>Start: ${d.start} SOL. Each bet: ${d.stake} SOL. When a watched wallet with winning long bets buys a Pump.fun token, we buy on paper at the market price of the moment we see it, within about 10 seconds. When it sells, we sell. ${d.fee_pct}% costs are taken off on each buy and each sell. Every open bet is valued every 30 seconds with Jupiter's price for the token.</p>
       <p>The lighter line shows the same bets bought and sold at exactly their price, as if we had been next to them.</p>`;
     $('more').innerHTML = fold('Closed bets', `${d.closed_stats.n}`, cl || '<p>None yet.</p>', { k: 'closed' }) +
       fold('Skipped', `${d.skipped}`, '<p>Bets they sold before we could get in.</p>', { k: 'skip' }) +
@@ -60,7 +60,7 @@
       const d = await (await fetch(`${SRC}?t=${Date.now()}`, { cache: 'no-store' })).json();
       SU = d.sol_usd; top(d); curve(d); open(d); more(d);
       document.querySelectorAll('details').forEach((x) => { if (keep.has(x.dataset.k)) x.open = true; });
-      $('liveLine').textContent = `Live · valued every 30 seconds · updated ${ago(d.generated)} ago · no real money`;
+      $('liveLine').textContent = `Live · valued every 30 seconds · updated ${ago(d.generated) === "just now" ? "just now" : ago(d.generated) + " ago"} · no real money`;
     } catch (e) { $('liveLine').textContent = 'Live data unavailable right now'; }
   }
   load(); setInterval(load, 30000);
