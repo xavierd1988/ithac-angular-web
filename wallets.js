@@ -31,8 +31,8 @@
       const op = x.open || [];
       const opHtml = op.map((p) => fold(`${tok(p.token)} <span class="w-row-meta">${p.since ? `since ${ago(p.since)}` : ''}</span>`, `$${num(Math.round(p.usd))}`,
         kv([['Bought', p.since ? esc(date(p.since)) : 'unknown'], ['Worth now', `$${num(p.usd)}`]]), { k: `o${x.wallet}${p.token}` })).join('');
-      return fold(`${esc(short(x.wallet))} <span class="w-row-meta">${x.won} of ${x.long} long bets won · last ${ago(x.last_long)}</span>${op.length ? ` <span class="w-open">${op.length} in progress</span>` : ''}`, sol(x.sol),
-        kv([['Wallet', wal(x.wallet)], ['Long bets', `${x.long}, ${x.won} won`], ['Last long bet', x.last_long ? esc(date(x.last_long)) : '—'], ['Last move', x.last_move ? `${esc(date(x.last_move))} (${ago(x.last_move)})` : '—'], ['Watched live', x.watched ? 'yes, every 10 seconds' : 'not yet']]) +
+      return fold(`${esc(short(x.wallet))} <span class="w-row-meta">${x.won} of ${x.long} long bets won · last long bet ${ago(x.last_long)} · active ${ago(x.last_move)}</span>${op.length ? ` <span class="w-open">${op.length} in progress</span>` : ''}`, sol(x.sol),
+        kv([['Wallet', wal(x.wallet)], ['Long bets', `${x.long}, ${x.won} won`], ['Last long bet', x.last_long ? esc(date(x.last_long)) : '—'], ['Last activity (any transaction)', x.last_move ? `${esc(date(x.last_move))} (${ago(x.last_move)})` : '—'], ['Watched live', x.watched ? 'yes, every 10 seconds' : 'not yet']]) +
         (op.length ? fold('Bets in progress', `${op.length}`, '<p>Pump.fun tokens it holds right now, worth at least $1. Checked every 3 minutes.</p>' + opHtml, { k: `p${x.wallet}` }) : '') +
         fold('Its long bets', `${x.bets.length}`, bets, { k: `l${x.wallet}` }),
         { vc: cls(x.sol), dot: dot(x.last_move), k: `w${x.wallet}` });
