@@ -7,6 +7,7 @@
   const short = (a) => a ? `${a.slice(0, 4)}…${a.slice(-4)}` : '';
   let META = {};
   const tname = (m) => { const e = META[m]; if (!e || !e.name) return ''; return ` <span class="w-tok">${esc(e.name)}${e.symbol && e.symbol !== e.name ? ` (${esc(e.symbol)})` : ''}</span>${e.dex ? ` <span class="w-dex">${esc(e.dex)}</span>` : ''}`; };
+  const nm = (m) => { const e = META[m]; return e && (e.symbol || e.name) ? esc(e.symbol || e.name) : esc(short(m)); };
   const tok = (m) => `<a class="mono" href="https://gmgn.ai/sol/token/${esc(m)}" target="_blank" rel="noopener noreferrer">${esc(short(m))}</a>${tname(m)}`;
   const wal = (w) => `<a class="mono" href="https://solscan.io/account/${esc(w)}" target="_blank" rel="noopener noreferrer">${esc(w)}</a>`;
   const who = (l) => (l || []).map((u) => `<a href="https://x.com/${encodeURIComponent(u)}" target="_blank" rel="noopener noreferrer">@${esc(u)}</a>`).join(', ');
@@ -31,7 +32,7 @@
       const op = x.open || [];
       const opHtml = op.map((p) => fold(`${tok(p.token)} <span class="w-row-meta">${p.since ? `since ${ago(p.since)}` : ''}</span>`, `$${num(Math.round(p.usd))}`,
         kv([['Bought', p.since ? esc(date(p.since)) : 'unknown'], ['Worth now', `$${num(p.usd)}`]]), { k: `o${x.wallet}${p.token}` })).join('');
-      return fold(`${esc(short(x.wallet))} <span class="w-row-meta">${x.won} of ${x.long} long bets won · last long bet ${ago(x.last_long)} · active ${ago(x.last_move)}</span>${op.length ? ` <span class="w-open">${op.length} in progress</span>` : ''}`, sol(x.sol),
+      return fold(`${esc(short(x.wallet))} <span class="w-row-meta">${x.won} of ${x.long} long bets won · last long bet ${ago(x.last_long)} · active ${ago(x.last_move)}</span>${op.length ? ` <span class="w-open">${op.length} in progress: ${op.map((p) => nm(p.token)).join(', ')}</span>` : ''}<span class="w-names">${x.bets.slice(0, 4).map((b) => `${nm(b.token)} <span class="${cls(b.sol)}">${b.sol > 0 ? '+' : ''}${b.sol.toFixed(2)}</span>`).join(' · ')}${x.bets.length > 4 ? ' …' : ''}</span>`, sol(x.sol),
         kv([['Wallet', wal(x.wallet)], ['Long bets', `${x.long}, ${x.won} won`], ['Last long bet', x.last_long ? esc(date(x.last_long)) : '—'], ['Last activity (any transaction)', x.last_move ? `${esc(date(x.last_move))} (${ago(x.last_move)})` : '—'], ['Watched live', x.watched ? 'yes, every 10 seconds' : 'not yet']]) +
         (op.length ? fold('Bets in progress', `${op.length}`, '<p>Pump.fun tokens it holds right now, worth at least $1. Checked every 3 minutes.</p>' + opHtml, { k: `p${x.wallet}` }) : '') +
         fold('Its long bets', `${x.bets.length}`, bets, { k: `l${x.wallet}` }),
