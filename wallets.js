@@ -11,7 +11,10 @@
   const wal = (w) => `<a class="mono" href="https://solscan.io/account/${esc(w)}" target="_blank" rel="noopener noreferrer">${esc(w)}</a>`;
   const who = (l) => (l || []).map((u) => `<a href="https://x.com/${encodeURIComponent(u)}" target="_blank" rel="noopener noreferrer">@${esc(u)}</a>`).join(', ');
   const num = (n) => Number(n).toLocaleString('en-US');
-  const sol = (x) => `${x > 0 ? '+' : ''}${Number(x).toFixed(2)} SOL`;
+  let SOLUSD = null;
+  const usd = (x) => SOLUSD ? ` <span class="w-usd">(${x < 0 ? '−' : ''}$${num(Math.round(Math.abs(x) * SOLUSD))})</span>` : '';
+  const sol = (x) => `${x > 0 ? '+' : ''}${Number(x).toFixed(2)} SOL${usd(x)}`;
+  const solAbs = (x) => `${Number(x).toFixed(2)} SOL${usd(x)}`;
   const cls = (x) => (x > 0 ? 'up' : x < 0 ? 'down' : '');
   const ago = (t) => { if (!t) return '—'; const s = Date.now() / 1000 - t; return s < 90 ? 'just now' : s < 3600 ? `${Math.round(s / 60)} min ago` : s < 86400 ? `${Math.round(s / 3600)} h ago` : `${Math.round(s / 86400)} d ago`; };
   const date = (t) => new Date(t * 1000).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
@@ -48,7 +51,7 @@
 
     const steps = `<ol class="w-steps">${d.pipeline.map((p) => `<li>${fold(`${esc(p.label)}`, `${num(p.n)}${p.of ? ` / ${p.of}` : ''}`, `<p>${esc(p.detail)}</p>`, { k: `s${p.key}` })}</li>`).join('')}</ol>`;
 
-    const funded = d.funded.map((f) => fold(`${tok(f.token)} <span class="w-row-meta">named by ${who(f.influencers.slice(0, 3))}</span>`, `${f.sol} SOL`,
+    const funded = d.funded.map((f) => fold(`${tok(f.token)} <span class="w-row-meta">named by ${who(f.influencers.slice(0, 3))}</span>`, solAbs(f.sol),
       kv([['Creator', wal(f.creator)], ['Sent to', `${f.wallets} wallet${f.wallets > 1 ? 's' : ''} that bought before the tweet`], ['Named on X by', who(f.influencers)]]), { k: `f${f.token}` })).join('');
     const serial = d.serial.map((c) => fold(`${esc(short(c.creator))}`, `${c.tokens.length} tokens`, `<ul class="w-feed">${c.tokens.map((t) => `<li><span>${tok(t.token)}</span><span></span><span>${who(t.influencers)}</span></li>`).join('')}</ul>`, { k: `c${c.creator}` })).join('');
     const found = fold('Creators who paid wallets that bought before the tweet', `${d.funded.length} tokens`, '<p>The wallet that created the token sent SOL to wallets that then bought it before an account followed on ITHAC named it.</p>' + funded, { k: 'ff' }) +
@@ -72,7 +75,7 @@
     const open = new Set([...document.querySelectorAll('details[open]')].map((x) => x.dataset.k));
     try {
       const d = await (await fetch(`${SRC}?t=${Date.now()}`, { cache: 'no-store' })).json();
-      META = d.meta || {};
+      META = d.meta || {}; SOLUSD = d.sol_usd || null;
       follow(d); more(d);
       document.querySelectorAll('details').forEach((x) => { if (open.has(x.dataset.k)) x.open = true; });
       $('liveLine').textContent = `Live · ${d.watch.length} wallets watched every 10 seconds · updated ${ago(d.generated)} · no real money`;
