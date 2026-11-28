@@ -41,8 +41,8 @@
       <p class="p-legend"><span><span class="p-key a"></span>buying when the alert comes</span><span><span class="p-key t"></span>buying at the same price as them</span></p>`;
   }
   function open(d) {
-    $('open').innerHTML = d.open.length ? d.open.map((p) => fold(`${tok(p)} <span class="w-row-meta">${p.late ? 'joined late' : `in ${ago(p.t_in)} ago`}</span>`, pct(p.ret_alert),
-      kv([['Wallet copied', wal(p.wallet)], ['We bought', `${esc(date(p.t_in))}${p.late ? ' (already in progress when the portfolio started)' : ''}`], ['If bought at their price', pct(p.ret_their)], ['Price checked', `${ago(p.t_last || p.t_in)} ago`]]), { vc: cls(p.ret_alert), k: `o${p.wallet}${p.mint}` })).join('')
+    $('open').innerHTML = d.open.length ? d.open.map((p) => fold(`${tok(p)} <span class="w-row-meta">${p.late ? (p.since_known ? 'in 5 min after them' : 'entry time unknown, in at start') : `in ${ago(p.t_in)} ago`}</span>`, pct(p.ret_alert),
+      kv([['Wallet copied', wal(p.wallet)], ['We bought', `${esc(date(p.t_in))}${p.late ? (p.since_known ? ` (5 minutes after their buy, ${esc(date(p.t_buy))})` : ' (their buy time is unknown)') : ''}`], ['If bought at their price', pct(p.ret_their)], ['Price checked', `${ago(p.t_last || p.t_in)} ago`]]), { vc: cls(p.ret_alert), k: `o${p.wallet}${p.mint}` })).join('')
       : '<p class="lab-empty">No bet in progress.</p>';
   }
   function more(d) {
