@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="64x64" href="./favicon-royal-blue.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=20261120-royal-blue">
   <link rel="stylesheet" href="./pumpfun.css?v=20261127-lab4">
-  <link rel="stylesheet" href="./wallets.css?v=20261128-w1">
+  <link rel="stylesheet" href="./wallets.css?v=20261128-w2">
 </head>
 <body>
   <header class="lab-top">
@@ -23,34 +23,20 @@
   </header>
 
   <main class="lab-wrap lab-main">
-    <section aria-label="Key numbers">
-      <div class="w-headline" id="headline"><p class="lab-empty">Loading…</p></div>
+    <section class="lab-card w-live" aria-labelledby="followTitle">
+      <h2 id="followTitle">Wallets to follow</h2>
+      <p class="lab-note">Their long bets, held an hour or more, keep winning. Watched every 10 seconds.</p>
+      <div class="w-tree" id="follow"><p class="lab-empty">Loading…</p></div>
     </section>
 
-    <section aria-labelledby="mapTitle">
-      <h2 id="mapTitle" class="lab-h2">How the wallets are found</h2>
-      <ol class="w-map" id="map"></ol>
-    </section>
-
-    <section class="lab-card w-live" aria-labelledby="liveTitle">
-      <h2 id="liveTitle">Watched live</h2>
-      <div id="watch"></div>
-    </section>
-
-    <section class="lab-card" aria-labelledby="findTitle">
-      <h2 id="findTitle">What we found</h2>
-      <div class="w-tree" id="findings"></div>
-    </section>
-
-    <section class="lab-card" aria-labelledby="knowTitle">
-      <h2 id="knowTitle">What we know</h2>
-      <div class="w-tree" id="know"></div>
+    <section class="lab-card" aria-label="Details">
+      <div class="w-tree" id="more"></div>
     </section>
   </main>
 
   <footer class="lab-wrap lab-foot">
     <p>No real money. Nothing here is investment advice. Facts read on the Solana blockchain (Helius) and in the tweets followed by ITHAC. A wallet listed here did what is written; nothing more is claimed about who owns it.</p>
   </footer>
-  <script src="./wallets.js?v=20261128-w1" defer></script>
+  <script src="./wallets.js?v=20261128-w2" defer></script>
 </body>
 </html>

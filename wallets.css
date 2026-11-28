@@ -54,3 +54,9 @@
 .w-feed .sell { color: var(--down); font-weight: 600; }
 .w-feed .cited { grid-column: 3; color: var(--accent); font-size: 12.5px; }
 @media (max-width: 520px) { .w-feed li { grid-template-columns: 76px 40px minmax(0, 1fr); } }
+
+/* v2: wallets to follow on top, one folding tree for the rest */
+.w-row-meta { color: var(--muted); font-size: 13px; font-weight: 400; }
+.w-tree .w-steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.w-tree .w-steps > li { counter-increment: s; }
+.w-tree .w-steps > li > details > summary .t::before { content: counter(s) ". "; color: var(--muted); }
