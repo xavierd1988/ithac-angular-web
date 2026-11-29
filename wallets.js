@@ -33,7 +33,7 @@
       const opHtml = op.map((p) => fold(`${tok(p.token)} <span class="w-row-meta">${p.since ? `since ${ago(p.since)}` : ''}</span>`, `$${num(Math.round(p.usd))}`,
         kv([['Bought', p.since ? esc(date(p.since)) : 'unknown']]), { k: `o${x.wallet}${p.token}` })).join('');
       return fold(`${esc(short(x.wallet))} <span class="w-row-meta">${x.won} of ${x.long} long bets won · last long bet ${ago(x.last_long)} · active ${ago(x.last_move)}</span>${op.length ? ` <span class="w-open">${op.length} in progress: ${op.map((p) => nm(p.token)).join(', ')}</span>` : ''}`, sol(x.sol),
-        kv([['Wallet', wal(x.wallet)], ['Last long bet', x.last_long ? esc(date(x.last_long)) : '—'], ['Last activity', x.last_move ? esc(date(x.last_move)) : '—'], ['Watched live', x.watched ? 'yes, every 10 seconds' : 'not yet']]) +
+        kv([['Wallet', wal(x.wallet)], ['Last long bet', x.last_long ? esc(date(x.last_long)) : '—'], ['Last activity', x.last_move ? esc(date(x.last_move)) : '—'], ['All its closed bets', x.all_bets != null ? `${x.all_bets}, ${x.all_won} won, ${sol(x.all_sol)}` : '—'], ['Bought and not sold yet (cost)', x.bags != null ? solAbs(x.bags) : '—'], ['Watched live', x.watched ? 'yes, every 10 seconds' : 'not yet']]) +
         (op.length ? fold('Bets in progress', `${op.length}`, '<p>Pump.fun tokens it holds right now, worth at least $1. Checked every 3 minutes.</p>' + opHtml, { k: `p${x.wallet}` }) : '') +
         fold('Its long bets', `${x.bets.length}`, bets, { k: `l${x.wallet}` }),
         { vc: cls(x.sol), dot: dot(x.last_move), k: `w${x.wallet}` });
@@ -55,13 +55,17 @@
     const funded = d.funded.map((f) => fold(`${tok(f.token)} <span class="w-row-meta">named by ${who(f.influencers)}</span>`, solAbs(f.sol),
       kv([['Creator', wal(f.creator)], ['Sent to', `${f.wallets} wallet${f.wallets > 1 ? 's' : ''} that bought before the tweet`]]), { k: `f${f.token}` })).join('');
     const serial = d.serial.map((c) => fold(`${esc(short(c.creator))}`, `${c.tokens.length} tokens`, `<ul class="w-feed">${c.tokens.map((t) => `<li><span>${tok(t.token)}</span><span></span><span>${who(t.influencers)}</span></li>`).join('')}</ul>`, { k: `c${c.creator}` })).join('');
-    const found = fold('Creators who paid wallets that bought before the tweet', `${d.funded.length} tokens`, '<p>The wallet that created the token sent SOL to wallets that then bought it before an account followed on ITHAC named it.</p>' + funded, { k: 'ff' }) +
+    const lp = d.lp;
+    const lpFold = lp ? fold('The "22 of 22" wallet is a liquidity provider, not a bettor', sol(lp.real_gain),
+      '<p>It lends SOL to a trading pool (Meteora), earns a fee each time someone trades against it, then takes its SOL back and sells the tokens it received. Our first count took those withdrawals for winning bets. That was wrong.</p>' +
+      kv([['Wallet', wal(lp.wallet)], ['Positions opened', `${lp.positions} in ${lp.days} days`], ['Won / lost', `${lp.won} / ${lp.lost}`], ['Best and worst position', `${sol(lp.best)} · ${sol(lp.worst)}`], ['SOL put in', solAbs(lp.funded)], ['Real gain', sol(lp.real_gain)]]), { k: 'lp', vc: cls(lp.real_gain) }) : '';
+    const found = lpFold + fold('Creators who paid wallets that bought before the tweet', `${d.funded.length} tokens`, '<p>The wallet that created the token sent SOL to wallets that then bought it before an account followed on ITHAC named it.</p>' + funded, { k: 'ff' }) +
       fold('Creators behind several named tokens', `${d.serial.length}`, serial, { k: 'fs' });
 
     const know = [
-      ['Copying influencer calls loses money', `${d.pre_tweet_avg.week}% at 7 days`, `<p>Over ${num(d.pre_tweet_avg.calls)} "buy" calls: ${d.pre_tweet_avg.day}% on average 24 hours later, ${d.pre_tweet_avg.week}% 7 days later.</p>`],
+      ['Influencer calls do worse than Bitcoin', `${d.pre_tweet_avg.week_gap} points at 7 days`, `<p>Over ${num(d.pre_tweet_avg.calls)} "buy" calls, the coin lost ${Math.abs(d.pre_tweet_avg.week)}% on average in 7 days. Bitcoin lost ${Math.abs(d.pre_tweet_avg.week_btc)}% over the same days, so the calls did ${Math.abs(d.pre_tweet_avg.week_gap)} points worse than Bitcoin. After 24 hours: ${d.pre_tweet_avg.day}% against ${d.pre_tweet_avg.day_btc}% for Bitcoin.</p>`],
       ['Most wallets that buy before a tweet are robots', null, '<p>They buy almost everything that moves. We set them aside first.</p>'],
-      ['Buying early is not enough', '8 of 80', '<p>Of the 80 wallets that most often bought before a call, only 8 made money once their tokens were sold.</p>'],
+      ['No proven skill among the wallets we kept', d.clean ? `${d.clean.won} of ${d.clean.bets} bets won` : null, d.clean ? `<p>Counting only tokens really bought and fully sold, the ${d.clean.wallets} wallets we kept closed ${d.clean.bets} bets and won ${d.clean.won}. Together they made ${sol(d.clean.sol)}, but their 3 best bets alone made ${sol(d.clean.top3)}: without them the total is negative. Another ${solAbs(d.clean.bags)} is still held in tokens they have not sold.</p>` : ''],
       ['Fast bets cannot be copied', null, '<p>A bet sold within a minute is over before a copier can react. Only bets held for hours can be followed.</p>'],
       ['Public leaderboards are crowded', null, '<p>Wallets ranked on GMGN or Kolscan are copied by thousands of bots. The aim is to find good wallets before they get there.</p>'],
     ].map(([t, v, i], n) => fold(esc(t), v, i, { k: `k${n}` })).join('');
@@ -91,7 +95,7 @@
         spark(a) + `<ul class="w-feed">${a.sells.map((x) => `<li><span>${esc(date(x.t))}</span><span class="sell">sell</span><span>${x.share}% of the bag · ×${x.x_buy} their buy · ${x.pct_of_peak}% of the peak · ${x.min_from_peak >= 0 ? `${x.min_from_peak} min after` : `${-x.min_from_peak} min before`} the peak${x.tweet_near && x.tweet_near.length ? ` · named on X by ${who(x.tweet_near)} within 30 min` : ''}</span></li>`).join('')}</ul>`,
         { vc: cls(a.sol), k: `x${a.wallet}${a.mint}` })).join('');
       $('exits').innerHTML = head + rows;
-    } catch (e) { $('exits').innerHTML = '<p class="lab-empty">Being computed, back in a few minutes.</p>'; }
+    } catch (e) { $('exits').innerHTML = '<p class="lab-empty">Being recomputed with verified prices.</p>'; }
   }
   async function load() {
     exits();
