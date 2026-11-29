@@ -68,3 +68,4 @@ main { padding: 22px 20px 10px; }
 .pills .pill { font-size: 12px; }
 .m-tree summary .v { font-weight: 400; }
 @media (max-width: 640px) { .m-tree summary { flex-wrap: wrap; } .pills { justify-content: flex-start; } }
+.what { margin: 0 0 8px; font-size: 15px; }

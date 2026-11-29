@@ -20,7 +20,7 @@
     dilution: { g: 'Peu de nouveaux tokens', y: 'Nouveaux tokens : moyen', r: 'Beaucoup de nouveaux tokens', n: 'Nouveaux tokens : ?' } };
   const pills = (l) => `<span class="pills">${['pays', 'grows', 'dilution'].map((k) => `<span class="pill p-${l[k]}">${WORDS[k][l[k]]}</span>`).join('')}</span>`;
   const tag = (side) => `<span class="tag ${side}">${side === 'long' ? 'hausse ↑' : 'baisse ↓'}</span>`;
-  let D = null, FILTER = 'Tous';
+  let D = null, FILTER = 'Tous', FR = {};
 
   function reading(p) {
     const out = [];
@@ -46,7 +46,7 @@
       ['Sources', links]]);
     const tr = rows ? fold('Les paris des meilleurs traders', `${p.top_long} hausse · ${p.top_short} baisse`, `<table class="pos"><thead><tr><th>Trader</th><th>Pari</th><th>Montant</th><th>Levier</th><th>Gain actuel</th><th>Vu depuis</th></tr></thead><tbody>${rows}</tbody></table>`, { k: `t${p.gecko}` }) : '';
     return fold(`<b>${esc(p.symbol)}</b> <span class="meta">${esc(p.name)} · ${esc(cat(p.category))} · ${big(p.mcap)}</span>`, pills(p.lights),
-      reading(p) + tr + fold('Voir les chiffres', null, nums, { k: `n${p.gecko}` }), { k: `p${p.gecko}` });
+      `<p class="what"><b>Le projet :</b> ${esc(FR[p.gecko] || 'description à venir.')}</p>` + reading(p) + tr + fold('Voir les chiffres', null, nums, { k: `n${p.gecko}` }), { k: `p${p.gecko}` });
   }
   function list() {
     const s = $('sort').value;
@@ -74,6 +74,7 @@
   }
   async function load() {
     try {
+      if (!Object.keys(FR).length) { try { FR = await (await fetch('./defi_fr.json?v=20261129-d3')).json(); } catch (e) { FR = {}; } }
       const d = await (await fetch(`${SRC}?t=${Date.now()}`, { cache: 'no-store' })).json();
       const keepMore = [...document.querySelectorAll('#more details[open]')].map((x) => x.dataset.k);
       render(d);
