@@ -54,20 +54,20 @@
       fold('Skipped', `${d.skipped}`, '<p>Bets they sold before we could get in.</p>', { k: 'skip' }) +
       fold('How it works', null, rules, { k: 'how' });
   }
-  async function strict() {
+  async function strict(src = 'portfolio_strict', box = 'strict') {
     try {
-      const d = await (await fetch(`https://api.ithacapp.com/new/portfolio_strict.json?t=${Date.now()}`, { cache: 'no-store' })).json();
+      const d = await (await fetch(`https://api.ithacapp.com/new/${src}.json?t=${Date.now()}`, { cache: 'no-store' })).json();
       const g = d.equity - d.start;
-      const op = d.open.map((p) => fold(`${tok(p)} <span class="w-row-meta">token ${p.age_h} h old · in ${ago(p.t_in)} ago</span>`, pct(p.ret), kv([['Wallet copied', wal(p.wallet)], ['We bought', esc(date(p.t_in))]]), { vc: cls(p.ret), k: `so${p.wallet}${p.mint}` })).join('');
-      const cl = d.closed.map((x) => fold(`${tok(x)} <span class="w-row-meta">${esc(short(x.wallet))}</span>`, pct(x.ret), kv([['In', esc(date(x.t_in))], ['Out', `${esc(date(x.t_out))} (${esc(x.why_out)})`], ['Result', `${solv(x.pnl, true)} (${usd(x.pnl)})`]]), { vc: cls(x.ret), k: `sc${x.wallet}${x.mint}${x.t_in}` })).join('');
+      const op = d.open.map((p) => fold(`${tok(p)} <span class="w-row-meta">token ${p.age_h} h old · in ${ago(p.t_in)} ago</span>`, pct(p.ret), kv([['Wallet copied', wal(p.wallet)], ['We bought', esc(date(p.t_in))]]), { vc: cls(p.ret), k: `${box}o${p.wallet}${p.mint}` })).join('');
+      const cl = d.closed.map((x) => fold(`${tok(x)} <span class="w-row-meta">${esc(short(x.wallet))}</span>`, pct(x.ret), kv([['In', esc(date(x.t_in))], ['Out', `${esc(date(x.t_out))} (${esc(x.why_out)})`], ['Result', `${solv(x.pnl, true)} (${usd(x.pnl)})`]]), { vc: cls(x.ret), k: `${box}c${x.wallet}${x.mint}${x.t_in}` })).join('');
       const rj = d.rejected.map((x) => `<li><span>${esc(date(x.t))}</span><span></span><span>${tok(x)} <span class="w-row-meta">${esc(x.why)}</span></span></li>`).join('');
-      $('strict').innerHTML = `<p><b class="${cls(g)}">${solv(d.equity)}</b> (${solv(g, true)}, ${usd(g)}) · ${d.open.length} in progress · ${d.closed_stats.n} closed, ${d.closed_stats.won} won · since ${esc(date(d.started))}</p>` +
-        fold('Bets in progress', `${d.open.length}`, op || '<p>None yet.</p>', { k: 'sop' }) + fold('Closed bets', `${d.closed_stats.n}`, cl || '<p>None yet.</p>', { k: 'scl' }) +
-        fold('Buys we skipped, and why', `${d.n_rejected}`, rj ? `<ul class="w-feed">${rj}</ul>` : '<p>None yet.</p>', { k: 'srj' });
-    } catch (e) { $('strict').innerHTML = '<p class="lab-empty">Not available right now.</p>'; }
+      $(box).innerHTML = `<p><b class="${cls(g)}">${solv(d.equity)}</b> (${solv(g, true)}, ${usd(g)}) · ${d.open.length} in progress · ${d.closed_stats.n} closed, ${d.closed_stats.won} won · since ${esc(date(d.started))}</p>` +
+        fold('Bets in progress', `${d.open.length}`, op || '<p>None yet.</p>', { k: box + 'sop' }) + fold('Closed bets', `${d.closed_stats.n}`, cl || '<p>None yet.</p>', { k: box + 'scl' }) +
+        fold('Buys we skipped, and why', `${d.n_rejected}`, rj ? `<ul class="w-feed">${rj}</ul>` : '<p>None yet.</p>', { k: box + 'srj' });
+    } catch (e) { $(box).innerHTML = '<p class="lab-empty">Not available right now.</p>'; }
   }
   async function load() {
-    strict();
+    strict(); strict('portfolio_filtered', 'filtered');
     const keep = new Set([...document.querySelectorAll('details[open]')].map((x) => x.dataset.k));
     try {
       const d = await (await fetch(`${SRC}?t=${Date.now()}`, { cache: 'no-store' })).json();

@@ -25,8 +25,13 @@
   <main class="lab-wrap lab-main">
     <section class="lab-card w-live" aria-labelledby="strictTitle">
       <h2 id="strictTitle">Strict rules</h2>
-      <p class="lab-note">Only wallets with at least 5 fully closed bets, still in profit without their best one (4 today) · tokens older than 48 hours · not named by a followed account in the last 24 hours · out when the wallet has sold everything.</p>
+      <p class="lab-note">Only wallets with at least 5 fully closed bets, still in profit without their best one (4 today) · tokens older than 48 hours · not named by a followed account in the last 24 hours · out on a spike (+40% in 15 min), after 3 hours without +10%, or when the wallet has sold everything.</p>
       <div class="w-tree" id="strict"><p class="lab-empty">Loading…</p></div>
+    </section>
+    <section class="lab-card w-live" aria-labelledby="filtTitle">
+      <h2 id="filtTitle">Filtered rule</h2>
+      <p class="lab-note">All wallets with long bets · only when the wallet puts 0.5 SOL or more · token worth $30k to $300k · out on a spike (+40% in 15 min), after 3 hours without +10%, or when the wallet has sold everything.</p>
+      <div class="w-tree" id="filtered"><p class="lab-empty">Loading…</p></div>
     </section>
     <h2 class="lab-h2">Everything copied</h2>
     <section aria-label="Portfolio value"><div class="w-headline" id="top"><p class="lab-empty">Loading…</p></div></section>
@@ -41,6 +46,6 @@
     <section class="lab-card" aria-label="Details"><div class="w-tree" id="more"></div></section>
   </main>
   <footer class="lab-wrap lab-foot"><p>No real money. Nothing here is investment advice. Prices: Jupiter. Wallet moves: Solana blockchain (Helius).</p></footer>
-  <script src="./portfolio.js?v=20261129-p4" defer></script>
+  <script src="./portfolio.js?v=20261129-p5" defer></script>
 </body>
 </html>
