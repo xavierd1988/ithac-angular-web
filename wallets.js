@@ -34,7 +34,7 @@
         kv([['Bought', p.since ? esc(date(p.since)) : 'unknown']]), { k: `o${x.wallet}${p.token}` })).join('');
       return fold(`${esc(short(x.wallet))} <span class="w-row-meta">${x.won} of ${x.long} long bets won · last long bet ${ago(x.last_long)} · active ${ago(x.last_move)}</span>${op.length ? ` <span class="w-open">${op.length} in progress: ${op.map((p) => nm(p.token)).join(', ')}</span>` : ''}`, sol(x.sol),
         kv([['Wallet', wal(x.wallet)], ['Last long bet', x.last_long ? esc(date(x.last_long)) : '—'], ['Last activity', x.last_move ? esc(date(x.last_move)) : '—'], ['All its closed bets', x.all_bets != null ? `${x.all_bets}, ${x.all_won} won, ${sol(x.all_sol)}` : '—'], ['Bought and not sold yet (cost)', x.bags != null ? solAbs(x.bags) : '—'], ['Watched live', x.watched ? 'yes, every 10 seconds' : 'not yet']]) +
-        (op.length ? fold('Bets in progress', `${op.length}`, '<p>Pump.fun tokens it holds right now, worth at least $1. Checked every 3 minutes.</p>' + opHtml, { k: `p${x.wallet}` }) : '') +
+        (op.length ? fold('Bets in progress', `${op.length}`, '<p>Pump.fun tokens it holds right now, worth at least $1. Checked every 10 minutes.</p>' + opHtml, { k: `p${x.wallet}` }) : '') +
         fold('Its long bets', `${x.bets.length}`, bets, { k: `l${x.wallet}` }),
         { vc: cls(x.sol), dot: dot(x.last_move), k: `w${x.wallet}` });
     }).join('');
@@ -90,7 +90,7 @@
     try {
       const d = await (await fetch(`https://api.ithacapp.com/new/exits.json?t=${Date.now()}`, { cache: 'no-store' })).json();
       const s = d.summary;
-      const head = `<p>${s.trades} long bets by ${s.wallets} wallets. On average the price peaked at <b>×${s.median_peak_x}</b> their buy. They sold at <b>${s.median_sell_pct_of_peak}%</b> of the peak price (median), <b>${s.median_min_after_peak} min</b> after the peak. ${s.sells_before_peak} sells came before the peak, ${s.sells_after_peak} after. ${s.partial_exits} of ${s.trades} bets were sold in several steps. Six hours after their last sale the price had moved <b>${s.median_after_exit_6h}%</b>.</p>`;
+      const head = `<p>${s.closed} long bets closed by ${s.wallets} wallets in ${s.days} days: <b>${s.winners} won</b>, ${s.losers} lost. During the bet the price peaked at <b>×${s.median_peak_x}</b> their buy (median). They sold at <b>${s.median_sell_pct_of_peak}%</b> of that peak (median): ${s.sells_before_peak} sales came before the peak, ${s.sells_after_peak} after. ${s.partial_exits} bets were sold in several steps. Six hours after their last sale the price had moved <b>${s.median_after_exit_6h}%</b> (median). ${s.open} bets are still open. Price check: our prices are within ${s.qc_median_pct}% of what the wallets really got (median).</p>`;
       const rows = d.trades.map((a) => fold(`${tok(a.mint)} <span class="w-row-meta">${esc(short(a.wallet))} · held ${a.hold_h} h · peak ×${a.peak_x}${a.open ? ' · still holding' : ''}</span>`, sol(a.sol),
         spark(a) + `<ul class="w-feed">${a.sells.map((x) => `<li><span>${esc(date(x.t))}</span><span class="sell">sell</span><span>${x.share}% of the bag · ×${x.x_buy} their buy · ${x.pct_of_peak}% of the peak · ${x.min_from_peak >= 0 ? `${x.min_from_peak} min after` : `${-x.min_from_peak} min before`} the peak${x.tweet_near && x.tweet_near.length ? ` · named on X by ${who(x.tweet_near)} within 30 min` : ''}</span></li>`).join('')}</ul>`,
         { vc: cls(a.sol), k: `x${a.wallet}${a.mint}` })).join('');
