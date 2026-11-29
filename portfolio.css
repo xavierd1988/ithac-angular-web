@@ -1,5 +1,0 @@
-/* Paper portfolio: same look as the wallet investigation */
-.p-chart { width: 100%; height: auto; display: block; }
-.p-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 8px 0 0; color: var(--muted); font-size: 12.5px; }
-.p-key { display: inline-block; width: 14px; height: 3px; margin-right: 6px; border-radius: 2px; vertical-align: middle; }
-.p-key.a { background: #294882; } .p-key.t { background: #9db0d6; }

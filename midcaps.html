@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mid-cap lab · ITHAC</title>
+  <meta name="description" content="Learning only. Mid-size crypto projects ($20M to $500M) and what the best directional traders on Hyperliquid hold in them. No real money.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./midcaps.css?v=20261129-m1">
+</head>
+<body>
+  <header class="m-top">
+    <div class="m-wrap">
+      <a class="m-back" href="./index.html">← ITHAC</a>
+      <h1>Mid-cap lab</h1>
+      <p class="m-lead">Learning only, no real money. We watch mid-size crypto projects and what the best traders on Hyperliquid hold in them. On Hyperliquid every position is public.</p>
+      <p class="m-live"><span class="m-diode" aria-hidden="true"></span><span id="live">Loading…</span></p>
+    </div>
+  </header>
+  <main class="m-wrap">
+    <section class="m-card" aria-labelledby="zoneTitle">
+      <h2 id="zoneTitle">Where we look</h2>
+      <svg class="m-ladder" viewBox="0 0 680 236" role="img" aria-label="Market size ladder: we look at projects worth $20M to $500M">
+        <g><rect x="0" y="0" width="680" height="48" rx="8" class="z-off"/><text x="20" y="29" class="z-t">Over $1B</text><text x="660" y="29" text-anchor="end" class="z-s">big funds and market makers · prices already efficient</text></g>
+        <g><rect x="0" y="60" width="680" height="48" rx="8" class="z-off"/><text x="20" y="89" class="z-t">$500M to $1B</text><text x="660" y="89" text-anchor="end" class="z-s">many professionals</text></g>
+        <g><rect x="0" y="120" width="680" height="56" rx="8" class="z-on"/><text x="20" y="153" class="z-t z-tb">$20M to $500M · our zone</text><text x="660" y="153" text-anchor="end" class="z-s z-sb">real projects, human traders, moves over hours and days</text></g>
+        <g><rect x="0" y="188" width="680" height="48" rx="8" class="z-bad"/><text x="20" y="217" class="z-t">Under $20M</text><text x="660" y="217" text-anchor="end" class="z-s">bots, creators, rug pulls · left out</text></g>
+      </svg>
+    </section>
+    <section class="m-big" id="big" aria-label="Today in numbers"><p class="m-empty">Loading…</p></section>
+    <section class="m-card" aria-labelledby="hotTitle">
+      <h2 id="hotTitle">What the best traders hold in our zone</h2>
+      <p class="m-note">Projects of $20M to $500M where at least one of the best traders has a position, most watched first. Green bar: betting it goes up (long). Red bar: betting it goes down (short).</p>
+      <div class="m-tree" id="hot"></div>
+    </section>
+    <section class="m-card" aria-labelledby="tradersTitle">
+      <h2 id="tradersTitle">The best traders</h2>
+      <p class="m-note">The 60 Hyperliquid accounts that made the most this month, with at least $100k, a profit over all time, and no high-speed robot trading.</p>
+      <div class="m-tree" id="traders"></div>
+    </section>
+    <section class="m-card" aria-label="All projects and method">
+      <div class="m-tree" id="more"></div>
+    </section>
+  </main>
+  <footer class="m-wrap m-foot"><p>No real money. Nothing here is investment advice. Data: Hyperliquid (positions, prices) and CoinGecko (market size), refreshed every 10 minutes.</p></footer>
+  <script src="./midcaps.js?v=20261129-m1" defer></script>
+</body>
+</html>
