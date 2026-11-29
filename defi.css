@@ -58,3 +58,13 @@ main { padding: 22px 20px 10px; }
 .lights i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
 .lt-g { background: #1f8a5b; } .lt-y { background: #d9a520; } .lt-r { background: #c0392b; } .lt-n { background: #cfd5df; }
 .read { margin: 0 0 10px; padding: 8px 12px; background: #f6f7fa; border-radius: 8px; }
+.lg { display: grid; gap: 10px; margin: 6px 0 12px; }
+.lg-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; padding: 10px 12px; background: #f6f7fa; border-radius: 10px; font-size: 14px; color: var(--mute); }
+.lg-row b { color: var(--ink); font-size: 15px; }
+.lg-a { display: flex; gap: 6px; }
+.pill { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 2px 9px; border-radius: 12px; white-space: nowrap; }
+.p-g { background: #e4f4ec; color: #1f8a5b; } .p-y { background: #fbf1d9; color: #9a6b00; } .p-r { background: #fbeceb; color: #c0392b; } .p-n { background: #eef0f4; color: #7a8494; }
+.pills { display: inline-flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; }
+.pills .pill { font-size: 12px; }
+.m-tree summary .v { font-weight: 400; }
+@media (max-width: 640px) { .m-tree summary { flex-wrap: wrap; } .pills { justify-content: flex-start; } }

@@ -1,57 +1,52 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DeFi lab · ITHAC</title>
-  <meta name="description" content="Learning only. Mid-size DeFi projects ($20M to $500M): what they earn, what reaches token holders, how much new supply is coming, and what the best Hyperliquid traders bet on them.">
+  <title>Labo DeFi · ITHAC</title>
+  <meta name="description" content="Pour apprendre, sans argent réel. Les projets DeFi de taille moyenne : est-ce qu'ils reversent de l'argent, est-ce que leurs ventes montent, et est-ce que beaucoup de nouveaux tokens vont arriver.">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./defi.css?v=20261129-d1">
+  <link rel="stylesheet" href="./defi.css?v=20261129-d2">
 </head>
 <body>
   <header class="m-top">
     <div class="m-wrap">
-      <a class="m-back" href="./index.html">← Influencer ranking</a>
-      <h1>DeFi lab</h1>
-      <p class="m-lead">Learning only, no real money. DeFi projects worth $20M to $500M, on every chain: what they earn, how much reaches the people who hold the token, how many new tokens are still to come, and what the best traders on Hyperliquid bet on them.</p>
-      <p class="m-live"><span class="m-diode" aria-hidden="true"></span><span id="live">Loading…</span></p>
+      <a class="m-back" href="./index.html">← Classement des influenceurs</a>
+      <h1>Labo DeFi</h1>
+      <p class="m-lead">Pour apprendre, sans argent réel. Une DeFi, c'est une application financière sur la blockchain (échange, prêt…) qui encaisse des frais, comme une entreprise. Ici, on regarde les projets moyens, de 20 à 500 millions de dollars.</p>
+      <p class="m-live"><span class="m-diode" aria-hidden="true"></span><span id="live">Chargement…</span></p>
     </div>
   </header>
   <main class="m-wrap">
-    <section class="m-card" aria-labelledby="flowTitle">
-      <h2 id="flowTitle">How a DeFi token can earn</h2>
-      <svg class="m-flow" viewBox="0 0 680 250" role="img" aria-label="Users pay fees to the protocol; part goes to liquidity providers, part to the team treasury, part to token holders; new tokens dilute holders">
-        <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#5b6678" stroke-width="1.6"/></marker></defs>
-        <rect x="0" y="95" width="130" height="56" rx="8" class="f-n"/><text x="65" y="118" text-anchor="middle" class="f-t">Users</text><text x="65" y="138" text-anchor="middle" class="f-s">swap, borrow, trade</text>
-        <line x1="132" y1="123" x2="208" y2="123" stroke="#5b6678" stroke-width="1.4" marker-end="url(#ar)"/><text x="170" y="112" text-anchor="middle" class="f-s">fees</text>
-        <rect x="212" y="95" width="150" height="56" rx="8" class="f-p"/><text x="287" y="118" text-anchor="middle" class="f-t">Protocol</text><text x="287" y="138" text-anchor="middle" class="f-s">Curve, GMX, Lido…</text>
-        <path d="M364 110 L420 40" fill="none" stroke="#5b6678" stroke-width="1.4" marker-end="url(#ar)"/>
-        <line x1="364" y1="123" x2="420" y2="123" stroke="#5b6678" stroke-width="1.4" marker-end="url(#ar)"/>
-        <path d="M364 136 L420 206" fill="none" stroke="#294882" stroke-width="2.2" marker-end="url(#ar)"/>
-        <rect x="424" y="14" width="256" height="50" rx="8" class="f-n"/><text x="440" y="36" class="f-t">Liquidity providers</text><text x="440" y="54" class="f-s">most of the fees, often</text>
-        <rect x="424" y="98" width="256" height="50" rx="8" class="f-n"/><text x="440" y="120" class="f-t">Team treasury</text><text x="440" y="138" class="f-s">the protocol keeps it</text>
-        <rect x="424" y="182" width="256" height="56" rx="8" class="f-h"/><text x="440" y="205" class="f-t f-tb">Token holders</text><text x="440" y="225" class="f-s f-sb">buybacks, staking rewards · light 1</text>
-        <text x="287" y="186" text-anchor="middle" class="f-s">new tokens still to come</text><text x="287" y="204" text-anchor="middle" class="f-s">dilute holders · light 3</text>
-      </svg>
-      <p class="m-note">Each project gets three lights. <b>1 · Pays holders:</b> what reaches token holders in a year, against the token's size (green from 5%). <b>2 · Growing:</b> revenue of the last 30 days against the 30 before (green from +10%, red under −10%). <b>3 · Dilution:</b> share of all tokens already in circulation (green from 80%, red under 50%).</p>
+    <section class="m-card" aria-labelledby="legendTitle">
+      <h2 id="legendTitle">Les 3 pastilles : trois questions simples</h2>
+      <div class="lg">
+        <div class="lg-row"><span class="lg-q"><b>1. Le projet reverse-t-il de l'argent à ceux qui ont le token ?</b><br>Comme un dividende sur une action.</span>
+          <span class="lg-a"><span class="pill p-g">Oui</span><span class="pill p-y">Un peu</span><span class="pill p-r">Non</span></span></div>
+        <div class="lg-row"><span class="lg-q"><b>2. Ses ventes montent-elles ?</b><br>Les frais encaissés ce mois-ci, comparés au mois d'avant.</span>
+          <span class="lg-a"><span class="pill p-g">En hausse</span><span class="pill p-y">Stables</span><span class="pill p-r">En baisse</span></span></div>
+        <div class="lg-row"><span class="lg-q"><b>3. Va-t-il imprimer beaucoup de nouveaux tokens ?</b><br>Plus il en imprime, plus la part de chacun se dilue.</span>
+          <span class="lg-a"><span class="pill p-g">Peu</span><span class="pill p-y">Moyen</span><span class="pill p-r">Beaucoup</span></span></div>
+      </div>
+      <p class="m-note">Vert = bon signe, jaune = moyen, rouge = mauvais signe. Un projet tout vert n'est pas forcément un bon pari : c'est seulement un point de départ pour apprendre.</p>
     </section>
-    <section class="m-big" id="big" aria-label="Today in numbers"><p class="m-empty">Loading…</p></section>
+    <section class="m-big" id="big" aria-label="Aujourd'hui en chiffres"><p class="m-empty">Chargement…</p></section>
     <section class="m-card" aria-labelledby="listTitle">
-      <h2 id="listTitle">The projects</h2>
+      <h2 id="listTitle">Les projets</h2>
       <div class="m-tools">
-        <label>Sort by <select id="sort">
-          <option value="hold">What reaches holders</option>
-          <option value="grow">Revenue growth</option>
-          <option value="traders">Best traders betting on it</option>
-          <option value="size">Size</option>
+        <label>Trier par <select id="sort">
+          <option value="hold">Ce qu'il reverse</option>
+          <option value="grow">Ventes en hausse</option>
+          <option value="traders">Paris des meilleurs traders</option>
+          <option value="size">Taille</option>
         </select></label>
-        <div class="m-chips" id="cats" role="group" aria-label="Filter by type"></div>
+        <div class="m-chips" id="cats" role="group" aria-label="Filtrer par type"></div>
       </div>
       <div class="m-tree" id="list"></div>
     </section>
-    <section class="m-card" aria-label="Method"><div class="m-tree" id="more"></div></section>
+    <section class="m-card" aria-label="Méthode"><div class="m-tree" id="more"></div></section>
   </main>
-  <footer class="m-wrap m-foot"><p>No real money. Nothing here is investment advice. Data: DefiLlama (revenue, value locked), CoinGecko (size, supply), Hyperliquid (traders' positions). Refreshed every 30 minutes.</p></footer>
-  <script src="./defi.js?v=20261129-d1" defer></script>
+  <footer class="m-wrap m-foot"><p>Pas d'argent réel. Rien ici n'est un conseil d'investissement. Données : DefiLlama (revenus), CoinGecko (taille, tokens), Hyperliquid (paris des traders). Mis à jour toutes les 30 minutes.</p></footer>
+  <script src="./defi.js?v=20261129-d2" defer></script>
 </body>
 </html>
