@@ -72,7 +72,29 @@
       fold('What we know', null, know, { k: 'know' });
   }
 
+  function spark(a) {
+    const P = a.path; if (!P || P.length < 2) return '';
+    const W = 640, H = 120, pad = 8, t0 = P[0][0], t1 = P[P.length - 1][0];
+    const ys = P.map((p) => Math.log(Math.max(p[1], 1e-6))), y0 = Math.min(...ys, 0), y1 = Math.max(...ys, 0), dy = (y1 - y0) || 1;
+    const X = (t) => pad + (t - t0) / ((t1 - t0) || 1) * (W - 2 * pad), Y = (v) => H - pad - (Math.log(Math.max(v, 1e-6)) - y0) / dy * (H - 2 * pad);
+    const line = P.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('');
+    const near = (t) => { let b = P[0]; for (const p of P) { if (p[0] <= t) b = p; } return b[1]; };
+    const dots = [`<circle cx="${X(a.buy_t)}" cy="${Y(1)}" r="5" fill="#12804f"/>`].concat(a.sells.map((s) => `<circle cx="${X(s.t)}" cy="${Y(s.x_buy || near(s.t))}" r="5" fill="#c2373c"/>`)).join('');
+    return `<svg class="p-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Price path with buys and sells"><line x1="${pad}" x2="${W - pad}" y1="${Y(1)}" y2="${Y(1)}" stroke="#dde2ea" stroke-dasharray="4 4"/><path d="${line}" fill="none" stroke="#294882" stroke-width="2"/>${dots}</svg><p class="w-row-meta"><span style="color:#12804f">●</span> their buy · <span style="color:#c2373c">●</span> their sells · dashed line = their buy price</p>`;
+  }
+  async function exits() {
+    try {
+      const d = await (await fetch(`https://api.ithacapp.com/new/exits.json?t=${Date.now()}`, { cache: 'no-store' })).json();
+      const s = d.summary;
+      const head = `<p>${s.trades} long bets by ${s.wallets} wallets. On average the price peaked at <b>×${s.median_peak_x}</b> their buy. They sold at <b>${s.median_sell_pct_of_peak}%</b> of the peak price (median), <b>${s.median_min_after_peak} min</b> after the peak. ${s.sells_before_peak} sells came before the peak, ${s.sells_after_peak} after. ${s.partial_exits} of ${s.trades} bets were sold in several steps. Six hours after their last sale the price had moved <b>${s.median_after_exit_6h}%</b>.</p>`;
+      const rows = d.trades.map((a) => fold(`${tok(a.mint)} <span class="w-row-meta">${esc(short(a.wallet))} · held ${a.hold_h} h · peak ×${a.peak_x}${a.open ? ' · still holding' : ''}</span>`, sol(a.sol),
+        spark(a) + `<ul class="w-feed">${a.sells.map((x) => `<li><span>${esc(date(x.t))}</span><span class="sell">sell</span><span>${x.share}% of the bag · ×${x.x_buy} their buy · ${x.pct_of_peak}% of the peak · ${x.min_from_peak >= 0 ? `${x.min_from_peak} min after` : `${-x.min_from_peak} min before`} the peak${x.tweet_near && x.tweet_near.length ? ` · named on X by ${who(x.tweet_near)} within 30 min` : ''}</span></li>`).join('')}</ul>`,
+        { vc: cls(a.sol), k: `x${a.wallet}${a.mint}` })).join('');
+      $('exits').innerHTML = head + rows;
+    } catch (e) { $('exits').innerHTML = '<p class="lab-empty">Being computed, back in a few minutes.</p>'; }
+  }
   async function load() {
+    exits();
     const open = new Set([...document.querySelectorAll('details[open]')].map((x) => x.dataset.k));
     try {
       const d = await (await fetch(`${SRC}?t=${Date.now()}`, { cache: 'no-store' })).json();
