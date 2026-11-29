@@ -66,7 +66,24 @@
         fold('Buys we skipped, and why', `${d.n_rejected}`, rj ? `<ul class="w-feed">${rj}</ul>` : '<p>None yet.</p>', { k: box + 'srj' });
     } catch (e) { $(box).innerHTML = '<p class="lab-empty">Not available right now.</p>'; }
   }
+  const money = (x) => `${x > 0 ? '+' : x < 0 ? '−' : ''}$${num(Math.abs(Math.round(x)))}`;
+  const dlink = (p, mode) => mode === 'mexc'
+    ? `<a href="https://www.mexc.com/exchange/${esc(p.name)}_USDT" target="_blank" rel="noopener noreferrer">${esc(p.name)}</a> <span class="w-dex">MEXC</span>`
+    : `<a href="https://gmgn.ai/sol/token/${esc(p.id)}" target="_blank" rel="noopener noreferrer">${esc(p.name)}</a> <span class="w-dex">${esc(p.venue)}</span>`;
+  async function dexmex(mode) {
+    try {
+      const d = await (await fetch(`https://api.ithacapp.com/new/portfolio_${mode}.json?t=${Date.now()}`, { cache: 'no-store' })).json();
+      const op = d.open.map((p) => { const r = (p.last || p.entry) / p.entry * 100 - 100; return fold(`${dlink(p, mode)} <span class="w-row-meta">in ${ago(p.t)} ago</span>`, pct(r), kv([['We bought', esc(date(p.t))], ['Why', `volume ${p.ratio}× normal, price +${p.ch15}% in 15 min`], ['Value now', money(1000 * r / 100)]]), { vc: cls(r), k: `${mode}o${p.id}${p.t}` }); }).join('');
+      const cl = d.closed.slice().reverse().map((x) => { const r = x.pnl / d.stake * 100; return fold(`${dlink(x, mode)} <span class="w-row-meta">${esc(x.why)}</span>`, pct(r), kv([['In', esc(date(x.t))], ['Out', esc(date(x.exit_t))], ['Result after costs', money(x.pnl)], ['BTC over the same time', money(x.btc_pnl)]]), { vc: cls(r), k: `${mode}c${x.id}${x.t}` }); }).join('');
+      const wr = d.win_rate == null ? '—' : `${Math.round(d.win_rate * 100)}%`;
+      $(mode).innerHTML = `<p><b class="${cls(d.pnl_usd)}">${money(d.pnl_usd)}</b> on closed bets · BTC at the same moments ${money(d.btc_same_times_usd)} · <b class="${cls(d.vs_btc_usd)}">${money(d.vs_btc_usd)} vs BTC</b></p>
+        <p class="w-row-meta">${d.n_open} in progress · ${d.n_closed} closed · ${wr} won · without the best bet ${money(d.pnl_without_best)} · since ${esc(date(d.start))} · checked ${ago(d.updated)} ago</p>` +
+        fold('Bets in progress', `${d.n_open}`, op || '<p>None yet. A bet opens only when a token breaks out on volume.</p>', { k: mode + 'op' }) +
+        fold('Closed bets', `${d.n_closed}`, cl || '<p>None yet.</p>', { k: mode + 'cl' });
+    } catch (e) { $(mode).innerHTML = '<p class="lab-empty">Not available right now.</p>'; }
+  }
   async function load() {
+    dexmex('dex'); dexmex('mexc');
     strict(); strict('portfolio_filtered', 'filtered');
     const keep = new Set([...document.querySelectorAll('details[open]')].map((x) => x.dataset.k));
     try {
