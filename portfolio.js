@@ -77,7 +77,7 @@
       const cl = d.closed.slice().reverse().map((x) => { const r = x.pnl / d.stake * 100; return fold(`${dlink(x, mode)} <span class="w-row-meta">${esc(x.why)}</span>`, pct(r), kv([['In', esc(date(x.t))], ['Out', esc(date(x.exit_t))], ['Result after costs', money(x.pnl)], ['BTC over the same time', money(x.btc_pnl)]]), { vc: cls(r), k: `${mode}c${x.id}${x.t}` }); }).join('');
       const wr = d.win_rate == null ? '—' : `${Math.round(d.win_rate * 100)}%`;
       $(mode).innerHTML = `<p><b class="${cls(d.pnl_usd)}">${money(d.pnl_usd)}</b> on closed bets · BTC at the same moments ${money(d.btc_same_times_usd)} · <b class="${cls(d.vs_btc_usd)}">${money(d.vs_btc_usd)} vs BTC</b></p>
-        <p class="w-row-meta">${d.n_open} in progress · ${d.n_closed} closed · ${wr} won · without the best bet ${money(d.pnl_without_best)} · since ${esc(date(d.start))} · checked ${ago(d.updated)} ago</p>` +
+        <p class="w-row-meta">${d.n_open} in progress · ${d.n_closed} closed · ${wr} won · without the best bet ${money(d.pnl_without_best)} · since ${esc(date(d.start))} · checked ${ago(d.updated) === 'just now' ? 'just now' : ago(d.updated) + ' ago'}</p>` +
         fold('Bets in progress', `${d.n_open}`, op || '<p>None yet. A bet opens only when a token breaks out on volume.</p>', { k: mode + 'op' }) +
         fold('Closed bets', `${d.n_closed}`, cl || '<p>None yet.</p>', { k: mode + 'cl' });
     } catch (e) { $(mode).innerHTML = '<p class="lab-empty">Not available right now.</p>'; }
