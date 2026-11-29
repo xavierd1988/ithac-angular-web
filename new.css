@@ -445,3 +445,9 @@
 .lab-door:hover .lab-door-lens, .lab-door:focus-visible .lab-door-lens { transform: rotate(-12deg); }
 .lab-door:focus-visible { outline: 3px solid #294882; outline-offset: 6px; }
 @media (prefers-reduced-motion: reduce) { .lab-door, .lab-door-lens { transition: none; } }
+
+.defi-hero { display: block; margin: 0 auto 18px; max-width: 1100px; padding: 18px 22px; border-radius: 16px; background: #294882; color: #fff; text-decoration: none; box-shadow: 0 10px 26px #1b263b26; transition: transform .2s; }
+.defi-hero:hover, .defi-hero:focus-visible { transform: translateY(-2px); }
+.defi-hero-k { display: block; font-size: 12px; letter-spacing: .04em; color: #f5c542; font-weight: 600; }
+.defi-hero-t { display: block; font-size: 24px; font-weight: 700; margin: 2px 0 4px; }
+.defi-hero-s { display: block; font-size: 15px; opacity: .9; }
