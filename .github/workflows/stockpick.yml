@@ -1,0 +1,59 @@
+name: Café Dinelli Stock Pick
+
+# Paper portfolio robot (no real money). One run loops for ~5h40, playing a round
+# every ~10 minutes; the schedule below only restarts it. The concurrency group
+# keeps a single robot alive: a new run waits for the current one to finish.
+on:
+  schedule:
+    - cron: '7,27,47 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: stockpick
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  robot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: code
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install word list
+        run: pip install --quiet wordfreq
+
+      - name: Get the portfolio (stockpick-data branch)
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          url="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git clone --quiet --depth 1 --branch stockpick-data "$url" data; then
+            echo "portfolio found"
+          else
+            mkdir data && cd data && git init --quiet -b stockpick-data && git remote add origin "$url"
+          fi
+          cd "$GITHUB_WORKSPACE/data"
+          git config user.name "stockpick-robot"
+          git config user.email "stockpick-robot@users.noreply.github.com"
+
+      - name: Play rounds every 10 minutes
+        env:
+          DATA_DIR: data
+          RUN_SECONDS: '20100'
+          # keep a single commit on the data branch so the repo does not grow
+          COMMIT_CMD: >-
+            git -C data add -A &&
+            git -C data commit --quiet --amend --allow-empty -m "Stock Pick portfolio" 2>/dev/null ||
+            git -C data commit --quiet -m "Stock Pick portfolio";
+            git -C data push --quiet --force origin HEAD:stockpick-data
+        run: python code/stockpick/robot.py
