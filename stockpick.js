@@ -107,7 +107,7 @@
   }
 
   function feed(d) {
-    const rows = (d.moves || []).slice(0, 80).map((e) => {
+    const rows = (d.moves || []).filter((e) => e.kind !== 'wait').slice(0, 80).map((e) => {
       let ico, txt, v = '';
       if (e.kind === 'buy') { ico = '🛒'; txt = `<b>Achat</b> ${esc(e.name)} <span>« ${esc(e.why)} » · ${esc(e.where)}</span>`; }
       else if (e.kind === 'sell') {
