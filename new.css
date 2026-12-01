@@ -451,3 +451,11 @@
 .defi-hero-k { display: block; font-size: 12px; letter-spacing: .04em; color: #f5c542; font-weight: 600; }
 .defi-hero-t { display: block; font-size: 24px; font-weight: 700; margin: 2px 0 4px; }
 .defi-hero-s { display: block; font-size: 15px; opacity: .9; }
+
+.sp-home { display: flex; align-items: center; gap: 16px; margin: 0 auto 18px; max-width: 1100px; padding: 14px 22px; border-radius: 16px; background: #fff8e1; color: #1b263b; text-decoration: none; border: 1px solid #f5c54280; box-shadow: 0 8px 22px #1b263b14; transition: transform .2s; }
+.sp-home:hover, .sp-home:focus-visible { transform: translateY(-2px); }
+.sp-home:focus-visible { outline: 3px solid #294882; outline-offset: 4px; }
+.sp-home-ico { font-size: 34px; line-height: 1; }
+.sp-home-k { display: block; font-size: 12px; letter-spacing: .04em; color: #8a6200; font-weight: 600; }
+.sp-home-t { display: block; font-size: 20px; font-weight: 700; margin: 2px 0; color: #294882; }
+.sp-home-s { display: block; font-size: 14px; color: #5b6678; }

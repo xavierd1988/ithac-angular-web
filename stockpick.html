@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Café Dinelli Stock Pick · ITHAC</title>
+  <meta name="description" content="Un portefeuille pour jouer, sans argent réel : toutes les 10 minutes, le robot achète les actions dont parlent les tendances Google du Café Dinelli.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./stockpick.css?v=20261201-sp1">
+</head>
+<body>
+  <header class="sp-top">
+    <div class="sp-wrap">
+      <a class="sp-back" href="./index.html">← Classement des influenceurs</a>
+      <h1><span aria-hidden="true">☕</span> Café Dinelli <em>Stock Pick</em></h1>
+      <p class="sp-lead">Un portefeuille pour jouer, <b>sans argent réel</b>. Toutes les 10 minutes, le robot lit les tendances Google du Café Dinelli et achète les actions dont tout le monde parle.</p>
+    </div>
+  </header>
+
+  <main class="sp-wrap">
+    <section class="sp-hero" id="hero" aria-live="polite">
+      <p class="sp-empty">Le robot ouvre la caisse…</p>
+    </section>
+
+    <section class="sp-card sp-how" aria-labelledby="howTitle">
+      <h2 id="howTitle">La règle du jeu</h2>
+      <ol class="sp-steps">
+        <li><span class="sp-ico" aria-hidden="true">👀</span><b>Il lit</b><small>12 listes : News, Finance et Tech à New York, en Californie, aux États-Unis et dans le monde.</small></li>
+        <li><span class="sp-ico" aria-hidden="true">🛒</span><b>Il achète</b><small>1 000 $ de chaque action, ETF ou crypto citée. Toutes les bourses du monde.</small></li>
+        <li><span class="sp-ico" aria-hidden="true">⏱️</span><b>10 min après</b><small>Toujours citée et ça monte : il garde. Ça baisse : il vend.</small></li>
+        <li><span class="sp-ico" aria-hidden="true">👋</span><b>Plus citée ?</b><small>Il vend. La tendance est passée, on encaisse.</small></li>
+      </ol>
+    </section>
+
+    <section class="sp-card" aria-labelledby="curveTitle">
+      <div class="sp-head"><h2 id="curveTitle">La courbe de la tirelire</h2><span class="sp-sub" id="curveSub"></span></div>
+      <div id="curve" class="sp-curve"><p class="sp-empty">La courbe apparaît après quelques tours.</p></div>
+    </section>
+
+    <section class="sp-card" aria-labelledby="basketTitle">
+      <div class="sp-head"><h2 id="basketTitle">Dans le panier</h2><span class="sp-sub" id="basketSub"></span></div>
+      <div id="basket" class="sp-basket"><p class="sp-empty">Chargement…</p></div>
+    </section>
+
+    <div class="sp-two">
+      <section class="sp-card" aria-labelledby="feedTitle">
+        <div class="sp-head"><h2 id="feedTitle">Le fil des coups</h2></div>
+        <ul id="feed" class="sp-feed"><li class="sp-empty">Chargement…</li></ul>
+      </section>
+      <section class="sp-card" aria-labelledby="podTitle">
+        <div class="sp-head"><h2 id="podTitle">Quelle rubrique rapporte ?</h2></div>
+        <p class="sp-note">Gains et pertes des ventes, rangés selon la liste où l'action a été repérée.</p>
+        <div id="podium" class="sp-podium"><p class="sp-empty">Le podium se remplit après les premières ventes.</p></div>
+      </section>
+    </div>
+
+    <p class="sp-foot">Jeu d'apprentissage, aucun argent réel, ce n'est pas un conseil d'investissement. Prix : Yahoo Finance (parfois en différé). Tendances : <a href="https://www.dinelliscafe.com/" target="_blank" rel="noopener noreferrer">Café Dinelli</a>. Une action cotée à l'étranger est comptée dans sa monnaie : seul son % de hausse ou de baisse compte.</p>
+  </main>
+  <script src="./stockpick.js?v=20261201-sp1" defer></script>
+</body>
+</html>
