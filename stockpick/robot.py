@@ -62,6 +62,20 @@ ALIAS = {'amazon': 'AMZN', 'apple': 'AAPL', 'microsoft': 'MSFT', 'tesla': 'TSLA'
          'ford': 'F', 'anthropic': 'ANT', 'robinhood': 'HOOD', 'shopify': 'SHOP', 'amd': 'AMD', 'qualcomm': 'QCOM',
          'broadcom': 'AVGO', 'ibm': 'IBM', 'salesforce': 'CRM', 'airbnb': 'ABNB', 'doordash': 'DASH', 'snapchat': 'SNAP',
          'pinterest': 'PINS', 'reddit': 'RDDT', 'roblox': 'RBLX', 'zoom': None, 'visa': None, 'target': None}
+PLACES_COLOURS = set('''afghanistan albania algeria andorra angola argentina armenia australia austria azerbaijan bahamas bahrain
+bangladesh barbados belarus belgium belize benin bhutan bolivia bosnia botswana brazil brunei bulgaria burkina burundi cambodia
+cameroon canada chad chile china colombia comoros congo croatia cuba cyprus czechia denmark djibouti dominica ecuador egypt
+eritrea estonia eswatini ethiopia fiji finland france gabon gambia georgia germany ghana greece grenada guatemala guinea guyana
+haiti honduras hungary iceland india indonesia iran iraq ireland israel italy jamaica japan jordan kazakhstan kenya kiribati korea
+kosovo kuwait kyrgyzstan laos latvia lebanon lesotho liberia libya liechtenstein lithuania luxembourg madagascar malawi malaysia
+maldives mali malta mauritania mauritius mexico micronesia moldova monaco mongolia montenegro morocco mozambique myanmar namibia
+nauru nepal netherlands nicaragua niger nigeria norway oman pakistan palau palestine panama paraguay peru philippines poland
+portugal qatar romania russia rwanda samoa senegal serbia seychelles singapore slovakia slovenia somalia spain sudan suriname
+sweden switzerland syria taiwan tajikistan tanzania thailand togo tonga trinidad tunisia turkey turkmenistan tuvalu uganda ukraine
+uruguay uzbekistan vanuatu vatican venezuela vietnam yemen zambia zimbabwe scotland wales england greenland hawaii alaska texas
+florida california ohio dubai london paris tokyo berlin madrid rome moscow beijing shanghai mumbai delhi sydney toronto
+magenta cyan turquoise crimson scarlet indigo violet amber ivory beige maroon teal lavender fuchsia'''.split())
+
 try:
     from wordfreq import zipf_frequency
 except Exception:  # pragma: no cover
@@ -75,9 +89,11 @@ def distinctive(c):
         return ALIAS[c] is not None
     if c in STOP or len(c) < 3:
         return False
+    if c in PLACES_COLOURS:
+        return False
     if zipf_frequency is None:
         return False
-    return zipf_frequency(c, 'en') < 3.4
+    return all(zipf_frequency(c, lang) < 3.4 for lang in ('en', 'fr', 'es', 'de', 'pt', 'it'))
 
 def core(name):
     n = (name or '').lower().replace('.com', ' ').replace(',', ' ').replace("'s", '')
@@ -147,20 +163,45 @@ def match_title(title, word_cache):
 
 # ---------- prices ----------
 def price(symbol):
+    """Last price, or None when Yahoo's number looks wrong."""
     d = get('https://query1.finance.yahoo.com/v8/finance/chart/' + urllib.parse.quote(symbol) + '?interval=1m&range=1d')
     try:
-        meta = d['chart']['result'][0]['meta']
+        r = d['chart']['result'][0]
+        meta = r['meta']
         p = float(meta['regularMarketPrice'])
+        if p <= 0:
+            return None
+        # cross-check with the last real 1-minute close: a bad tick (like STARL at 0.000000002) is refused
+        closes = [c for c in ((r.get('indicators') or {}).get('quote') or [{}])[0].get('close') or [] if c]
+        if closes and not (0.8 <= p / closes[-1] <= 1.25):
+            print('price refused', symbol, p, closes[-1], flush=True)
+            return None
         open_now = False
         tp = (meta.get('currentTradingPeriod') or {}).get('regular') or {}
         ts = time.time()
         if tp and tp.get('start', 0) <= ts <= tp.get('end', 0):
             open_now = True
-        if meta.get('instrumentType') == 'CRYPTOCURRENCY':
+        crypto = meta.get('instrumentType') == 'CRYPTOCURRENCY'
+        if crypto:
             open_now = True
-        return {'price': p, 'currency': meta.get('currency') or '', 'open': open_now}
+        return {'price': p, 'currency': meta.get('currency') or '', 'open': open_now, 'crypto': crypto,
+                'volume': float(meta.get('regularMarketVolume') or 0)}
     except Exception:
         return None
+
+MIN_CRYPTO_VOLUME = 5_000_000   # $ traded in 24 h: below that the coin cannot really be bought
+JUNK_EXCHANGES = {'OID', 'Other OTC', 'PNK'}
+
+
+def buyable(asset, q):
+    if asset.get('type') == 'CRYPTOCURRENCY' or q.get('crypto'):
+        return q.get('volume', 0) >= MIN_CRYPTO_VOLUME
+    if asset.get('exchange') in JUNK_EXCHANGES:
+        return False
+    if q.get('currency') == 'USD' and q['price'] < 0.05:
+        return False
+    return True
+
 
 # ---------- state ----------
 def load_state():
@@ -170,7 +211,51 @@ def load_state():
     except Exception:
         return {'cash': START_CASH, 'started': now_iso(), 'positions': {}, 'trades': [], 'curve': [],
                 'cycles': 0, 'title_cache': {}, 'word_cache': {}, 'recent_sells': {}, 'by_rubric': {},
-                'last_collected': None, 'realized': 0.0, 'wins': 0, 'losses': 0}
+                'last_collected': None, 'realized': 0.0, 'wins': 0, 'losses': 0, 'version': 2}
+
+BAD = {'STARL-USD', 'ERG-USD', 'GYGC', 'LOGICIEL.BO', 'MAGENTA.BO', 'CXSE3.SA'}
+
+
+def cleanup_v2(state):
+    """Cancel every trade made on a wrong match or a wrong Yahoo price, as if it never happened."""
+    if state.get('version', 1) >= 2:
+        return
+    fake = 0.0
+    for e in state['trades']:
+        if e['symbol'] in BAD and e['kind'] == 'sell':
+            fake += e['pnl']
+            state['wins' if e['pnl'] >= 0 else 'losses'] -= 1
+    # rubric totals: take the fake P/L back out of the lists where those symbols were spotted
+    rub_fix = {}
+    for e in state['trades']:
+        if e['symbol'] in BAD and e['kind'] == 'buy' and e.get('where'):
+            rub_fix.setdefault(e['symbol'], e['where'])
+    for e in state['trades']:
+        if e['symbol'] in BAD and e['kind'] == 'sell':
+            r = rub_fix.get(e['symbol'])
+            if r and r in state['by_rubric']:
+                b = state['by_rubric'][r]
+                b['pnl'] -= e['pnl']
+                b['trades'] -= 1
+                b['wins'] -= 1 if e['pnl'] >= 0 else 0
+    state['by_rubric'] = {k: v for k, v in state['by_rubric'].items() if v['trades'] > 0}
+    state['cash'] -= fake
+    state['realized'] -= fake
+    # open positions on those symbols: give the $1,000 back
+    for sym in list(state['positions']):
+        if sym in BAD:
+            state['positions'].pop(sym)
+            state['cash'] += STAKE
+    state['trades'] = [e for e in state['trades'] if e['symbol'] not in BAD]
+    # redraw the curve without the fake Starlink money
+    starl_from = '2026-12-02T15:04:17Z'
+    state['curve'] = [[t, round(v - 45950.0, 2) if t >= starl_from and v > 140000 else v] for t, v in state['curve']]
+    state['title_cache'] = {}
+    state['word_cache'] = {}
+    state['recent_sells'] = {k: v for k, v in state['recent_sells'].items() if k not in BAD}
+    state['version'] = 2
+    print('cleanup v2 done, fake P/L removed:', round(fake, 2), flush=True)
+
 
 def save(state, public):
     os.makedirs(DATA_DIR, exist_ok=True)
@@ -260,6 +345,9 @@ def run_cycle(state):
         if not q:
             continue  # no price: keep, try again next round
         last = p['last_price']
+        if not (0.67 <= q['price'] / last <= 1.5):
+            print('jump ignored', sym, last, q['price'], flush=True)
+            continue
         if sym not in mentions:
             sell(sym, 'gone', q)
         elif q['price'] < last:
@@ -279,7 +367,7 @@ def run_cycle(state):
         if sym in pos:
             continue
         q = quotes.get(sym)
-        if not q or q['price'] <= 0:
+        if not q or q['price'] <= 0 or not buyable(m['asset'], q):
             continue
         rs = state['recent_sells'].get(sym)
         if rs and rs['why'] == 'falling' and q['price'] <= rs['price']:
@@ -310,7 +398,7 @@ def run_cycle(state):
     state['last_collected'] = collected_at
     state['curve'].append([ts, round(total, 2)])
     state['curve'] = state['curve'][-3000:]
-    state['trades'] = (events + state['trades'])[:600]
+    state['trades'] = ([e for e in events if e['kind'] in ('buy', 'sell')] + state['trades'])[:3000]
     state['last_cycle'] = ts
     state['last_titles'] = n_titles
     state['last_mentions'] = len(mentions)
@@ -345,6 +433,7 @@ def main():
     budget = float(os.environ.get('RUN_SECONDS', '20400'))  # ~5h40 then hand over
     t0 = time.time()
     state = load_state()
+    cleanup_v2(state)
     commit = os.environ.get('COMMIT_CMD')
     while True:
         last = state.get('last_cycle')
