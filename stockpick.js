@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const SRC = new URLSearchParams(location.search).get('src') ||
-    'https://raw.githubusercontent.com/xavierd1988/ithac-angular-web/stockpick-data/stockpick.json';
+    'https://raw.githubusercontent.com/xavierd1988/ithac-angular-web/stockpick-live/stockpick.json';
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const usd = (n, d = 0) => (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d }) + ' $';
