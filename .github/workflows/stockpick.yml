@@ -35,16 +35,28 @@ jobs:
       - name: Install word list
         run: pip install --quiet wordfreq
 
-      - name: Get the portfolio (stockpick-data branch)
+      - name: Get the portfolio (newest of stockpick-live / stockpick-data)
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           url="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          if git clone --quiet --depth 1 --branch stockpick-data "$url" data; then
-            echo "portfolio found"
+          git clone --quiet --depth 1 --branch stockpick-data "$url" old || mkdir old
+          if git clone --quiet --depth 1 --branch stockpick-live "$url" data; then
+            echo "live portfolio found"
           else
-            mkdir data && cd data && git init --quiet -b stockpick-data && git remote add origin "$url"
+            mkdir data && cd data && git init --quiet -b stockpick-live && git remote add origin "$url" && cd ..
           fi
+          python3 - <<'PY'
+          import json, shutil
+          def last(p):
+              try:
+                  return json.load(open(p)).get('last_cycle') or ''
+              except Exception:
+                  return ''
+          if last('old/state.json') > last('data/state.json'):
+              shutil.copy('old/state.json', 'data/state.json')
+              print('took the newer state from stockpick-data')
+          PY
           cd "$GITHUB_WORKSPACE/data"
           git config user.name "stockpick-robot"
           git config user.email "stockpick-robot@users.noreply.github.com"
@@ -58,5 +70,5 @@ jobs:
             git -C data add -A &&
             git -C data commit --quiet --amend --allow-empty -m "Stock Pick portfolio" 2>/dev/null ||
             git -C data commit --quiet -m "Stock Pick portfolio";
-            git -C data push --quiet --force origin HEAD:stockpick-data
+            git -C data push --quiet --force origin HEAD:stockpick-live
         run: python code/stockpick/robot.py
