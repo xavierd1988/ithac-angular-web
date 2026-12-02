@@ -62,20 +62,6 @@ ALIAS = {'amazon': 'AMZN', 'apple': 'AAPL', 'microsoft': 'MSFT', 'tesla': 'TSLA'
          'ford': 'F', 'anthropic': 'ANT', 'robinhood': 'HOOD', 'shopify': 'SHOP', 'amd': 'AMD', 'qualcomm': 'QCOM',
          'broadcom': 'AVGO', 'ibm': 'IBM', 'salesforce': 'CRM', 'airbnb': 'ABNB', 'doordash': 'DASH', 'snapchat': 'SNAP',
          'pinterest': 'PINS', 'reddit': 'RDDT', 'roblox': 'RBLX', 'zoom': None, 'visa': None, 'target': None}
-PLACES_COLOURS = set('''afghanistan albania algeria andorra angola argentina armenia australia austria azerbaijan bahamas bahrain
-bangladesh barbados belarus belgium belize benin bhutan bolivia bosnia botswana brazil brunei bulgaria burkina burundi cambodia
-cameroon canada chad chile china colombia comoros congo croatia cuba cyprus czechia denmark djibouti dominica ecuador egypt
-eritrea estonia eswatini ethiopia fiji finland france gabon gambia georgia germany ghana greece grenada guatemala guinea guyana
-haiti honduras hungary iceland india indonesia iran iraq ireland israel italy jamaica japan jordan kazakhstan kenya kiribati korea
-kosovo kuwait kyrgyzstan laos latvia lebanon lesotho liberia libya liechtenstein lithuania luxembourg madagascar malawi malaysia
-maldives mali malta mauritania mauritius mexico micronesia moldova monaco mongolia montenegro morocco mozambique myanmar namibia
-nauru nepal netherlands nicaragua niger nigeria norway oman pakistan palau palestine panama paraguay peru philippines poland
-portugal qatar romania russia rwanda samoa senegal serbia seychelles singapore slovakia slovenia somalia spain sudan suriname
-sweden switzerland syria taiwan tajikistan tanzania thailand togo tonga trinidad tunisia turkey turkmenistan tuvalu uganda ukraine
-uruguay uzbekistan vanuatu vatican venezuela vietnam yemen zambia zimbabwe scotland wales england greenland hawaii alaska texas
-florida california ohio dubai london paris tokyo berlin madrid rome moscow beijing shanghai mumbai delhi sydney toronto
-magenta cyan turquoise crimson scarlet indigo violet amber ivory beige maroon teal lavender fuchsia'''.split())
-
 try:
     from wordfreq import zipf_frequency
 except Exception:  # pragma: no cover
@@ -89,11 +75,9 @@ def distinctive(c):
         return ALIAS[c] is not None
     if c in STOP or len(c) < 3:
         return False
-    if c in PLACES_COLOURS:
-        return False
     if zipf_frequency is None:
         return False
-    return all(zipf_frequency(c, lang) < 3.4 for lang in ('en', 'fr', 'es', 'de', 'pt', 'it'))
+    return zipf_frequency(c, 'en') < 3.4
 
 def core(name):
     n = (name or '').lower().replace('.com', ' ').replace(',', ' ').replace("'s", '')
@@ -189,18 +173,35 @@ def price(symbol):
     except Exception:
         return None
 
-MIN_CRYPTO_VOLUME = 5_000_000   # $ traded in 24 h: below that the coin cannot really be bought
-JUNK_EXCHANGES = {'OID', 'Other OTC', 'PNK'}
+# "Technically possible" = the asset really traded at least our $1,000 order during its last session.
+MIN_DAY_TRADED_USD = STAKE
+SUBUNIT = {'GBp': ('GBP', 100), 'GBX': ('GBP', 100), 'ILA': ('ILS', 100), 'ZAc': ('ZAR', 100), 'ZAC': ('ZAR', 100)}
+_fx = {}
+
+
+def usd_rate(cur):
+    """How many USD one unit of `cur` is worth (None if unknown)."""
+    if not cur or cur == 'USD':
+        return 1.0
+    base, div = SUBUNIT.get(cur, (cur.upper(), 1))
+    if base not in _fx:
+        d = get('https://query1.finance.yahoo.com/v8/finance/chart/' + base + 'USD=X?interval=1d&range=5d', tries=2)
+        try:
+            _fx[base] = float(d['chart']['result'][0]['meta']['regularMarketPrice'])
+        except Exception:
+            _fx[base] = None
+    return _fx[base] / div if _fx[base] else None
 
 
 def buyable(asset, q):
-    if asset.get('type') == 'CRYPTOCURRENCY' or q.get('crypto'):
-        return q.get('volume', 0) >= MIN_CRYPTO_VOLUME
-    if asset.get('exchange') in JUNK_EXCHANGES:
-        return False
-    if q.get('currency') == 'USD' and q['price'] < 0.05:
-        return False
-    return True
+    if q.get('crypto'):
+        traded = q.get('volume', 0)  # Yahoo gives crypto volume already in dollars
+    else:
+        rate = usd_rate(q.get('currency'))
+        if rate is None:
+            return True  # unknown currency: do not block
+        traded = q.get('volume', 0) * q['price'] * rate
+    return traded >= MIN_DAY_TRADED_USD
 
 
 # ---------- state ----------
@@ -213,11 +214,13 @@ def load_state():
                 'cycles': 0, 'title_cache': {}, 'word_cache': {}, 'recent_sells': {}, 'by_rubric': {},
                 'last_collected': None, 'realized': 0.0, 'wins': 0, 'losses': 0, 'version': 2}
 
-BAD = {'STARL-USD', 'ERG-USD', 'GYGC', 'LOGICIEL.BO', 'MAGENTA.BO', 'CXSE3.SA'}
+# STARL-USD: bought at a Yahoo price that never traded (0.000000002 $ vs ~0.000000094 $ all day) and $92 traded.
+# GYGC ($160 traded) and MAGENTA.BO (~$440 traded): a $1,000 order was bigger than the whole day's market.
+BAD = {'STARL-USD', 'GYGC', 'MAGENTA.BO'}
 
 
 def cleanup_v2(state):
-    """Cancel every trade made on a wrong match or a wrong Yahoo price, as if it never happened."""
+    """Cancel only the trades that could not technically have happened."""
     if state.get('version', 1) >= 2:
         return
     fake = 0.0
@@ -250,8 +253,6 @@ def cleanup_v2(state):
     # redraw the curve without the fake Starlink money
     starl_from = '2026-12-02T15:04:17Z'
     state['curve'] = [[t, round(v - 45950.0, 2) if t >= starl_from and v > 140000 else v] for t, v in state['curve']]
-    state['title_cache'] = {}
-    state['word_cache'] = {}
     state['recent_sells'] = {k: v for k, v in state['recent_sells'].items() if k not in BAD}
     state['version'] = 2
     print('cleanup v2 done, fake P/L removed:', round(fake, 2), flush=True)
