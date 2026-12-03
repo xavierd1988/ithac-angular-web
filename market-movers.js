@@ -7,7 +7,7 @@
   const status = document.getElementById('mmStatus');
   const results = document.getElementById('mmResults');
   const search = document.getElementById('mmSearch');
-  const state = { people: roster.map(M.fallbackPerson), sort: 'tweets', query: '', generatedAt: null, open: new Set() };
+  const state = { people: roster.map(M.fallbackPerson), sort: 'google', query: '', generatedAt: null, open: new Set() };
   const e = M.esc;
   const date = value => {
     if (!value || !Number.isFinite(Date.parse(value))) return 'indisponible';

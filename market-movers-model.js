@@ -51,6 +51,8 @@
       name: person.name, xHandle: person.xHandle || null, xStatus: person.xStatus || (person.xHandle ? 'verified' : 'unverified') }));
   }
   function applyFreshness(people, snapshot, now = Date.now()) {
+    const configuredGoogleHours = snapshot.google?.maxAgeHours;
+    const googleMaxAgeHours = typeof configuredGoogleHours === 'number' && Number.isFinite(configuredGoogleHours) && configuredGoogleHours >= 1 && configuredGoogleHours <= 168 ? configuredGoogleHours : 24;
     const exportTime = Date.parse(snapshot.generatedAt || '');
     const exportOld = !Number.isFinite(exportTime) || now - exportTime > 24 * 3600000;
     return people.map(person => {
@@ -60,7 +62,7 @@
       if (['complete', 'partial'].includes(p.tweetStatus) &&
           (exportOld || !Number.isFinite(tweetTime) || now - tweetTime > 4 * 3600000)) p.tweetStatus = 'stale';
       if (p.googleStatus === 'ok' &&
-          (exportOld || !Number.isFinite(googleTime) || now - googleTime > 24 * 3600000)) p.googleStatus = 'stale';
+          (exportOld || !Number.isFinite(googleTime) || now - googleTime > googleMaxAgeHours * 3600000)) p.googleStatus = 'stale';
       return p;
     });
   }

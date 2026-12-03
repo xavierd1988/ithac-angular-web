@@ -66,3 +66,15 @@ test('the shipped catalogue has the 100 Worth people plus Donald Trump exactly o
   assert.equal(new Set(handles).size, handles.length);
   assert.ok(roster.every(p => p.id && p.name && (p.xStatus !== 'verified' || /^[A-Za-z0-9_]{1,15}$/.test(p.xHandle))));
 });
+
+
+test('Google freshness follows the bounded provider contract without extending missing or invalid ages', () => {
+  const now = Date.parse('2026-12-08T12:00:00Z');
+  const person = { googleStatus: 'ok', googleIndex: 25, googleUpdatedAt: '2026-12-06T12:00:00Z' };
+  const snapshot = { generatedAt: '2026-12-08T12:00:00Z', google: { maxAgeHours: 120 } };
+  assert.equal(M.applyFreshness([person], snapshot, now)[0].googleStatus, 'ok');
+  for (const invalid of [undefined, null, '120', Infinity, 10000]) {
+    assert.equal(M.applyFreshness([person], { ...snapshot, google: { maxAgeHours: invalid } }, now)[0].googleStatus, 'stale');
+  }
+  assert.equal(M.applyFreshness([{ ...person, googleUpdatedAt: '2026-12-02T12:00:00Z' }], snapshot, now)[0].googleStatus, 'stale');
+});
