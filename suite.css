@@ -165,14 +165,14 @@ body.suite-page{--bg:var(--suite-bg);--canvas:var(--suite-bg);--surface:var(--su
 @media(max-width:1099px){.suite-nav-link{font-size:12px}}
 
 /* Clear glass, sharp black and bright gold. Text and status colours stay solid. */
-:root{--suite-bg:#020203;--suite-panel:rgba(14,14,17,.82);--suite-panel-raised:rgba(28,28,31,.88);--suite-border:rgba(255,226,155,.21);--suite-gold:#edc462;--suite-text:#faf9f6;--suite-muted:#b3b3ba}
-html{background:#020203}
-body.suite-page{font-size:16px;background:radial-gradient(ellipse at 82% -10%,rgba(255,255,255,.12),transparent 47%),radial-gradient(ellipse at 28% 42%,rgba(237,196,98,.045),transparent 40%),#020203;background-attachment:fixed;--dim:#a4a4ad;--faint:#a4a4ad;--line-strong:#75633b;--navy:#edc462;--gold:#edc462}
-.suite-rail{background:linear-gradient(150deg,rgba(255,255,255,.075),transparent 38%),rgba(4,4,6,.85);border-right-color:rgba(237,196,98,.25);backdrop-filter:blur(28px) saturate(130%);-webkit-backdrop-filter:blur(28px) saturate(130%);box-shadow:inset -1px 0 rgba(255,255,255,.035)}
+:root{--suite-bg:#000;--suite-panel:rgba(14,14,17,.82);--suite-panel-raised:rgba(28,28,31,.88);--suite-border:rgba(255,226,155,.21);--suite-gold:#edc462;--suite-text:#faf9f6;--suite-muted:#b3b3ba}
+html{background:#000}
+body.suite-page{font-size:16px;background:#000;--dim:#a4a4ad;--faint:#a4a4ad;--line-strong:#75633b;--navy:#edc462;--gold:#edc462}
+.suite-rail{background:#000;border-right-color:rgba(237,196,98,.18);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
 .suite-brand{color:#fff!important}.suite-brand img{border-radius:25%}.suite-nav-caption{color:#ac9f7c;font-size:12px;letter-spacing:.12em}
 .suite-nav-link{color:#c8c8ce!important;font-size:14px}
 .suite-nav-link.is-current{color:#ffe39a!important;background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(237,196,98,.075));border-color:rgba(237,196,98,.58);box-shadow:inset 0 1px rgba(255,255,255,.2),inset 2px 0 #edc462,0 7px 20px #0005}
-.suite-mobile-header{background:linear-gradient(150deg,rgba(255,255,255,.085),transparent 75%),rgba(4,4,5,.88);border-color:rgba(237,196,98,.24)}
+.suite-mobile-header{background:#000;border-color:rgba(237,196,98,.18)}
 .suite-page :is(.list-card,.mm-list-card,.wallet-row,.filter-panel,#traders-view,.g-sheet,.suite-card,.suite-status section){background:linear-gradient(145deg,rgba(255,255,255,.075),transparent 42%),rgba(10,10,13,.83);border:1px solid rgba(237,196,98,.24);box-shadow:inset 0 1px rgba(255,255,255,.11),0 14px 35px #0005;backdrop-filter:blur(22px) saturate(125%);-webkit-backdrop-filter:blur(22px) saturate(125%)}
 .suite-page :is(.leaderboard-head,.mm-table-head,.list-heading,.trader-heading){background:linear-gradient(120deg,rgba(255,255,255,.07),transparent),rgba(16,16,19,.9);color:#d6c59f}
 .suite-page :is(.leaderboard-summary:hover,.mm-summary:hover,.wallet-summary:hover){background:rgba(255,255,255,.045)}
@@ -191,9 +191,14 @@ body.suite-page{font-size:16px;background:radial-gradient(ellipse at 82% -10%,rg
 .suite-page .lead,.suite-page .mm-deck{margin-top:8px;font-size:14px}
 @media(max-width:1099px){
  .suite-rail{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;background:none}
- .suite-primary-nav{background:linear-gradient(135deg,rgba(255,255,255,.12),transparent 62%),rgba(5,5,7,.83);border-top-color:rgba(237,196,98,.45);box-shadow:inset 0 1px rgba(255,255,255,.12),0 -10px 30px #0005;backdrop-filter:blur(32px) saturate(150%);-webkit-backdrop-filter:blur(32px) saturate(150%)}
- .suite-nav-link.is-current{box-shadow:inset 0 1px rgba(255,255,255,.3),0 2px 8px #0005}
- .suite-nav-link{font-size:12px}
+ body.suite-page{padding-bottom:calc(114px + env(safe-area-inset-bottom,0px))}
+ .suite-primary-nav{inset:auto auto calc(12px + env(safe-area-inset-bottom,0px)) 50%;transform:translateX(-50%);width:min(430px,calc(100% - 30px));min-height:74px;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:8px;border:1px solid rgba(255,255,255,.18);border-radius:27px;background:linear-gradient(155deg,rgba(255,255,255,.09),rgba(255,255,255,.015) 45%),rgba(20,20,24,.18);box-shadow:inset 0 1px rgba(255,255,255,.18),inset 0 -1px rgba(255,255,255,.04),0 8px 30px #0007;backdrop-filter:blur(30px) saturate(135%);-webkit-backdrop-filter:blur(30px) saturate(135%)}
+ .suite-nav-link{position:relative;display:flex;align-items:center;justify-content:center;min-height:56px;min-width:44px;padding:0;border:1px solid rgba(255,255,255,.08);border-radius:19px;background:linear-gradient(145deg,rgba(255,255,255,.06),transparent 65%);box-shadow:inset 0 1px rgba(255,255,255,.09);color:rgba(255,255,255,.68)!important}
+ .suite-nav-link svg{width:25px;height:25px;opacity:1;stroke-width:1.5}
+ .suite-nav-link>span{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .suite-nav-link:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff!important}
+ .suite-nav-link.is-current{color:#f3c75b!important;border-color:rgba(243,199,91,.45);background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(243,199,91,.04) 60%);box-shadow:inset 0 1px rgba(255,255,255,.24),inset 0 -1px rgba(243,199,91,.12)}
+ .suite-nav-link:focus-visible{outline:2px solid #ffe8a1;outline-offset:3px}
 }
 @media(prefers-reduced-transparency:reduce){
  .suite-rail,.suite-primary-nav,.suite-page :is(.list-card,.mm-list-card,.wallet-row,.filter-panel,#traders-view,.g-sheet,.suite-card){backdrop-filter:none;-webkit-backdrop-filter:none;background-color:#0a0a0c}
