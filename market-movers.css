@@ -1,0 +1,96 @@
+/* The existing ITHAC royal blue, gold mark and white ranking surface. */
+.ranking-switch { display: flex; flex-wrap: wrap; gap: 6px; width: fit-content; margin: 0 auto 24px; padding: 5px; border: 1px solid #dce1eb; border-radius: 999px; background: #fff; }
+.ranking-switch a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 9px 22px; border-radius: 999px; color: #294882; text-decoration: none; font-size: 15px; font-weight: 600; }
+.ranking-switch a[aria-current="page"] { color: #fff; background: #061055; }
+.ranking-switch a:hover { box-shadow: inset 0 0 0 1px #294882; }
+.mm-page { font-size: 16px; }
+.mm-content { width: min(1180px, calc(100% - 2 * var(--gutter))); margin: 0 auto; }
+.mm-intro { margin-bottom: 24px; }
+.mm-intro .cover-inner { padding-block: 32px; }
+.mm-brand { display: inline-block; margin-bottom: 14px; color: #f5c542; text-decoration: none; font-size: 14px; font-weight: 700; letter-spacing: .16em; }
+.mm-deck { margin: 14px 0 0; font-size: clamp(16px, 2vw, 21px); color: #fff; }
+.mm-period { margin: 15px 0 0; color: #e1e7ff; font-size: 14px; }
+.mm-period span { margin-inline: 6px; color: #f5c542; }
+.mm-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 15px; }
+.mm-sort { display: inline-flex; gap: 4px; padding: 4px; border-radius: 10px; border: 1px solid #dce1eb; background: #fff; }
+.mm-sort button { min-height: 44px; padding: 10px 22px; background: transparent; color: #294882; border-radius: 7px; font-size: 16px; }
+.mm-sort button[aria-pressed="true"] { color: #061055; background: #f5c542; font-weight: 700; }
+.mm-search { min-width: min(100%, 290px); }
+.mm-search input { width: 100%; min-height: 46px; padding: 10px 13px; border: 1px solid #c6cfdc; border-radius: 8px; background: #fff; color: #1b263b; font-size: 16px; }
+.mm-explainer { margin: 0 0 9px; color: #4f5e72; font-size: 14px; line-height: 1.55; }
+.mm-status { margin: 0 0 18px; color: #4f5e72; font-size: 14px; line-height: 1.55; }
+.mm-status.mm-unavailable { padding: 12px 14px; border-left: 3px solid #bf8e28; background: #fff6dc; color: #634900; border-radius: 0 6px 6px 0; }
+.mm-list-card { border: 1px solid #dce1eb; border-radius: 8px; background: #fff; overflow: hidden; }
+.mm-table-head, .mm-summary { display: grid; grid-template-columns: 42px minmax(150px, 1.15fr) 110px 100px minmax(175px, 1fr); gap: 16px; align-items: center; padding: 14px 22px; }
+.mm-table-head { background: #f0f3f8; color: #4f5e72; font-size: 14px; font-weight: 600; }
+.mm-table-head > :nth-child(3), .mm-table-head > :nth-child(4) { text-align: right; }
+.mm-person { border-top: 1px solid #e1e6ed; }
+.mm-person:first-child { border-top: 0; }
+.mm-summary { position: relative; min-height: 92px; cursor: pointer; list-style: none; }
+.mm-summary::-webkit-details-marker { display: none; }
+.mm-summary:hover { background: #f8f9fc; }
+.mm-person[open] > .mm-summary { background: #f0f3fa; }
+.mm-summary::after { position: absolute; inset-inline-end: 8px; top: 44%; width: 5px; height: 5px; border: solid #728199; border-width: 0 1px 1px 0; content: ''; transform: rotate(45deg); }
+.mm-person[open] > .mm-summary::after { transform: rotate(225deg); }
+.mm-rank { color: #6a778c; font-size: 16px; font-variant-numeric: tabular-nums; }
+.mm-person:nth-child(-n+3) .mm-rank { color: #967019; font-weight: 700; }
+.mm-name { display: grid; gap: 5px; min-width: 0; }
+.mm-name strong { font-weight: 650; font-size: 16px; line-height: 1.25; overflow-wrap: anywhere; }
+.mm-name small { color: #5a687c; font-size: 13px; overflow-wrap: anywhere; }
+.mm-metric { display: grid; gap: 5px; min-width: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.mm-metric b { color: #1d3568; font-size: 21px; font-weight: 600; }
+.mm-metric small { color: #5a687c; font-size: 13px; line-height: 1.35; }
+.mm-google b { color: #536481; }
+.mm-markets { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; min-width: 0; }
+.mm-chip { display: inline-flex; gap: 5px; align-items: baseline; max-width: 100%; padding: 4px 7px; border-radius: 5px; background: #eef2f9; color: #294882; font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
+.mm-chip > span:first-child { flex: none; }
+.mm-market-empty { color: #667388; font-size: 13px; line-height: 1.4; }
+.mm-pending { color: #826012; font-size: 13px; line-height: 1.4; }
+.mm-detail { padding: 18px 22px 22px 80px; border-top: 1px solid #dce1eb; background: #f7f9fc; }
+.mm-detail a { color: #294882; text-underline-offset: 3px; }
+.mm-detail-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; margin-bottom: 12px; color: #526176; font-size: 14px; line-height: 1.6; }
+.mm-detail-meta p { margin: 0; }
+.mm-detail-note { margin: 0 0 12px; color: #526176; font-size: 14px; line-height: 1.6; }
+.mm-tweets { margin: 0; padding: 0; list-style: none; }
+.mm-tweet { padding: 15px 0; border-top: 1px solid #dce1eb; }
+.mm-tweet:first-child { border-top: 0; }
+.mm-tweet-head { display: flex; flex-wrap: wrap; gap: 6px 15px; align-items: center; color: #526176; font-size: 14px; }
+.mm-tweet-text { margin: 10px 0; color: #1b263b; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px; line-height: 1.6; }
+.mm-empty { padding: 24px; margin: 0; color: #526176; font-size: 16px; }
+.mm-results { color: #526176; font-size: 14px; margin: 14px 0 22px; }
+.mm-method { border-top: 1px solid #dce1eb; color: #526176; font-size: 14px; line-height: 1.7; }
+.mm-method > summary { padding: 16px 0; color: #294882; cursor: pointer; font-weight: 600; }
+.mm-method > div { max-width: 850px; padding-bottom: 8px; }
+.mm-method p { margin: 0 0 14px; }
+.mm-method a { color: #294882; text-underline-offset: 3px; }
+@media (max-width: 950px) {
+  .mm-table-head, .mm-summary { grid-template-columns: 30px minmax(145px, 1fr) 95px 84px minmax(130px, .9fr); gap: 12px; padding-inline: 16px; }
+  .mm-detail { padding-left: 58px; }
+}
+@media (max-width: 700px) {
+  .mm-content { width: calc(100% - 24px); }
+  .mm-intro .cover-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding-block: 25px; }
+  .mm-intro .cover-mark { width: 68px; }
+  .mm-intro h1 { font-size: clamp(34px, 8.5vw, 48px); }
+  .mm-brand { margin-bottom: 10px; }
+  .mm-deck { line-height: 1.5; max-width: 250px; }
+  .ranking-switch { margin-bottom: 20px; }
+  .ranking-switch a { padding-inline: 20px; }
+  .mm-toolbar { gap: 12px; }
+  .mm-search { flex: 1 1 100%; }
+  .mm-sort { width: 100%; }
+  .mm-sort button { flex: 1; padding-inline: 12px; }
+  .mm-table-head { display: none; }
+  .mm-summary { grid-template-columns: 26px minmax(0, 1fr) minmax(0, 1fr); gap: 10px 12px; padding: 16px 20px 16px 12px; }
+  .mm-rank { grid-row: 1 / 4; align-self: start; padding-top: 2px; font-size: 14px; }
+  .mm-name { grid-column: 2 / -1; }
+  .mm-name strong { font-size: 17px; }
+  .mm-metric { grid-row: 2; text-align: left; }
+  .mm-metric b { font-size: 22px; }
+  .mm-metric small { font-size: 13px; }
+  .mm-markets { grid-row: 3; grid-column: 2 / -1; }
+  .mm-summary::after { inset-inline-end: 9px; top: 22px; }
+  .mm-detail { padding: 16px; }
+  .mm-tweet-text { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .mm-page * { scroll-behavior: auto; } }
