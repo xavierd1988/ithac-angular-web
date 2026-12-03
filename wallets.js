@@ -131,6 +131,23 @@
   } });
   let traderReader;
   function currentReader() { return activeView === 'activity' ? activityReader : traderReader; }
+  function linkedView() {
+    if (location.hash === '#traders') return 'traders';
+    if (location.hash === '#activity') return 'activity';
+    return new URLSearchParams(location.search).get('view') === 'traders' ? 'traders' : 'activity';
+  }
+  function selectView(view, updateLocation = false) {
+    if (!['activity', 'traders'].includes(view)) return;
+    if (updateLocation) {
+      const url = new URL(location.href); url.searchParams.delete('view'); url.hash = view;
+      history.replaceState(null, '', url);
+    }
+    if (activeView === view) return;
+    currentReader().cancel(); activeView = view;
+    document.querySelectorAll('button[data-view]').forEach(node => node.setAttribute('aria-pressed', String(node.dataset.view === view)));
+    $('activity-view').hidden = view !== 'activity'; $('traders-view').hidden = view !== 'traders';
+    sourceHeader(currentReader().state()); refreshCurrent();
+  }
   function schedule() { clearTimeout(pollTimer); if (!document.hidden) pollTimer = setTimeout(refreshCurrent, POLL); }
   async function refreshCurrent() { clearTimeout(pollTimer); const reader = currentReader(); if (!document.hidden) { await reader.refresh(); if (!document.hidden && reader === currentReader() && reader.state().canceled) await reader.refresh(); } schedule(); }
   function renderFilters() { visibleRows = PAGE; if (rendered) renderWallets(rendered); }
@@ -221,14 +238,10 @@
       }
       if (!state.snapshot && state.error) replace($('trader-list'), [el('p', 'Trader observations are unavailable. Use Refresh to try again.', 'empty-state')]);
     } });
-    document.querySelectorAll('button[data-view]').forEach(button => button.addEventListener('click', () => {
-      if (activeView === button.dataset.view) return;
-      currentReader().cancel(); activeView = button.dataset.view;
-      document.querySelectorAll('button[data-view]').forEach(node => node.setAttribute('aria-pressed', String(node === button)));
-      $('activity-view').hidden = activeView !== 'activity'; $('traders-view').hidden = activeView !== 'traders';
-      sourceHeader(currentReader().state()); refreshCurrent();
-    }));
+    document.querySelectorAll('button[data-view]').forEach(button => button.addEventListener('click', () => selectView(button.dataset.view, true)));
   }
   setupTraders();
-  refreshCurrent();
+  window.addEventListener('hashchange', () => selectView(linkedView()));
+  window.addEventListener('popstate', () => selectView(linkedView()));
+  if (linkedView() === 'traders') selectView('traders'); else refreshCurrent();
 })();
