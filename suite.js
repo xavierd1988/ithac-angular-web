@@ -37,11 +37,11 @@
   fragment.append(skip);
   const rail = document.createElement('aside');
   rail.className = 'suite-rail';
-  rail.innerHTML = `<a class="suite-brand" href="./index.html" aria-label="ITHAC overview"><img src="./ithac-cross.svg" alt="" width="38" height="38"><span>ITHAC<small>Independent perspective</small></span></a><p class="suite-nav-caption">Workspace</p><nav id="suite-navigation" class="suite-primary-nav" aria-label="Main navigation">${linkMarkup}</nav><div class="suite-rail-bottom"><a class="suite-garage-link" href="./garage.html#garage">Open Garage</a><span class="suite-rail-note">Signals. Context. Evidence.</span></div>`;
+  rail.innerHTML = `<a class="suite-brand" href="./index.html" aria-label="ITHAC overview"><img src="./ithac-app-icon.svg?v=20261203-glass2" alt="" width="48" height="48"><span>ITHAC</span></a><p class="suite-nav-caption">Workspace</p><nav id="suite-navigation" class="suite-primary-nav" aria-label="Main navigation">${linkMarkup}</nav><div class="suite-rail-bottom"><a class="suite-garage-link" href="./garage.html#garage">Garage</a></div>`;
   fragment.append(rail);
   const mobile = document.createElement('header');
   mobile.className = 'suite-mobile-header';
-  mobile.innerHTML = '<a class="suite-brand" href="./index.html" aria-label="ITHAC overview"><img src="./ithac-cross.svg" alt="" width="27" height="27"><span>ITHAC</span></a><a class="suite-mobile-garage" href="./garage.html#garage">Garage</a>';
+  mobile.innerHTML = '<a class="suite-brand" href="./index.html" aria-label="ITHAC overview"><img src="./ithac-app-icon.svg?v=20261203-glass2" alt="" width="34" height="34"><span>ITHAC</span></a><a class="suite-mobile-garage" href="./garage.html#garage">Garage</a>';
   fragment.append(mobile);
   body.prepend(fragment);
   window.addEventListener('hashchange', updateSkip);

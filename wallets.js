@@ -68,8 +68,8 @@
       price.append(el('strong', money(trade.usd)), el('span', shortAddress(trade.txHash), 'trade-meta')); price.title = fullUsd.format(trade.usd);
       row.append(name, price); tradeList.append(row);
     }
-    if (!trades.length) tradeList.append(el('p', 'No matching transaction is in the returned recent feed. The flow totals above may include other captured trades.', 'detail-note'));
-    transactions.append(tradeList, el('p', 'Links open the chain explorer. Only captured transaction initiators are shown.', 'detail-note'));
+    if (!trades.length) tradeList.append(el('p', 'No matching recent transaction returned. Totals may include other captured trades.', 'detail-note'));
+    transactions.append(tradeList, el('p', 'Chain-explorer links · captured transaction initiators only.', 'detail-note'));
     grid.append(flows, transactions); body.append(addressRow, grid); details.append(summary, body); return details;
   }
   function updateAssetFilter(snapshot) {
@@ -85,12 +85,12 @@
     $('window-label').textContent = stamp(snapshot.windowStart) + ' → ' + stamp(snapshot.windowEnd) + (filters.asset === 'all' ? ' · captured flows' : ' · selected-asset flows; last seen uses returned transactions');
     const list = $('wallet-list');
     if (!rows.length) {
-      const message = !snapshot.wallets.length && allUnavailable ? 'Source requests are unavailable. No activity total can be inferred.' : !snapshot.wallets.length ? 'No wallet trades have been captured in the included pool feeds yet.' : 'No displayed wallets match these filters.';
+      const message = !snapshot.wallets.length && allUnavailable ? 'Source unavailable; activity totals unknown.' : !snapshot.wallets.length ? 'No trades captured in the selected pools yet.' : 'No displayed wallets match these filters.';
       replace(list, [el('p', message, 'empty-state')]);
     } else replace(list, rows.slice(0, visibleRows).map(wallet => walletRow(wallet, snapshot)));
     $('show-more').hidden = rows.length <= visibleRows;
     const c = snapshot.coverage;
-    $('list-note').textContent = (rows.length ? 'Showing ' + count(Math.min(rows.length, visibleRows)) + ' of ' + count(rows.length) + ' matches. ' : '') + 'Search covers this snapshot: ' + count(c.walletsReturned) + ' of ' + count(c.walletsTotal) + ' captured wallets returned. Net buy is buys minus sells, not profit.';
+    $('list-note').textContent = (rows.length ? 'Showing ' + count(Math.min(rows.length, visibleRows)) + ' of ' + count(rows.length) + ' matches. ' : '') + 'Snapshot: ' + count(c.walletsReturned) + ' of ' + count(c.walletsTotal) + ' captured wallets. Net buy = buys − sells, not profit or holdings.';
   }
   function renderCoverage(snapshot) {
     $('asset-rules-text').textContent = 'Curated CoinGecko assets, including established memecoins · market cap ≥ ' + money(snapshot.coverage.minMarketCapUsd) + ' · Pump.fun-origin tokens excluded · both trade legs approved · pool age ≥ 30 days · liquidity ≥ $1m · 24-hour volume ≥ $100k.';
@@ -111,7 +111,7 @@
       if (a.selectedAt) name.append(el('p', 'Pool selected ' + stamp(a.selectedAt)));
       row.append(name, values); return row;
     });
-    replace($('included-assets'), assets.length ? assets : [el('p', 'No pool selection was returned. This does not establish zero network activity.', 'muted')]);
+    replace($('included-assets'), assets.length ? assets : [el('p', 'No pools returned; network activity unknown.', 'muted')]);
     const c = snapshot.coverage, notes = [el('p', 'Collector started: ' + stamp(snapshot.startedAt) + '. Snapshot generated: ' + stamp(snapshot.generatedAt) + '.'), el('p', 'Market-cap policy checked: ' + stamp(snapshot.policy.marketCapsAsOf) + (c.assetPolicyStatus ? ' · ' + c.assetPolicyStatus : '') + '.'), el('p', 'Recent transaction feed: ' + count(c.tradesReturned) + ' of ' + count(c.tradesTotal) + ' captured trades returned. Each selected pool request is limited to ' + count(c.tradeLimitPerPool) + ' recent trades; trades between requests can be missed.')];
     for (const note of c.limitations) notes.push(el('p', note));
     replace($('coverage-notes'), notes);
@@ -168,7 +168,7 @@
   function omissionText(reasons) {
     const labels = { outside_curated_assets: 'outside the curated assets', market_cap_or_origin_unverified: 'market cap or origin unverified', invalid_position: 'invalid source rows' };
     const entries = Object.entries(reasons).filter(([, n]) => n > 0).map(([key, n]) => count(n) + ' ' + (labels[key] || key.replaceAll('_', ' ')));
-    return entries.length ? 'Positions omitted from this view: ' + entries.join(' · ') + '.' : 'No positions were omitted among the source rows received.';
+    return entries.length ? 'Positions omitted from this view: ' + entries.join(' · ') + '.' : 'No source positions omitted.';
   }
   function traderRow(wallet) {
     const details = el('details', undefined, 'wallet-row trader-row'), summary = el('summary', undefined, 'wallet-summary trader-summary');
@@ -186,7 +186,7 @@
     const body = el('div', undefined, 'wallet-detail'), address = el('div', undefined, 'detail-address'); address.append(el('code', wallet.address), link('Open Hyperliquid account ↗', M.traderLink(wallet.address)));
     const meta = el('p', 'Account volume · month ' + money(wallet.volumeMonthUsd) + ' · all time ' + money(wallet.volumeAllTimeUsd) + '. Position source time: ' + stamp(wallet.sourceAt) + '.', 'detail-note');
     body.append(address, meta);
-    if (wallet.status !== 'ok') body.append(el('p', wallet.status === 'unavailable' ? 'Open-position data is unavailable. Account performance above comes from the separately dated leaderboard.' : 'Partial open-position data. The total eligible position count is unavailable.', 'detail-note'));
+    if (wallet.status !== 'ok') body.append(el('p', wallet.status === 'unavailable' ? 'Positions unavailable. Account metrics use the separately dated leaderboard.' : 'Partial positions; eligible total unknown.', 'detail-note'));
     if (wallet.excludedPositions) body.append(el('p', omissionText(wallet.excludedPositions), 'detail-note'));
     const list = el('div', undefined, 'position-list');
     for (const position of wallet.positions) {
@@ -201,10 +201,10 @@
   }
   function renderTraderRows(snapshot) {
     const rows = M.selectTraders(snapshot, traderFilters), monthly = traderFilters.period === 'month';
-    $('trader-window').textContent = (monthly ? 'Month' : 'All-time') + ' account PnL for ' + count(rows.length) + ' matching accounts. Sorted within the monthly selected sample. Leaderboard as of ' + stamp(snapshot.leaderboardAsOf) + '.';
+    $('trader-window').textContent = (monthly ? 'Month' : 'All-time') + ' account PnL · ' + count(rows.length) + ' matches · monthly-selected sample. Leaderboard: ' + stamp(snapshot.leaderboardAsOf) + '. Positions source: ' + stamp(snapshot.positionsSourceAt) + ' · received ' + stamp(snapshot.positionsObservedAt) + '. ' + (snapshot.coverage.tradersUnavailable ? count(snapshot.coverage.tradersUnavailable) + ' position requests unavailable.' : '');
     $('trader-pnl-heading').textContent = monthly ? 'Account PnL · month' : 'Account PnL · all time';
-    replace($('trader-list'), rows.length ? rows.map(traderRow) : [el('p', snapshot.wallets.length ? 'No sampled traders match these filters.' : 'No trader observations are available. This does not establish zero positions or profit.', 'empty-state')]);
-    const c = snapshot.coverage, notes = [el('h3', 'Source & selection'), el('p', 'Hyperliquid leaderboard account PnL and ROI are global account figures, including assets outside this selection. They are not the realized return of the eligible positions below.'), el('p', 'Account value is the leaderboard value, not a live margin balance. Open positions are filtered separately: curated assets, market cap ≥ ' + money(c.minMarketCapUsd) + ', with Pump.fun-origin tokens excluded.'), el('p', 'Accounts requested: ' + count(c.tradersRequested) + ' · position requests unavailable: ' + count(c.tradersUnavailable) + '. Results are a monthly-PnL-selected sample of up to 30 accounts, not every Hyperliquid trader. All-time sorting only reorders that same sample.'), el('p', 'Leaderboard fetched: ' + stamp(snapshot.leaderboardFetchedAt) + '. Positions received: ' + stamp(snapshot.positionsObservedAt) + '. Asset policy checked: ' + stamp(c.assetPolicyAsOf) + '.')];
+    replace($('trader-list'), rows.length ? rows.map(traderRow) : [el('p', snapshot.wallets.length ? 'No sampled traders match these filters.' : 'No trader observations; positions and profit unknown.', 'empty-state')]);
+    const c = snapshot.coverage, notes = [el('p', 'Hyperliquid PnL and ROI cover the whole account, including other assets. They are not realized returns for the displayed positions.'), el('p', 'Account value comes from the leaderboard, not live margin. Positions: curated assets, market cap ≥ ' + money(c.minMarketCapUsd) + ', with Pump.fun-origin tokens excluded.'), el('p', 'Accounts requested: ' + count(c.tradersRequested) + ' · position requests unavailable: ' + count(c.tradersUnavailable) + '. Up to 30 accounts selected by monthly PnL. All-time sorting reorders this sample, not all Hyperliquid traders.'), el('p', 'Leaderboard fetched: ' + stamp(snapshot.leaderboardFetchedAt) + '. Positions received: ' + stamp(snapshot.positionsObservedAt) + '. Asset policy checked: ' + stamp(c.assetPolicyAsOf) + '.')];
     for (const limitation of c.limitations) notes.push(el('p', limitation));
     if (c.excludedPositions) notes.push(el('p', omissionText(c.excludedPositions)));
     if (c.assetPolicyStatus) notes.push(el('p', 'Asset policy status: ' + c.assetPolicyStatus + '.'));
@@ -219,7 +219,7 @@
     const periodLabel = el('label'), periodSelect = el('select'); periodLabel.append(el('span', 'Account PnL period'), periodSelect);
     for (const [value, label] of [['month', 'Month'], ['all', 'All time']]) { const option = el('option', label); option.value = value; periodSelect.append(option); }
     controls.append(inputLabel, assetLabel, periodLabel);
-    const scope = el('p', 'PnL and ROI are account-wide, including other assets. Open positions are filtered separately.', 'trader-scope'); controls.after(scope);
+    const scope = el('p', 'Account-wide PnL and ROI. Open positions are filtered separately.', 'trader-scope'); controls.after(scope);
     const heading = el('div', undefined, 'list-heading trader-heading'); heading.setAttribute('aria-hidden', 'true');
     for (const title of ['Account', 'Account PnL · month', 'Account ROI', 'Account value', 'Permitted shown', 'Positions checked', '']) heading.append(el('span', title));
     heading.children[1].id = 'trader-pnl-heading'; $('trader-list').before(heading);

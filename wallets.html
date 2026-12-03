@@ -3,24 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#08090b">
+  <meta name="theme-color" content="#020203">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Explore captured wallet flows across established crypto assets, with the pools, sources and collection coverage shown.">
+  <meta name="description" content="Captured wallet flows and Hyperliquid traders, with source dates and coverage.">
   <title>Wallet Tracker · ITHAC</title>
-  <link rel="icon" type="image/svg+xml" href="./ithac-app-icon.svg">
-  <link rel="apple-touch-icon" sizes="180x180" href="./ithac-app-touch.png">
+  <link rel="icon" type="image/svg+xml" href="./ithac-app-icon.svg?v=20261203-glass2">
+  <link rel="apple-touch-icon" sizes="180x180" href="./ithac-app-touch.png?v=20261203-glass2">
   <link rel="stylesheet" href="./wallets.css?v=20261203-wallet2">
   <script src="./wallets-model.js?v=20261203-wallet1" defer></script>
-  <script src="./wallets.js?v=20261203-suite1" defer></script>
-  <link rel="stylesheet" href="./suite.css?v=20261203-suite1">
-  <script src="./suite.js?v=20261203-suite1" defer></script>
+  <script src="./wallets.js?v=20261203-glass2" defer></script>
+  <link rel="stylesheet" href="./suite.css?v=20261203-glass2">
+  <script src="./suite.js?v=20261203-glass2" defer></script>
 </head>
 <body class="suite-page suite-wallets" data-page="wallets">
   <a class="skip" href="#wallet-results">Skip to wallet activity</a>
   <header class="hero">
     <div class="wrap">
-      <nav class="top-nav" aria-label="Main navigation"><a class="wordmark" href="./index.html">ITHAC</a><a class="back-link" href="./index.html">← Influencer ranking</a></nav>
-      <div class="hero-copy"><p class="eyebrow">ACTIVITY & PERFORMANCE</p><h1>Wallet Tracker<span class="title-dot" aria-hidden="true">.</span></h1><p class="lead">Wallet activity and trader performance, with the source in view.</p><img class="ithac-cross" src="./ithac-cross.svg" alt="" width="104" height="98"></div>
+      <nav class="top-nav" aria-label="Main navigation"><a class="wordmark" href="./index.html">ITHAC</a><a class="back-link" href="./index.html">← Overview</a></nav>
+      <div class="hero-copy"><p class="eyebrow">ACTIVITY & PERFORMANCE</p><h1>Wallet Tracker<span class="title-dot" aria-hidden="true">.</span></h1><p class="lead">On-chain flows. Hyperliquid traders.</p><img class="ithac-cross" src="./ithac-app-icon.svg?v=20261203-glass2" alt="" width="104" height="98"></div>
       <div class="source-line"><span id="snapshot-status" class="status-pill">Loading snapshot</span><span id="last-success">Waiting for source data</span><button id="refresh" type="button">Refresh <span aria-hidden="true">↻</span></button></div>
     </div>
   </header>
@@ -34,27 +34,27 @@
     </section>
     <section id="wallet-results" class="results" aria-labelledby="results-title" tabindex="-1">
       <div class="section-head"><div><p class="eyebrow">CAPTURED ACTIVITY</p><h2 id="results-title">Wallets</h2></div><p id="result-count" role="status" aria-live="polite">Loading the first snapshot…</p></div>
-      <p id="window-label" class="window-label">Rolling 24 hours, limited to observations since collection started.</p>
+      <p id="window-label" class="window-label">Rolling 24h · captured observations only.</p>
       <div class="list-heading" aria-hidden="true"><span>Wallet / network</span><span>Assets</span><span>Trades</span><span>Buys · USD</span><span>Sells · USD</span><span>Net buy · USD</span><span>Last seen</span><span></span></div>
       <div id="wallet-list" class="wallet-list"><p class="empty-state">Loading captured wallet activity…</p></div>
-      <div class="list-bottom"><p id="list-note">Amounts describe captured trades, not wallet balances.</p><button id="show-more" class="outline-button" type="button" hidden>Show 50 more</button></div>
+      <div class="list-bottom"><p id="list-note">Captured flows, not profit or holdings.</p><button id="show-more" class="outline-button" type="button" hidden>Show 50 more</button></div>
     </section>
-    <details id="coverage" class="coverage" open>
-      <summary><span><span class="eyebrow">THE OBSERVATION WINDOW</span><strong>Coverage, pools & selection</strong></span><span class="disclosure-mark" aria-hidden="true"></span></summary>
+    <details id="coverage" class="coverage">
+      <summary><span><span class="eyebrow">SOURCES & LIMITS</span><strong>Coverage, pools & selection</strong></span><span class="disclosure-mark" aria-hidden="true"></span></summary>
       <div class="coverage-body">
-        <p class="method-lead">This is a partial view of recent pool trades, not a complete wallet history. Net buy flow means captured buys minus sells; it is not profit or holdings. The transaction initiator may be a router, bot or service rather than the economic owner.</p>
+        <p class="method-lead">Partial pool-trade history. Net buy is captured buys minus sells, not profit or holdings. A transaction initiator may be a router, bot or service, rather than the economic owner.</p>
         <div id="coverage-networks" class="coverage-networks"><p class="muted">Network coverage will appear with the snapshot.</p></div>
         <div class="selection-rules"><h3>Included asset rules</h3><p id="asset-rules-text">Curated CoinGecko assets, including established memecoins · market cap ≥ $10m · Pump.fun-origin tokens excluded · both trade legs approved · pool age ≥ 30 days · liquidity ≥ $1m · 24-hour volume ≥ $100k.</p></div>
         <div class="included-head"><h3>Included pools & assets</h3><p>Actual snapshot selection</p></div>
         <div id="included-assets" class="included-assets"><p class="muted">No pool selection received yet.</p></div>
         <div id="coverage-notes" class="coverage-notes"></div>
-        <p class="source-credit">Source: <a href="https://www.geckoterminal.com/" target="_blank" rel="noopener noreferrer">GeckoTerminal pool trades</a>, with CoinGecko asset metadata. Collection runs every 10 minutes; this page checks every 5 minutes while visible.</p>
+        <p class="source-credit">Source: <a href="https://www.geckoterminal.com/" target="_blank" rel="noopener noreferrer">GeckoTerminal pool trades</a>, with CoinGecko asset metadata. Collected every 10 minutes; checked every 5 minutes while visible.</p>
       </div>
     </details>
     </div>
-    <section id="traders-view" hidden aria-labelledby="traders-title"><div class="section-head"><div><p class="eyebrow">HYPERLIQUID</p><h2 id="traders-title">Top traders</h2></div></div><div id="trader-controls"></div><p id="trader-window" class="window-label"></p><div id="trader-list" class="wallet-list"></div><div id="trader-coverage" class="coverage-body"></div></section>
+    <section id="traders-view" hidden aria-labelledby="traders-title"><div class="section-head"><div><p class="eyebrow">HYPERLIQUID</p><h2 id="traders-title">Top traders</h2></div></div><div id="trader-controls"></div><p id="trader-window" class="window-label"></p><div id="trader-list" class="wallet-list"></div><details class="coverage trader-method"><summary><span><strong>Source & selection</strong></span><span class="disclosure-mark" aria-hidden="true"></span></summary><div id="trader-coverage" class="coverage-body"></div></details></section>
   </main>
-  <footer class="wrap footer"><a href="./index.html">ITHAC</a><p>Observed flows. Sources and limits in view.</p><a href="./status.html">Service status</a></footer>
+  <footer class="wrap footer"><a href="./index.html">ITHAC</a><p>Captured activity. Partial coverage.</p><a href="./status.html">Service status</a></footer>
   <noscript><p class="noscript">Enable JavaScript to read the public wallet snapshot.</p></noscript>
 </body>
 </html>

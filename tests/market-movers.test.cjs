@@ -11,18 +11,18 @@ test('both descending sorts keep unavailable values after real zero and do not m
   assert.equal(people[0].id, 'Zero');
 });
 test('zero, incomplete collection, stale data and unavailable are distinct', () => {
-  assert.deepEqual(M.tweetMetric(person('Zero', 0, 0)), { value: '0', label: '0 tweet · 7 jours' });
+  assert.deepEqual(M.tweetMetric(person('Zero', 0, 0)), { value: '0', label: '0 tweets · 7 days' });
   assert.equal(M.tweetMetric(person('Partial', 4, 0, { tweetStatus: 'partial' })).value, '≥ 4');
   assert.equal(M.tweetMetric(person('Missing', null, null)).value, '—');
-  assert.equal(M.tweetMetric(person('Old', 9, 0, { tweetStatus: 'stale' })).label, 'Collecte à actualiser');
+  assert.equal(M.tweetMetric(person('Old', 9, 0, { tweetStatus: 'stale' })).label, 'Collection overdue');
   assert.equal(M.googleMetric(person('Missing', 0, null)).value, '—');
   assert.equal(M.googleMetric(person('Zero', 0, 0)).value, '0');
-  assert.equal(M.googleMetric(person('Tiny', 0, 0.01)).value, '< 0,1');
+  assert.equal(M.googleMetric(person('Tiny', 0, 0.01)).value, '< 0.1');
   assert.equal(M.metric(person('Old', 0, 90, { googleStatus: 'stale' }), 'google'), null);
 });
 test('unverified account remains in Google ranking without attributing tweets', () => {
   const p = person('Unknown', null, 34, { xHandle: null, xStatus: 'unverified', tweetStatus: 'unverified' });
-  assert.equal(M.tweetMetric(p).label, 'Compte X non vérifié');
+  assert.equal(M.tweetMetric(p).label, 'Unverified X account');
   assert.equal(M.metric(p, 'google'), 34);
 });
 test('canonical roster retains all 101 entries when an export is partial', () => {

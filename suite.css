@@ -163,3 +163,38 @@ body.suite-page{--bg:var(--suite-bg);--canvas:var(--suite-bg);--surface:var(--su
 .suite-status h1 .pulse{background:var(--suite-gold);animation:none}
 .suite-rail-note{font-size:12px}.suite-brand small{font-size:10px}
 @media(max-width:1099px){.suite-nav-link{font-size:12px}}
+
+/* Clear glass, sharp black and bright gold. Text and status colours stay solid. */
+:root{--suite-bg:#020203;--suite-panel:rgba(14,14,17,.82);--suite-panel-raised:rgba(28,28,31,.88);--suite-border:rgba(255,226,155,.21);--suite-gold:#edc462;--suite-text:#faf9f6;--suite-muted:#b3b3ba}
+html{background:#020203}
+body.suite-page{font-size:16px;background:radial-gradient(ellipse at 82% -10%,rgba(255,255,255,.12),transparent 47%),radial-gradient(ellipse at 28% 42%,rgba(237,196,98,.045),transparent 40%),#020203;background-attachment:fixed;--dim:#a4a4ad;--faint:#a4a4ad;--line-strong:#75633b;--navy:#edc462;--gold:#edc462}
+.suite-rail{background:linear-gradient(150deg,rgba(255,255,255,.075),transparent 38%),rgba(4,4,6,.85);border-right-color:rgba(237,196,98,.25);backdrop-filter:blur(28px) saturate(130%);-webkit-backdrop-filter:blur(28px) saturate(130%);box-shadow:inset -1px 0 rgba(255,255,255,.035)}
+.suite-brand{color:#fff!important}.suite-brand img{border-radius:25%}.suite-nav-caption{color:#ac9f7c;font-size:12px;letter-spacing:.12em}
+.suite-nav-link{color:#c8c8ce!important;font-size:14px}
+.suite-nav-link.is-current{color:#ffe39a!important;background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(237,196,98,.075));border-color:rgba(237,196,98,.58);box-shadow:inset 0 1px rgba(255,255,255,.2),inset 2px 0 #edc462,0 7px 20px #0005}
+.suite-mobile-header{background:linear-gradient(150deg,rgba(255,255,255,.085),transparent 75%),rgba(4,4,5,.88);border-color:rgba(237,196,98,.24)}
+.suite-page :is(.list-card,.mm-list-card,.wallet-row,.filter-panel,#traders-view,.g-sheet,.suite-card,.suite-status section){background:linear-gradient(145deg,rgba(255,255,255,.075),transparent 42%),rgba(10,10,13,.83);border:1px solid rgba(237,196,98,.24);box-shadow:inset 0 1px rgba(255,255,255,.11),0 14px 35px #0005;backdrop-filter:blur(22px) saturate(125%);-webkit-backdrop-filter:blur(22px) saturate(125%)}
+.suite-page :is(.leaderboard-head,.mm-table-head,.list-heading,.trader-heading){background:linear-gradient(120deg,rgba(255,255,255,.07),transparent),rgba(16,16,19,.9);color:#d6c59f}
+.suite-page :is(.leaderboard-summary:hover,.mm-summary:hover,.wallet-summary:hover){background:rgba(255,255,255,.045)}
+.suite-page :is(.leaderboard-entry[open]>.leaderboard-summary,.mm-person[open]>.mm-summary,.wallet-row[open]>.wallet-summary){background:rgba(237,196,98,.07)}
+.suite-page :is(.ranking-period,.view-tabs,.mm-sort){border:1px solid rgba(255,255,255,.22);background:linear-gradient(140deg,rgba(255,255,255,.12),rgba(255,255,255,.025));box-shadow:inset 0 1px rgba(255,255,255,.14),0 8px 24px #0004;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.suite-page :is(.period-button.active,.view-tabs button[aria-pressed=true],.mm-sort button[aria-pressed=true],.network-tabs button[aria-pressed=true]){color:#ffe8ab;border-color:rgba(237,196,98,.6);background:linear-gradient(140deg,rgba(255,255,255,.14),rgba(237,196,98,.13));box-shadow:inset 0 1px rgba(255,255,255,.2)}
+.suite-page .period-glider{background:linear-gradient(140deg,rgba(255,255,255,.14),rgba(237,196,98,.12));border-color:rgba(237,196,98,.55)}
+.suite-page :is(.filter-fields input,.filter-fields select,.mm-search input,.ranking-footer-search input,.ranking-footer-order select){background:linear-gradient(120deg,rgba(255,255,255,.045),transparent),rgba(0,0,0,.65);border-color:rgba(255,255,255,.23);color:#fafafa}
+.suite-page :is(.source-line button,.outline-button,.pager button,.new-more,.suite-button){color:#ffe3a0;border-color:rgba(237,196,98,.45);background:linear-gradient(135deg,rgba(255,255,255,.11),rgba(255,255,255,.015));box-shadow:inset 0 1px rgba(255,255,255,.16)}
+.suite-page :is(.mm-chip,.asset-chip){color:#ffe3a0;border-color:rgba(237,196,98,.3);background:rgba(237,196,98,.075)}
+.suite-page :is(.mm-name strong,.mm-metric b,.leaderboard-name,.coverage-network strong,.flow-row strong){color:#fbfbfb}
+.suite-page :is(.coverage-notes,.source-credit,.detail-note,.selection-rules p,.trader-scope,.method-lead,.mm-detail-note){color:#b8b8c0}
+.suite-page :is(.page-intro,.hero,.garage-band){border-color:rgba(237,196,98,.22)}
+.suite-page .page-intro h1,.suite-page .hero h1{color:#fff;font-weight:550}
+.suite-page :is(.cover-inner,.hero){padding-top:27px;padding-bottom:23px}
+.suite-page .lead,.suite-page .mm-deck{margin-top:8px;font-size:14px}
+@media(max-width:1099px){
+ .suite-rail{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;background:none}
+ .suite-primary-nav{background:linear-gradient(135deg,rgba(255,255,255,.12),transparent 62%),rgba(5,5,7,.83);border-top-color:rgba(237,196,98,.45);box-shadow:inset 0 1px rgba(255,255,255,.12),0 -10px 30px #0005;backdrop-filter:blur(32px) saturate(150%);-webkit-backdrop-filter:blur(32px) saturate(150%)}
+ .suite-nav-link.is-current{box-shadow:inset 0 1px rgba(255,255,255,.3),0 2px 8px #0005}
+ .suite-nav-link{font-size:12px}
+}
+@media(prefers-reduced-transparency:reduce){
+ .suite-rail,.suite-primary-nav,.suite-page :is(.list-card,.mm-list-card,.wallet-row,.filter-panel,#traders-view,.g-sheet,.suite-card){backdrop-filter:none;-webkit-backdrop-filter:none;background-color:#0a0a0c}
+}

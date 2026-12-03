@@ -6,11 +6,11 @@
 }(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
   const markets = Object.freeze({
-    equities: { icon: '📈', label: 'Actions' },
-    bonds: { icon: '🏦', label: 'Taux et obligations' },
-    fx: { icon: '💱', label: 'Devises' },
-    energy: { icon: '🛢️', label: 'Énergie' },
-    commodities: { icon: '⛏️', label: 'Matières premières' },
+    equities: { icon: '📈', label: 'Equities' },
+    bonds: { icon: '🏦', label: 'Rates & bonds' },
+    fx: { icon: '💱', label: 'Currencies' },
+    energy: { icon: '🛢️', label: 'Energy' },
+    commodities: { icon: '⛏️', label: 'Commodities' },
     crypto: { icon: '₿', label: 'Crypto' }
   });
   const finite = value => typeof value === 'number' && Number.isFinite(value) && value >= 0;
@@ -28,18 +28,18 @@
   }
   function tweetMetric(person) {
     const status = person.tweetStatus;
-    if (status === 'unverified' || person.xStatus !== 'verified') return { value: '—', label: 'Compte X non vérifié' };
-    if (!finite(person.tweetCount)) return { value: '—', label: status === 'partial' ? 'Collecte incomplète' : 'Collecte indisponible' };
-    if (status === 'stale') return { value: `≥ ${person.tweetCount.toLocaleString('fr-FR')}`, label: 'Collecte à actualiser' };
-    if (status === 'partial') return { value: `≥ ${person.tweetCount.toLocaleString('fr-FR')}`, label: 'Collecte incomplète' };
-    if (status !== 'complete') return { value: '—', label: 'Collecte indisponible' };
-    return { value: person.tweetCount.toLocaleString('fr-FR'), label: person.tweetCount === 0 ? '0 tweet · 7 jours' : 'Tweets · 7 jours' };
+    if (status === 'unverified' || person.xStatus !== 'verified') return { value: '—', label: 'Unverified X account' };
+    if (!finite(person.tweetCount)) return { value: '—', label: status === 'partial' ? 'Incomplete collection' : 'Collection unavailable' };
+    if (status === 'stale') return { value: `≥ ${person.tweetCount.toLocaleString('en-US')}`, label: 'Collection overdue' };
+    if (status === 'partial') return { value: `≥ ${person.tweetCount.toLocaleString('en-US')}`, label: 'Incomplete collection' };
+    if (status !== 'complete') return { value: '—', label: 'Collection unavailable' };
+    return { value: person.tweetCount.toLocaleString('en-US'), label: person.tweetCount === 0 ? '0 tweets · 7 days' : 'Tweets · 7 days' };
   }
   function googleMetric(person) {
-    if (person.googleStatus === 'stale') return { value: '—', label: 'Google · à actualiser' };
-    if (person.googleStatus !== 'ok' || !finite(person.googleIndex)) return { value: '—', label: 'Google · indisponible' };
-    return { value: person.googleIndex > 0 && person.googleIndex < 0.1 ? '< 0,1'
-      : Number(person.googleIndex.toFixed(1)).toLocaleString('fr-FR'), label: 'Google · /100' };
+    if (person.googleStatus === 'stale') return { value: '—', label: 'Google · overdue' };
+    if (person.googleStatus !== 'ok' || !finite(person.googleIndex)) return { value: '—', label: 'Google · unavailable' };
+    return { value: person.googleIndex > 0 && person.googleIndex < 0.1 ? '< 0.1'
+      : Number(person.googleIndex.toFixed(1)).toLocaleString('en-US'), label: 'Google · /100' };
   }
   function fallbackPerson(person) {
     return { ...person, xStatus: person.xStatus || (person.xHandle ? 'verified' : 'unverified'), tweetCount: null,

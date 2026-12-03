@@ -146,7 +146,7 @@
         box.querySelector('.new-tweet-list').insertAdjacentHTML('beforeend', inWindow.slice(10).map((t) => tweetItem(t, username)).join(''));
       });
     }).catch(() => {
-      if (entry.isConnected) box.innerHTML = '<p class="new-tweets-note">The tweets could not be loaded. Try again in a moment.</p>';
+      if (entry.isConnected) box.innerHTML = '<p class="new-tweets-note">Tweets unavailable. Try again shortly.</p>';
     });
   }
 
@@ -302,7 +302,7 @@
       }
       if (box.hidden) return;
       const item = (c) => callItem(c, resultIn(c));
-      box.innerHTML = `<p class="new-tweets-note">Each call counts in the score ${SPAN[win]} after it was made.</p>`
+      box.innerHTML = `<p class="new-tweets-note">Calls enter the score after ${SPAN[win]}.</p>`
         + `<ol class="new-call-list">${pending.slice(0, 10).map(item).join('')}</ol>`
         + (pending.length > 10 ? `<button class="new-more" type="button">Show ${pending.length - 10} more</button>` : '');
       box.querySelector('.new-more')?.addEventListener('click', (event) => {
@@ -321,7 +321,7 @@
       // Calls are scored for independent accounts only.
       const note = typeOf(account || {}) !== 'independent' ? 'Calls are scored for independent accounts only.'
         : state.wsAt ? 'No call found.'
-        : state.wsFailed ? 'The calls could not be loaded. Try again in a moment.' : 'Loading the calls…';
+        : state.wsFailed ? 'Calls unavailable. Try again shortly.' : 'Loading the calls…';
       box.innerHTML = `<p class="new-tweets-note">${note}</p>`;
       return;
     }
@@ -613,6 +613,6 @@
         .catch(() => { state.wsFailed = true; render(); });
     })
     .catch(() => {
-      list.innerHTML = '<p class="empty">The list of accounts could not be loaded. Try again in a moment.</p>';
+      list.innerHTML = '<p class="empty">Accounts unavailable. Try again shortly.</p>';
     });
 })();

@@ -4,70 +4,70 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#08090b">
+  <meta name="theme-color" content="#020203">
   <meta name="description" content="Your Ithac workspace: Market Movers, crypto research and observed wallet activity, with dated sources and coverage in view.">
   <title>Overview · ITHAC</title>
-  <link rel="icon" type="image/svg+xml" href="./ithac-app-icon.svg">
-  <link rel="apple-touch-icon" href="./ithac-app-touch.png?v=20261203-suite1">
-  <link rel="stylesheet" href="./suite.css?v=20261203-suite1">
-  <link rel="stylesheet" href="./dashboard.css?v=20261203-suite1">
-  <script src="./suite.js?v=20261203-suite1" defer></script>
-  <script src="./market-movers-model.js?v=20261203-2" defer></script>
-  <script src="./dashboard-model.js?v=20261203-suite1" defer></script>
-  <script src="./dashboard.js?v=20261203-suite1" defer></script>
+  <link rel="icon" type="image/svg+xml" href="./ithac-app-icon.svg?v=20261203-glass2">
+  <link rel="apple-touch-icon" href="./ithac-app-touch.png?v=20261203-glass2">
+  <link rel="stylesheet" href="./suite.css?v=20261203-glass2">
+  <link rel="stylesheet" href="./dashboard.css?v=20261203-glass2">
+  <script src="./suite.js?v=20261203-glass2" defer></script>
+  <script src="./market-movers-model.js?v=20261203-glass2" defer></script>
+  <script src="./dashboard-model.js?v=20261203-glass2" defer></script>
+  <script src="./dashboard.js?v=20261203-glass2" defer></script>
 </head>
 <body class="suite-page suite-overview" data-page="overview">
   <main class="overview" id="main-content">
     <header class="overview-heading">
-      <div><p class="overline" id="overview-date">YOUR MARKET WORKSPACE</p><h1>Market overview<span>.</span></h1><p class="overview-deck">A clear view of people, positions and market signals.</p></div>
+      <div><p class="overline" id="overview-date">YOUR MARKET WORKSPACE</p><h1>Overview<span>.</span></h1></div>
       <button class="overview-refresh" id="overview-refresh" type="button" aria-label="Refresh overview"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.1 6.4M20 5v6h-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Refresh</span></button>
     </header>
 
     <section class="overview-feature" aria-labelledby="feature-title">
-      <div class="feature-copy"><p class="overline">THE ITHAC PERSPECTIVE</p><h2 id="feature-title">Follow the signal.<br><span>Keep the source in sight.</span></h2><p>Explore the people attracting attention, the calls they make and the wallet activity we can observe.</p><a class="feature-link" href="./market-movers.html">Explore Market Movers</a></div>
-      <div class="feature-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><img src="./ithac-cross.svg" alt="" width="190" height="180"><span class="art-caption">INFORMATION INTO PERSPECTIVE</span></div>
+      <div class="feature-copy"><p class="overline">ITHAC</p><h2 id="feature-title">Markets in <span>focus.</span></h2><a class="feature-link" href="./market-movers.html">Explore Market Movers</a></div>
+      <div class="feature-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><img src="./ithac-app-icon.svg?v=20261203-glass2" alt="" width="190" height="180"></div>
     </section>
 
     <nav class="overview-shortcuts" aria-label="Explore Ithac">
-      <a href="./market-movers.html"><span class="shortcut-symbol">◎</span><div><strong>Market Movers</strong><span>People &amp; search interest</span></div><span class="shortcut-tag">7 DAYS</span></a>
-      <a href="./wallets.html"><span class="shortcut-symbol">▱</span><div><strong>Wallet Tracker</strong><span>Observed activity &amp; traders</span></div><span class="shortcut-tag">4 NETWORKS</span></a>
-      <a href="./crypto.html"><span class="shortcut-symbol">⌁</span><div><strong>Crypto Ranking</strong><span>Calls, activity &amp; results</span></div><span class="shortcut-tag">24H / 7D / 30D</span></a>
+      <a href="./market-movers.html"><span class="shortcut-symbol">◎</span><div><strong>Market Movers</strong><span>People &amp; trends</span></div><span class="shortcut-tag">7 DAYS</span></a>
+      <a href="./wallets.html"><span class="shortcut-symbol">▱</span><div><strong>Wallet Tracker</strong><span>Activity &amp; positions</span></div><span class="shortcut-tag">4 NETWORKS</span></a>
+      <a href="./crypto.html"><span class="shortcut-symbol">⌁</span><div><strong>Crypto Ranking</strong><span>Calls &amp; results</span></div><span class="shortcut-tag">24H / 7D / 30D</span></a>
     </nav>
 
     <div class="overview-columns">
       <section class="overview-panel movers-panel" aria-labelledby="movers-title">
-        <header class="panel-heading"><div><p class="overline">WORLDWIDE · 7 DAYS</p><h2 id="movers-title">In the spotlight</h2></div><a href="./market-movers.html">View all</a></header>
-        <p class="panel-caption">Google search interest across the tracked personalities. Relative index, out of 100.</p>
+        <header class="panel-heading"><div><p class="overline">WORLDWIDE · 7 DAYS</p><h2 id="movers-title">Search interest</h2></div><a href="./market-movers.html">View all</a></header>
+        <p class="panel-caption">Google · relative index /100</p>
         <div class="overview-list" id="overview-movers" aria-live="polite"><p class="overview-empty">Loading search interest…</p></div>
         <footer class="panel-source" id="movers-source">Waiting for the source</footer>
       </section>
 
       <section class="overview-panel activity-panel" aria-labelledby="activity-title">
-        <header class="panel-heading"><div><p class="overline">OBSERVED DEX ACTIVITY</p><h2 id="activity-title">Across the networks</h2></div><a href="./wallets.html">Open tracker</a></header>
+        <header class="panel-heading"><div><p class="overline">OBSERVED DEX ACTIVITY</p><h2 id="activity-title">Wallet activity</h2></div><a href="./wallets.html">Open tracker</a></header>
         <div class="activity-numbers"><div><strong id="overview-wallet-count">—</strong><span>captured wallet addresses</span></div><div><strong id="overview-trade-count">—</strong><span>captured trades · 24h window</span></div></div>
         <div class="overview-networks" id="overview-networks"><p class="overview-empty">Loading network coverage…</p></div>
-        <p class="activity-scope">Selected pools. Partial coverage. Captured flows describe activity, not profit or holdings.</p>
+        <p class="activity-scope">Selected pools · Captured flows, not profit.</p>
         <footer class="panel-source" id="wallet-source">Waiting for the source</footer>
       </section>
 
       <section class="overview-panel crypto-panel" aria-labelledby="crypto-title">
-        <header class="panel-heading"><div><p class="overline">CRYPTO CALLS · 24 HOURS</p><h2 id="crypto-title">The measured calls</h2></div><a href="./crypto.html">Full ranking</a></header>
-        <p class="panel-caption">Independent accounts, ordered by the existing score. Average result in points per call.</p>
+        <header class="panel-heading"><div><p class="overline">CRYPTO CALLS · 24 HOURS</p><h2 id="crypto-title">Crypto calls</h2></div><a href="./crypto.html">Full ranking</a></header>
+        <p class="panel-caption">Average points per call · Independent accounts</p>
         <div class="overview-list" id="overview-crypto"><p class="overview-empty">Loading the ranking…</p></div>
         <footer class="panel-source" id="crypto-source">Waiting for the source</footer>
       </section>
 
       <section class="overview-panel traders-panel" aria-labelledby="traders-title">
-        <header class="panel-heading"><div><p class="overline">HYPERLIQUID · SELECTED ACCOUNTS</p><h2 id="traders-title">Inside the positions</h2></div><a href="./wallets.html?view=traders">Top traders</a></header>
+        <header class="panel-heading"><div><p class="overline">HYPERLIQUID · SELECTED ACCOUNTS</p><h2 id="traders-title">Top traders</h2></div><a href="./wallets.html?view=traders">Top traders</a></header>
         <div class="trader-totals"><span><b id="overview-traders-count">—</b> accounts</span><span><b id="overview-positions-count">—</b> eligible positions</span></div>
         <div class="overview-list" id="overview-traders"><p class="overview-empty">Loading the accounts…</p></div>
-        <p class="activity-scope">Monthly PnL reported for the whole account. This is a changing selection, with no copied-trade return calculated.</p>
+        <p class="activity-scope">Whole-account monthly PnL · Selected sample</p>
         <footer class="panel-source" id="traders-source">Waiting for the source</footer>
       </section>
     </div>
 
-    <section class="overview-health" aria-label="Source checks"><div><span class="overline">SOURCE CHECK</span><p id="overview-health-text" role="status">Checking the public snapshots…</p></div><a href="./status.html">System &amp; sources</a></section>
-    <footer class="overview-footer"><span>ITHAC <span class="footer-divider">/</span> A considered view.</span><a href="./garage.html#garage/overview">Research tools &amp; Garage</a></footer>
+    <section class="overview-health" aria-label="Source checks"><div><span class="overline">SOURCE CHECK</span><p id="overview-health-text" role="status">Checking the public snapshots…</p></div><a href="./status.html">Sources</a></section>
+    <footer class="overview-footer"><span>ITHAC</span><a href="./garage.html#garage/overview">Garage</a></footer>
   </main>
 </body>
 </html>

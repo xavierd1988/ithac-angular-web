@@ -1,19 +1,19 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#08090b">
-  <meta name="description" content="Les personnalités du Power 100 de Worth et Donald Trump : publications sur X, intérêt Google mondial et marchés potentiellement concernés sur 7 jours.">
+  <meta name="theme-color" content="#020203">
+  <meta name="description" content="Worth Power 100 and Donald Trump: X posts, worldwide Google search interest and market themes over 7 days.">
   <title>Market Movers · ITHAC</title>
-  <link rel="icon" type="image/svg+xml" href="./ithac-app-icon.svg">
-  <link rel="apple-touch-icon" href="./ithac-app-touch.png">
+  <link rel="icon" type="image/svg+xml" href="./ithac-app-icon.svg?v=20261203-glass2">
+  <link rel="apple-touch-icon" href="./ithac-app-touch.png?v=20261203-glass2">
   <link rel="stylesheet" href="./styles.css?v=20260714-call-compact">
   <link rel="stylesheet" href="./ranking.css?v=20261122-rank4">
   <link rel="stylesheet" href="./market-movers.css?v=20261203-1">
-  <link rel="stylesheet" href="./suite.css?v=20261203-suite1">
-  <script src="./suite.js?v=20261203-suite1" defer></script>
+  <link rel="stylesheet" href="./suite.css?v=20261203-glass2">
+  <script src="./suite.js?v=20261203-glass2" defer></script>
 </head>
 <body class="mm-page suite-page suite-movers" data-page="market-movers">
   <main class="app-shell">
@@ -22,46 +22,46 @@
         <div>
           <a class="mm-brand" href="./index.html">ITHAC</a>
           <h1>Market Movers</h1>
-          <p class="mm-deck">Qui publie. Qui intéresse. Quels marchés.</p>
-          <p class="mm-period">7 jours <span aria-hidden="true">·</span> Google dans le monde</p>
+          <p class="mm-deck">Posts, search interest, market themes.</p>
+          <p class="mm-period">7 days <span aria-hidden="true">·</span> Google worldwide</p>
         </div>
         <div class="cover-art" aria-hidden="true"><span class="cover-mark"></span></div>
       </div>
     </header>
     <div class="mm-content">
-      <nav class="ranking-switch" aria-label="Classements ITHAC">
+      <nav class="ranking-switch" aria-label="ITHAC rankings">
         <a href="./index.html">Crypto</a>
         <a href="./market-movers.html" aria-current="page">Market Movers</a>
       </nav>
-      <section class="mm-toolbar" aria-label="Trier et rechercher">
-        <div class="mm-sort" role="group" aria-label="Trier le classement par">
-          <button type="button" data-mm-sort="google" aria-pressed="true">Popularité Google</button>
+      <section class="mm-toolbar" aria-label="Sort and search">
+        <div class="mm-sort" role="group" aria-label="Sort ranking by">
+          <button type="button" data-mm-sort="google" aria-pressed="true">Google interest</button>
           <button type="button" data-mm-sort="tweets" aria-pressed="false">Tweets</button>
         </div>
-        <label class="mm-search"><span class="visually-hidden">Rechercher une personnalité</span><input id="mmSearch" type="search" placeholder="Rechercher une personnalité" autocomplete="off"></label>
+        <label class="mm-search"><span class="visually-hidden">Search people</span><input id="mmSearch" type="search" placeholder="Search people" autocomplete="off"></label>
       </section>
-      <p class="mm-explainer">Les deux mesures restent visibles. Les marchés indiquent les sujets potentiellement concernés par les tweets, selon Groq.</p>
-      <p id="mmStatus" class="mm-status" role="status">Chargement des 101 personnalités…</p>
-      <section class="mm-list-card" aria-label="Classement des personnalités">
-        <div class="mm-table-head" aria-hidden="true"><span>Rang</span><span>Personnalité</span><span>Tweets · 7 jours</span><span>Google · /100</span><span>Marchés potentiels</span></div>
-        <div id="mmList" aria-busy="true"><p class="mm-empty">Chargement du classement…</p></div>
+      <p class="mm-explainer">Market themes are tagged by Groq. No price effect is measured.</p>
+      <p id="mmStatus" class="mm-status" role="status">Loading 101 people…</p>
+      <section class="mm-list-card" aria-label="People ranking">
+        <div class="mm-table-head" aria-hidden="true"><span>Rank</span><span>Person</span><span>Tweets · 7 days</span><span>Google · /100</span><span>Market themes</span></div>
+        <div id="mmList" aria-busy="true"><p class="mm-empty">Loading ranking…</p></div>
       </section>
       <p id="mmResults" class="mm-results" aria-live="polite"></p>
       <details class="mm-method">
-        <summary>Sources et méthode</summary>
+        <summary>Sources & method</summary>
         <div>
-          <p>Univers : les <a href="https://worth.com/list/power-100-2026/" target="_blank" rel="noopener noreferrer">100 personnalités du Power 100 2026 de Worth</a>, plus Donald Trump. Le rang change selon la mesure choisie ; Worth présente sa liste par ordre alphabétique.</p>
-          <p>Publications sur X : originaux et citations, sans réponses ni retweets, dédupliqués par identifiant. Le compteur porte sur toute la période en base ; seuls les derniers tweets sont affichés. Une collecte incomplète donne un minimum « ≥ ». « — » signifie que la mesure n’est pas disponible, et ne vaut jamais zéro.</p>
-          <p>Pour Donald Trump, le compteur couvre uniquement X. Les publications Truth Social ne sont pas incluses.</p>
-          <p id="mmGoogleMethod">Google Trends : intérêt des recherches sur les noms, dans le monde sur 7 jours. Les dates exactes de chaque source sont précisées ci-dessous. L’indice relatif atteint 100 pour la personnalité la plus recherchée de cet univers. Les groupes sont reliés par une référence commune mesurable. Un indice nul signifie un intérêt non mesurable à cette échelle, pas nécessairement aucune recherche.</p>
-          <p>Groq analyse une fois le texte de chaque tweet et peut attribuer jusqu’à trois marchés. Une analyse sans marché identifié reste vide ; une analyse indisponible reste en attente de reprise. Ces attributions décrivent des thèmes, sans mesurer un effet sur les prix.</p>
-          <p id="mmDates">Les dates de mise à jour seront affichées avec les données.</p>
+          <p>Universe: <a href="https://worth.com/list/power-100-2026/" target="_blank" rel="noopener noreferrer">Worth’s 2026 Power 100</a>, plus Donald Trump. Rank follows the selected measure; Worth’s original list is alphabetical.</p>
+          <p>X: original posts and quotes, excluding replies and reposts, deduplicated by ID. Counts cover the full stored period; only the latest posts are shown. “≥” marks an incomplete count. “—” means unavailable, never zero.</p>
+          <p>Donald Trump: X only. Truth Social is excluded.</p>
+          <p id="mmGoogleMethod">Google Trends: worldwide name searches over 7 days. Source dates appear below. The most searched name in this universe scores 100. Groups share a measurable reference. Zero means interest below this scale’s measurable level, not necessarily no searches.</p>
+          <p>Groq analyses each post once and tags up to three market themes. No identified theme stays empty; unavailable analysis stays pending for retry. Themes do not measure price effects.</p>
+          <p id="mmDates">Source dates appear with the data.</p>
         </div>
       </details>
     </div>
   </main>
   <script src="./market-movers-people.js?v=20261203-3" defer></script>
-  <script src="./market-movers-model.js?v=20261203-3" defer></script>
-  <script src="./market-movers.js?v=20261203-3" defer></script>
+  <script src="./market-movers-model.js?v=20261203-glass2" defer></script>
+  <script src="./market-movers.js?v=20261203-glass2" defer></script>
 </body>
 </html>

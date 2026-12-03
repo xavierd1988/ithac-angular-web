@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#08090b">
+  <meta name="theme-color" content="#020203">
   <meta name="robots" content="noindex">
   <title>System · ITHAC</title>
-  <link rel="icon" type="image/svg+xml" href="./ithac-app-icon.svg">
+  <link rel="icon" type="image/svg+xml" href="./ithac-app-icon.svg?v=20261203-glass2">
   <style>
     :root {
       --bg: #f7f7f4; --surface: #fff; --panel: #f2f4f7; --line: #dde2ea; --ink: #1b263b; --muted: #4f5e72; --accent: #294882;
@@ -48,14 +48,14 @@
     @keyframes pulse { 50% { opacity: .45; } }
     @media (prefers-reduced-motion: reduce) { .pulse, .running .diode { animation: none; } .bar span { transition: none; } }
   </style>
-  <link rel="stylesheet" href="./suite.css?v=20261203-suite1">
-  <script src="./suite.js?v=20261203-suite1" defer></script>
+  <link rel="stylesheet" href="./suite.css?v=20261203-glass2">
+  <script src="./suite.js?v=20261203-glass2" defer></script>
 </head>
 <body class="suite-page suite-status" data-page="system">
   <main>
     <a class="back" href="./">Overview</a>
     <h1><span class="pulse" aria-hidden="true"></span>System</h1>
-    <p class="suite-scope">Crypto pipeline monitor. This page reports the crypto collection and analysis pipeline; it does not establish the health of every ITHAC module. Open each workspace for its source dates and coverage.</p>
+    <p class="suite-scope">Crypto pipeline only. Check each workspace for its own dates and coverage.</p>
     <section aria-labelledby="suite-workspace-title"><h2 id="suite-workspace-title">Workspace</h2><div class="suite-workspace-links"><a href="./wallets.html">Wallet Tracker<span>Network coverage and trader observations</span></a><a href="./market-movers.html">Market Movers<span>X coverage and Google comparison dates</span></a><a href="./garage.html#garage">Garage<span>Robots, analysis, journal and simulation</span></a></div></section>
     <p class="updated" id="updated" role="status">Loading…</p>
 
