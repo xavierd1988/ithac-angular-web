@@ -20,7 +20,7 @@
     ['overview', 'Overview', './index.html'], ['market-movers', 'Market Movers', './market-movers.html'],
     ['wallets', 'Wallets', './wallets.html'], ['crypto', 'Crypto', './crypto.html'], ['system', 'System', './status.html']
   ];
-  const linkMarkup = links.map(([key, label, href]) => `<a class="suite-nav-link${current === key ? ' is-current' : ''}" href="${href}" aria-label="${label}" title="${label}"${current === key ? ' aria-current="page"' : ''}>${svg(key)}<span>${label}</span></a>`).join('');
+  const linkMarkup = links.map(([key, label, href]) => `<a class="suite-nav-link${current === key ? ' is-current' : ''}" data-nav-key="${key}" href="${href}" aria-label="${label}" title="${label}"${current === key ? ' aria-current="page"' : ''}>${svg(key)}<span>${label}</span></a>`).join('');
   const fragment = document.createDocumentFragment();
   const skip = document.createElement('a');
   skip.className = 'suite-skip';
@@ -45,4 +45,60 @@
   fragment.append(mobile);
   body.prepend(fragment);
   window.addEventListener('hashchange', updateSkip);
+
+  const nav = document.getElementById('suite-navigation');
+  const navLinks = [...nav.querySelectorAll('.suite-nav-link')];
+  const selectedIndex = Math.max(0, links.findIndex(([key]) => key === current));
+  const colours = ['119,177,255', '83,214,255', '80,226,178', '174,144,255', '255,145,126'];
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const storageKey = 'ithac:nav-transition';
+  let visualIndex = selectedIndex;
+  const setPosition = index => {
+    visualIndex = index;
+    nav.style.setProperty('--nav-index', index);
+    nav.style.setProperty('--nav-rgb', colours[index]);
+  };
+  let startIndex = selectedIndex;
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(storageKey) || 'null');
+    sessionStorage.removeItem(storageKey);
+    const age = saved && Date.now() - saved.at;
+    if (saved && saved.to === current && age >= 0 && age < 15000 && !motion.matches) {
+      const previous = links.findIndex(([key]) => key === saved.from);
+      if (previous >= 0) startIndex = previous;
+    }
+  } catch { /* Native links remain available when storage is disabled. */ }
+  setPosition(startIndex);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    nav.classList.add('is-ready');
+    setPosition(selectedIndex);
+  }));
+  navLinks.forEach((link, index) => {
+    link.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') setPosition(index);
+    });
+    link.addEventListener('focus', () => {
+      if (link.matches(':focus-visible')) setPosition(index);
+    });
+    link.addEventListener('click', event => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      try {
+        sessionStorage.setItem(storageKey, JSON.stringify({from: links[visualIndex][0], to: links[index][0], at: Date.now()}));
+      } catch { /* A blocked store must not interrupt navigation. */ }
+    });
+  });
+  nav.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'mouse') return;
+    const focused = navLinks.indexOf(document.activeElement);
+    setPosition(focused >= 0 && navLinks[focused].matches(':focus-visible') ? focused : selectedIndex);
+  });
+  nav.addEventListener('focusout', event => {
+    if (!nav.contains(event.relatedTarget)) setPosition(selectedIndex);
+  });
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    nav.classList.remove('is-ready');
+    setPosition(selectedIndex);
+    requestAnimationFrame(() => nav.classList.add('is-ready'));
+  });
 })();
