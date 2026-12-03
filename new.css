@@ -425,37 +425,13 @@
   .new-call-detail { grid-column: 1 / -1; }
 }
 
-/* Pump.fun investigation entry, beside the garage door: an icon only (a lens over a rising line, in the colours of the
-   investigation page's band). A click opens pumpfun.html. */
-.garage-entry { flex-wrap: wrap; align-items: flex-start; gap: clamp(24px, 5vw, 48px); }
-.lab-door {
-  display: grid;
-  place-items: center;
-  width: 120px;
-  height: 120px;
-  margin-top: 12px;
-  border-radius: 32px;
-  background: linear-gradient(135deg, #02093e 8%, #061055 45%, #002af1 100%);
-  box-shadow: 0 14px 30px #1b263b29;
-  transition: transform 380ms cubic-bezier(.2, .8, .2, 1), box-shadow 380ms cubic-bezier(.2, .8, .2, 1);
-}
-.lab-door svg { width: 74px; height: 74px; overflow: visible; }
-.lab-door-lens { transform-box: view-box; transform-origin: 34px 34px; transition: transform 380ms cubic-bezier(.2, .8, .2, 1); }
-.lab-door:hover, .lab-door:focus-visible { transform: translateY(-4px); box-shadow: 0 18px 36px #1b263b3d; }
-.lab-door:hover .lab-door-lens, .lab-door:focus-visible .lab-door-lens { transform: rotate(-12deg); }
-.lab-door:focus-visible { outline: 3px solid #294882; outline-offset: 6px; }
-@media (prefers-reduced-motion: reduce) { .lab-door, .lab-door-lens { transition: none; } }
-
-.defi-hero { display: block; margin: 0 auto 18px; max-width: 1100px; padding: 18px 22px; border-radius: 16px; background: #294882; color: #fff; text-decoration: none; box-shadow: 0 10px 26px #1b263b26; transition: transform .2s; }
-.defi-hero:hover, .defi-hero:focus-visible { transform: translateY(-2px); }
-.defi-hero-k { display: block; font-size: 12px; letter-spacing: .04em; color: #f5c542; font-weight: 600; }
-.defi-hero-t { display: block; font-size: 24px; font-weight: 700; margin: 2px 0 4px; }
-.defi-hero-s { display: block; font-size: 15px; opacity: .9; }
-
-.sp-home { display: flex; align-items: center; gap: 16px; margin: 0 auto 18px; max-width: 1100px; padding: 14px 22px; border-radius: 16px; background: #fff8e1; color: #1b263b; text-decoration: none; border: 1px solid #f5c54280; box-shadow: 0 8px 22px #1b263b14; transition: transform .2s; }
-.sp-home:hover, .sp-home:focus-visible { transform: translateY(-2px); }
-.sp-home:focus-visible { outline: 3px solid #294882; outline-offset: 4px; }
-.sp-home-ico { font-size: 34px; line-height: 1; }
-.sp-home-k { display: block; font-size: 12px; letter-spacing: .04em; color: #8a6200; font-weight: 600; }
-.sp-home-t { display: block; font-size: 20px; font-weight: 700; margin: 2px 0; color: #294882; }
-.sp-home-s { display: block; font-size: 14px; color: #5b6678; }
+/* The wallet tracker replaces the retired simulation entries. */
+.wallet-home { display: flex; align-items: center; gap: 18px; margin: 0 auto 20px; max-width: 1100px; padding: 22px; border: 1px solid #c4d1ef; border-radius: 16px; background: linear-gradient(125deg, #fff, #edf2ff); color: #23395e; text-decoration: none; box-shadow: 0 8px 22px #1b263b0d; }
+.wallet-home-icon { display: grid; place-items: center; flex: 0 0 56px; width: 56px; height: 56px; border-radius: 16px; background: #02093e; color: #b6c7ff; }
+.wallet-home-icon svg { width: 34px; height: 34px; }
+.wallet-home-k { display: block; color: #546584; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.wallet-home-t { display: block; margin: 3px 0; font-size: 23px; font-weight: 700; }
+.wallet-home-s { display: block; color: #52617b; font-size: 15px; line-height: 1.5; }
+.wallet-home:hover { border-color: #577bd0; }
+.wallet-home:focus-visible { outline: 3px solid #294882; outline-offset: 4px; }
+@media (max-width: 600px) { .wallet-home { align-items: flex-start; gap: 14px; padding: 18px; } .wallet-home-icon { flex-basis: 44px; width: 44px; height: 44px; border-radius: 13px; } .wallet-home-icon svg { width: 28px; height: 28px; } .wallet-home-t { font-size: 21px; } }
