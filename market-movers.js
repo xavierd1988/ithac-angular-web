@@ -63,7 +63,7 @@
       const tweets = M.tweetMetric(person), google = M.googleMetric(person);
       const xLabel = person.xStatus === 'verified' && person.xHandle ? `@${person.xHandle}` : 'Compte X non vérifié';
       return `<details class="mm-person" data-person="${e(person.id)}"${state.open.has(person.id) ? ' open' : ''}><summary class="mm-summary">
-        <span class="mm-rank">${person.rank}</span><span class="mm-name"><strong>${e(person.name)}</strong><small>${e(xLabel)}${person.xHandle?.toLowerCase() === 'realdonaldtrump' ? ' · X uniquement' : ''}</small></span>
+        <span class="mm-rank">${person.rank === null ? '<span aria-hidden="true">—</span><span class="visually-hidden">Rang indisponible</span>' : person.rank}</span><span class="mm-name"><strong>${e(person.name)}</strong><small>${e(xLabel)}${person.xHandle?.toLowerCase() === 'realdonaldtrump' ? ' · X uniquement' : ''}</small></span>
         <span class="mm-metric"><b>${e(tweets.value)}</b><small>${e(tweets.label)}</small></span>
         <span class="mm-metric mm-google"><b>${e(google.value)}</b><small>${e(google.label)}</small></span>
         <span class="mm-markets">${personMarkets(person)}</span></summary>${detailMarkup(person)}</details>`;
@@ -103,7 +103,10 @@
       else if (coverage.partial) method.textContent = `Google Trends : comparaison partielle (${measured}/${state.people.length} personnalités). Les indices sont comparables entre les personnes mesurées grâce à une référence commune mesurable. L’indice 100 correspond au nom le plus recherché parmi les personnes mesurées, et ne prouve pas qu’il arrive en tête des 101. « — » indique une donnée indisponible. Un indice nul ne signifie pas nécessairement aucune recherche.`;
       else method.textContent = 'Google Trends : intérêt des recherches sur les noms, dans le monde sur 7 jours. L’indice relatif atteint 100 pour la personnalité la plus recherchée de cet univers. Les groupes sont reliés par une référence commune mesurable. Un indice nul signifie un intérêt non mesurable à cette échelle, pas nécessairement aucune recherche.';
       const period = body.window?.start && body.window?.end ? ` · X : du ${date(body.window.start)} au ${date(body.window.end)}` : '';
-      status.textContent = `Données actualisées le ${updated}${period}. Les collectes incomplètes et données indisponibles sont signalées.${comparison}`;
+      const googleDate = google.updatedAt ? ` Relevé Google du ${date(google.updatedAt)}.` : '';
+      const cadence = google.provider === 'serpapi' ? ' Actualisation Google tous les quatre jours avec l’offre gratuite.' : '';
+      const refreshNote = google.servingCached && google.refreshStatus === 'unavailable' ? ' Actualisation Google en attente ; dernier relevé conservé.' : '';
+      status.textContent = `Données actualisées le ${updated}${period}. Les collectes incomplètes et données indisponibles sont signalées.${comparison}${googleDate}${cadence}${refreshNote}`;
       const stale = Date.now() - Date.parse(body.generatedAt) > 24 * 3600000;
       if (stale) { status.textContent += ' Cet export date de plus de 24 heures.'; status.classList.add('mm-unavailable'); }
       document.getElementById('mmDates').textContent = `Export : ${updated}. Google Trends : ${date(google.updatedAt)}.${google.periodStart && google.periodEnd ? ` Période Google : du ${date(google.periodStart)} au ${date(google.periodEnd)}.` : ''} Les périodes peuvent être décalées selon la mise à jour de chaque source. Les dates de chaque mesure figurent dans le détail de la personnalité.`;

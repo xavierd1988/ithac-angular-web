@@ -1004,7 +1004,7 @@ window.ITHAC_MARKET_PEOPLE = [
       "https://x.com/tobi"
     ],
     "checkedAt": "2026-12-03",
-    "googleTerm": "Tobi Lütke",
+    "googleTerm": "Tobi Lutke",
     "xScope": "X"
   },
   {

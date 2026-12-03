@@ -6,6 +6,8 @@ test('both descending sorts keep unavailable values after real zero and do not m
   const people = [person('Zero', 0, 0), person('Active', 27, 17), person('Google', 4, 100), person('Missing', null, null, { tweetStatus: 'unavailable', googleStatus: 'unavailable' })];
   assert.deepEqual(M.ranked(people).map(p => p.id), ['Active', 'Google', 'Zero', 'Missing']);
   assert.deepEqual(M.ranked(people, 'google').map(p => p.id), ['Google', 'Active', 'Zero', 'Missing']);
+  assert.deepEqual(M.ranked(people).map(p => p.rank), [1, 2, 3, null]);
+  assert.deepEqual(M.ranked(people, 'google').map(p => p.rank), [1, 2, 3, null]);
   assert.equal(people[0].id, 'Zero');
 });
 test('zero, incomplete collection, stale data and unavailable are distinct', () => {
@@ -15,6 +17,7 @@ test('zero, incomplete collection, stale data and unavailable are distinct', () 
   assert.equal(M.tweetMetric(person('Old', 9, 0, { tweetStatus: 'stale' })).label, 'Collecte à actualiser');
   assert.equal(M.googleMetric(person('Missing', 0, null)).value, '—');
   assert.equal(M.googleMetric(person('Zero', 0, 0)).value, '0');
+  assert.equal(M.googleMetric(person('Tiny', 0, 0.01)).value, '< 0,1');
   assert.equal(M.metric(person('Old', 0, 90, { googleStatus: 'stale' }), 'google'), null);
 });
 test('unverified account remains in Google ranking without attributing tweets', () => {
@@ -52,6 +55,15 @@ test('expired data is visibly stale and removed from current rankings if the exp
 test('no available Google score is unavailable rather than a partial valid comparison', () => {
   assert.deepEqual(M.googleCoverage([person('Unavailable', 0, null, { googleStatus: 'unavailable' })], { completeComparison: false, status: 'unavailable' }), { measured: 0, unavailable: true, partial: false });
   assert.deepEqual(M.googleCoverage([person('One', 0, 100), person('Missing', 0, null, { googleStatus: 'unavailable' })], { completeComparison: false }), { measured: 1, unavailable: false, partial: true });
+});
+test('dated free SerpAPI readings survive the four-day refresh cadence and then expire', () => {
+  const now = Date.parse('2026-12-03T18:00:00Z');
+  const p = person('Measured', 2, 42, { tweetUpdatedAt: '2026-12-03T17:00:00Z', googleUpdatedAt: '2026-11-30T18:00:00Z' });
+  const snapshot = { generatedAt: '2026-12-03T17:00:00Z', google: { provider: 'serpapi', maxAgeHours: 120 } };
+  assert.equal(M.applyFreshness([p], snapshot, now)[0].googleStatus, 'ok');
+  assert.equal(M.applyFreshness([p], snapshot, now)[0].googleUpdatedAt, p.googleUpdatedAt);
+  assert.equal(M.applyFreshness([p], { ...snapshot, google: { provider: 'google-explore' } }, now)[0].googleStatus, 'stale');
+  assert.equal(M.applyFreshness([{ ...p, googleUpdatedAt: '2026-11-28T17:00:00Z' }], snapshot, now)[0].googleStatus, 'stale');
 });
 test('the shipped catalogue has the 100 Worth people plus Donald Trump exactly once', () => {
   const fs = require('node:fs'), vm = require('node:vm'), path = require('node:path');

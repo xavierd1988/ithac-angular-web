@@ -24,7 +24,7 @@
       const x = metric(a, sort), y = metric(b, sort);
       if (x === null || y === null) return x === y ? a.name.localeCompare(b.name, 'fr') : x === null ? 1 : -1;
       return y - x || a.name.localeCompare(b.name, 'fr');
-    }).map((person, index) => ({ ...person, rank: index + 1 }));
+    }).map((person, index) => ({ ...person, rank: metric(person, sort) === null ? null : index + 1 }));
   }
   function tweetMetric(person) {
     const status = person.tweetStatus;
@@ -38,7 +38,8 @@
   function googleMetric(person) {
     if (person.googleStatus === 'stale') return { value: '—', label: 'Google · à actualiser' };
     if (person.googleStatus !== 'ok' || !finite(person.googleIndex)) return { value: '—', label: 'Google · indisponible' };
-    return { value: Number(person.googleIndex.toFixed(1)).toLocaleString('fr-FR'), label: 'Google · /100' };
+    return { value: person.googleIndex > 0 && person.googleIndex < 0.1 ? '< 0,1'
+      : Number(person.googleIndex.toFixed(1)).toLocaleString('fr-FR'), label: 'Google · /100' };
   }
   function fallbackPerson(person) {
     return { ...person, xStatus: person.xStatus || (person.xHandle ? 'verified' : 'unverified'), tweetCount: null,
