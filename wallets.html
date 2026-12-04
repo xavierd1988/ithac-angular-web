@@ -9,9 +9,9 @@
   <title>Wallet Tracker · ITHAC</title>
   <link rel="icon" type="image/svg+xml" href="./ithac-app-icon.svg?v=20261203-mark3">
   <link rel="apple-touch-icon" sizes="180x180" href="./ithac-app-touch.png?v=20261203-mark3">
-  <link rel="stylesheet" href="./wallets.css?v=20261203-wallet2">
-  <script src="./wallets-model.js?v=20261203-wallet1" defer></script>
-  <script src="./wallets.js?v=20261203-glass2" defer></script>
+  <link rel="stylesheet" href="./wallets.css?v=20261203-observation1">
+  <script src="./wallets-model.js?v=20261203-observation1" defer></script>
+  <script src="./wallets.js?v=20261203-observation1" defer></script>
   <link rel="stylesheet" href="./suite.css?v=20261203-flow5">
   <script src="./suite.js?v=20261203-flow5" defer></script>
 </head>
@@ -52,7 +52,15 @@
       </div>
     </details>
     </div>
-    <section id="traders-view" hidden aria-labelledby="traders-title"><div class="section-head"><div><p class="eyebrow">HYPERLIQUID</p><h2 id="traders-title">Top traders</h2></div></div><div id="trader-controls"></div><p id="trader-window" class="window-label"></p><div id="trader-list" class="wallet-list"></div><details class="coverage trader-method"><summary><span><strong>Source & selection</strong></span><span class="disclosure-mark" aria-hidden="true"></span></summary><div id="trader-coverage" class="coverage-body"></div></details></section>
+    <section id="traders-view" hidden aria-labelledby="traders-title"><div class="section-head"><div><p class="eyebrow">HYPERLIQUID</p><h2 id="traders-title">Top traders</h2></div></div>
+      <div class="observation-bar">
+        <div class="observation-filters" role="group" aria-label="Observed trader filter">
+          <button id="trader-all-filter" type="button" aria-controls="trader-list" aria-pressed="true">All sampled</button>
+          <button id="trader-observed-filter" class="observation-filter" type="button" aria-controls="trader-list" aria-pressed="false"><span>Under observation</span><span id="trader-observed-count" class="observation-count" aria-hidden="true"></span></button>
+        </div>
+        <p>Marked for observation · sampled positions</p>
+      </div>
+      <div id="trader-controls"></div><p id="trader-window" class="window-label"></p><div id="trader-list" class="wallet-list"><p class="empty-state">Loading sampled traders…</p></div><details class="coverage trader-method"><summary><span><strong>Source & selection</strong></span><span class="disclosure-mark" aria-hidden="true"></span></summary><div id="trader-coverage" class="coverage-body"></div></details></section>
   </main>
   <footer class="wrap footer"><a href="./index.html">ITHAC</a><p>Captured activity. Partial coverage.</p><a href="./status.html">Service status</a></footer>
   <noscript><p class="noscript">Enable JavaScript to read the public wallet snapshot.</p></noscript>

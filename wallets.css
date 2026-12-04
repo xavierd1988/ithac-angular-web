@@ -14,3 +14,25 @@
 /* The original Ithac cross, shared with the ranking cover. */
 .hero-copy{position:relative;padding-right:132px}.ithac-cross{position:absolute;right:0;top:50%;transform:translateY(-50%);width:104px;height:auto;pointer-events:none}
 @media(max-width:600px){.hero-copy{padding-right:78px}.ithac-cross{width:64px}}
+
+/* An explicit observation marker, independent of performance or source coverage. */
+.observation-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0 22px;padding:12px;border:1px solid #cfac693d;border-radius:12px;background:#cfac6909}
+.observation-filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.observation-filters button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 13px;border:1px solid #464039;border-radius:9px;background:#ffffff03;color:#bfc1c7;font-size:13px;font-weight:650}
+.observation-filters button[aria-pressed=true]{background:#ffffff0a;color:#f1f1f2;border-color:#888078}
+.observation-bar>p{margin:0;color:#b6ac99;font-size:12px;line-height:1.6}
+.observation-icon{width:23px;height:23px;flex:0 0 auto;color:#edc36f;overflow:visible}
+.observation-filters .observation-filter{color:#f1d49a;border-color:#a88447;background:#cfac6910}
+.observation-filters .observation-filter:hover{background:#cfac691d;border-color:#dfbb76}
+.observation-filters .observation-filter[aria-pressed=true]{background:#cfac6928;color:#ffe4ad;border-color:#ebc579;box-shadow:inset 0 0 0 1px #e7bf6c36}
+.observation-count{display:inline-flex;align-items:center;justify-content:center;min-width:23px;height:23px;padding:0 6px;border-radius:6px;background:#cfac691b;color:#f5d89e;font-size:11px;font-variant-numeric:tabular-nums}
+.observation-badge{display:inline-flex;align-items:center;gap:6px;width:fit-content;max-width:100%;padding:4px 7px 4px 5px;border:1px solid #c7a15a9c;border-radius:7px;color:#f5d69b;background:#cfac6914;font-size:11px;font-weight:700;white-space:nowrap;line-height:1.4}
+.observation-badge .observation-icon{width:22px;height:22px}
+#traders-view .wallet-row.is-observed{border-color:#d4ac61;background:linear-gradient(110deg,#b58c2b12,transparent 48%),#080b10;box-shadow:inset 3px 0 #dfb967,0 0 0 1px #cfac6914}
+.observed-empty .observed-empty-title{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 0 10px;color:#f1d49a;font-size:15px}
+.observed-empty>p{margin:0 0 13px;line-height:1.7}
+.observed-accounts{display:grid;gap:10px;margin-top:18px}
+.observed-account{display:grid;gap:8px;justify-items:center;min-width:0}
+.observed-account code{max-width:100%;overflow-wrap:anywhere;font-size:12px;color:#dbc18f}
+.observed-account a{color:#efd29b;font-size:12px}
+@media(max-width:600px){.observation-bar{padding:10px;margin-block:15px 18px;gap:10px}.observation-filters{display:grid;grid-template-columns:auto minmax(0,1fr);width:100%;gap:7px}.observation-filters button{padding:9px 10px;font-size:12px;gap:6px}.observation-filter .observation-icon{width:24px;height:24px}.observation-bar>p{font-size:11px}.observation-badge{font-size:12px;padding:5px 9px 5px 6px}.observed-account code{font-size:11px}}

@@ -7,6 +7,7 @@
   'use strict';
   const SOURCE = 'https://api.ithacapp.com/new/wallets.json';
   const TRADERS_SOURCE = 'https://api.ithacapp.com/new/wallet-traders.json';
+  const OBSERVED_TRADER_ADDRESSES = Object.freeze(['0x45d26f28196d226497130c4bac709d808fed4029']);
   const NETWORKS = Object.freeze({ eth: { label: 'Ethereum', explorer: 'https://etherscan.io' }, solana: { label: 'Solana', explorer: 'https://solscan.io' }, base: { label: 'Base', explorer: 'https://basescan.org' }, arbitrum: { label: 'Arbitrum', explorer: 'https://arbiscan.io' } });
   const alphabet = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
   const invalid = () => { throw new Error('The wallet snapshot has an unsupported or incomplete format.'); };
@@ -135,9 +136,13 @@
     if (raw.positionsSourceAt !== undefined && !nullableTime(raw.positionsSourceAt)) invalid();
     return { version: 1, generatedAt: raw.generatedAt, leaderboardAsOf: raw.leaderboardAsOf, leaderboardFetchedAt: raw.leaderboardFetchedAt, positionsObservedAt: raw.positionsObservedAt, positionsSourceAt: raw.positionsSourceAt || null, lastSuccessAt: raw.lastSuccessAt, coverage: { ...c, excludedPositions: exclusions(c.excludedPositions), limitations: Array.isArray(c.limitations) ? c.limitations.filter(x => text(x, 1500)).slice(0, 10) : [] }, wallets };
   }
-  function selectTraders(snapshot, { period = 'month', asset = 'all', query = '' } = {}) {
+  function isObservedTrader(walletOrAddress) {
+    const address = typeof walletOrAddress === 'string' ? walletOrAddress : walletOrAddress?.address;
+    return validIdentifier('eth', address) && OBSERVED_TRADER_ADDRESSES.includes(address.toLowerCase());
+  }
+  function selectTraders(snapshot, { period = 'month', asset = 'all', query = '', observedOnly = false } = {}) {
     const q = String(query).trim().toLowerCase(), pnl = period === 'all' ? 'pnlAllTimeUsd' : 'pnlMonthUsd';
-    return snapshot.wallets.filter(w => (!q || w.address.toLowerCase().includes(q) || w.displayName?.toLowerCase().includes(q)) && (asset === 'all' || w.positions.some(p => p.coin === asset))).map(w => ({ ...w, positions: asset === 'all' ? w.positions : w.positions.filter(p => p.coin === asset) })).sort((a, b) => b[pnl] - a[pnl] || a.id.localeCompare(b.id));
+    return snapshot.wallets.filter(w => (!observedOnly || isObservedTrader(w)) && (!q || w.address.toLowerCase().includes(q) || w.displayName?.toLowerCase().includes(q)) && (asset === 'all' || w.positions.some(p => p.coin === asset))).map(w => ({ ...w, positions: asset === 'all' ? w.positions : w.positions.filter(p => p.coin === asset) })).sort((a, b) => b[pnl] - a[pnl] || a.id.localeCompare(b.id));
   }
   function traderFreshness(snapshot, now = Date.now()) {
     const at = [snapshot.lastSuccessAt, snapshot.positionsObservedAt, snapshot.leaderboardFetchedAt].filter(time).sort((a, b) => Date.parse(b) - Date.parse(a))[0] || null, age = at ? now - Date.parse(at) : null;
@@ -169,5 +174,5 @@
     }
     return { refresh, cancel() { canceled = true; controller?.abort(); }, state };
   }
-  return { SOURCE, TRADERS_SOURCE, NETWORKS, validIdentifier, identity, explorer, poolLink, parseSnapshot, parseTraders, selectTraders, traderFreshness, traderLink, assetOptions, selectWallets, walletTrades, freshness, createReader };
+  return { SOURCE, TRADERS_SOURCE, OBSERVED_TRADER_ADDRESSES, NETWORKS, validIdentifier, identity, explorer, poolLink, parseSnapshot, parseTraders, isObservedTrader, selectTraders, traderFreshness, traderLink, assetOptions, selectWallets, walletTrades, freshness, createReader };
 });

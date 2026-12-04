@@ -4,7 +4,7 @@
   if (!M) return;
   const PAGE = 50, POLL = 5 * 60000;
   const filters = { network: 'all', asset: 'all', query: '', sort: 'recent' };
-  const traderFilters = { period: 'month', asset: 'all', query: '' };
+  const traderFilters = { period: 'month', asset: 'all', query: '', observedOnly: new URLSearchParams(location.search).get('observed') === '1' };
   let activeView = 'activity', visibleRows = PAGE, pollTimer = null, rendered = null, renderedTraders = null;
   const openWallets = new Set(), openTraders = new Set();
   const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 2 });
@@ -170,13 +170,53 @@
     const entries = Object.entries(reasons).filter(([, n]) => n > 0).map(([key, n]) => count(n) + ' ' + (labels[key] || key.replaceAll('_', ' ')));
     return entries.length ? 'Positions omitted from this view: ' + entries.join(' · ') + '.' : 'No source positions omitted.';
   }
+  function observationIcon() {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
+    svg.classList.add('observation-icon');
+    const lens = document.createElementNS(svg.namespaceURI, 'circle');
+    lens.setAttribute('cx', '9.8'); lens.setAttribute('cy', '9.8'); lens.setAttribute('r', '6.5');
+    lens.setAttribute('fill', 'currentColor'); lens.setAttribute('fill-opacity', '.08');
+    lens.setAttribute('stroke', 'currentColor'); lens.setAttribute('stroke-width', '2.2');
+    const handle = document.createElementNS(svg.namespaceURI, 'path');
+    handle.setAttribute('d', 'M14.6 14.6 21 21M6.7 8.4a3.5 3.5 0 0 1 2.7-2');
+    handle.setAttribute('fill', 'none'); handle.setAttribute('stroke', 'currentColor');
+    handle.setAttribute('stroke-width', '2.5'); handle.setAttribute('stroke-linecap', 'round');
+    svg.append(lens, handle); return svg;
+  }
+  function observationBadge() {
+    const badge = el('span', undefined, 'observation-badge');
+    badge.append(observationIcon(), el('span', 'Under observation')); return badge;
+  }
+  function observedEmptyState(message) {
+    const node = el('div', undefined, 'empty-state observed-empty'), title = el('p', undefined, 'observed-empty-title');
+    title.append(observationIcon(), el('strong', 'Under observation'));
+    node.append(title, el('p', message));
+    const accounts = el('div', undefined, 'observed-accounts');
+    for (const address of M.OBSERVED_TRADER_ADDRESSES) {
+      const account = el('div', undefined, 'observed-account');
+      account.append(el('code', address), link('Open Hyperliquid account ↗', M.traderLink(address))); accounts.append(account);
+    }
+    node.append(accounts); return node;
+  }
+  function updateObservationControls() {
+    $('trader-observed-filter').setAttribute('aria-pressed', String(traderFilters.observedOnly));
+    $('trader-all-filter').setAttribute('aria-pressed', String(!traderFilters.observedOnly));
+  }
+  function syncObservationLocation() {
+    traderFilters.observedOnly = new URLSearchParams(location.search).get('observed') === '1';
+    updateObservationControls(); if (renderedTraders) renderTraderRows(renderedTraders);
+  }
   function traderRow(wallet) {
     const details = el('details', undefined, 'wallet-row trader-row'), summary = el('summary', undefined, 'wallet-summary trader-summary');
+    const observed = M.isObservedTrader(wallet);
+    details.classList.toggle('is-observed', observed);
     details.open = openTraders.has(wallet.id);
     details.addEventListener('toggle', () => { if (details.open) openTraders.add(wallet.id); else openTraders.delete(wallet.id); });
     const identity = el('span', undefined, 'wallet-identity');
     identity.append(el('span', wallet.displayName || shortAddress(wallet.address), 'address trader-name'), el('span', wallet.displayName ? shortAddress(wallet.address) : 'Hyperliquid', 'network-label'));
     identity.title = wallet.address;
+    if (observed) identity.append(observationBadge());
     const monthly = traderFilters.period === 'month', pnl = monthly ? wallet.pnlMonthUsd : wallet.pnlAllTimeUsd, roi = monthly ? wallet.roiMonthPct : wallet.roiAllTimePct;
     const performance = amount(pnl, 'Account PnL', pnl >= 0 ? 'net-positive' : 'net-negative', true);
     const ratio = el('span', undefined, 'wallet-number'); ratio.append(el('span', 'Account ROI', 'metric-label'), el('span', (roi > 0 ? '+' : '') + roi.toLocaleString('en-US', { maximumFractionDigits: 2 }) + '%'));
@@ -203,7 +243,12 @@
     const rows = M.selectTraders(snapshot, traderFilters), monthly = traderFilters.period === 'month';
     $('trader-window').textContent = (monthly ? 'Month' : 'All-time') + ' account PnL · ' + count(rows.length) + ' matches · monthly-selected sample. Leaderboard: ' + stamp(snapshot.leaderboardAsOf) + '. Positions source: ' + stamp(snapshot.positionsSourceAt) + ' · received ' + stamp(snapshot.positionsObservedAt) + '. ' + (snapshot.coverage.tradersUnavailable ? count(snapshot.coverage.tradersUnavailable) + ' position requests unavailable.' : '');
     $('trader-pnl-heading').textContent = monthly ? 'Account PnL · month' : 'Account PnL · all time';
-    replace($('trader-list'), rows.length ? rows.map(traderRow) : [el('p', snapshot.wallets.length ? 'No sampled traders match these filters.' : 'No trader observations; positions and profit unknown.', 'empty-state')]);
+    const observedInSnapshot = snapshot.wallets.some(M.isObservedTrader);
+    const empty = traderFilters.observedOnly
+      ? observedEmptyState(observedInSnapshot ? 'No observed accounts match these filters.' : 'No observed position data available in this snapshot. The marked account remains saved; this source covers a monthly-selected sample.')
+      : el('p', snapshot.wallets.length ? 'No sampled traders match these filters.' : 'No trader observations; positions and profit unknown.', 'empty-state');
+    replace($('trader-list'), rows.length ? rows.map(traderRow) : [empty]);
+    updateObservationControls();
     const c = snapshot.coverage, notes = [el('p', 'Hyperliquid PnL and ROI cover the whole account, including other assets. They are not realized returns for the displayed positions.'), el('p', 'Account value comes from the leaderboard, not live margin. Positions: curated assets, market cap ≥ ' + money(c.minMarketCapUsd) + ', with Pump.fun-origin tokens excluded.'), el('p', 'Accounts requested: ' + count(c.tradersRequested) + ' · position requests unavailable: ' + count(c.tradersUnavailable) + '. Up to 30 accounts selected by monthly PnL. All-time sorting reorders this sample, not all Hyperliquid traders.'), el('p', 'Leaderboard fetched: ' + stamp(snapshot.leaderboardFetchedAt) + '. Positions received: ' + stamp(snapshot.positionsObservedAt) + '. Asset policy checked: ' + stamp(c.assetPolicyAsOf) + '.')];
     for (const limitation of c.limitations) notes.push(el('p', limitation));
     if (c.excludedPositions) notes.push(el('p', omissionText(c.excludedPositions)));
@@ -213,12 +258,27 @@
   }
   function setupTraders() {
     const controls = $('trader-controls'); controls.className = 'filter-fields trader-controls';
-    const inputLabel = el('label'), input = el('input'); input.type = 'search'; input.placeholder = 'Search sampled accounts'; input.autocomplete = 'off'; input.spellcheck = false; input.maxLength = 180;
+    const inputLabel = el('label'), input = el('input'); input.id = 'trader-search'; input.type = 'search'; input.placeholder = 'Search sampled accounts'; input.autocomplete = 'off'; input.spellcheck = false; input.maxLength = 180;
     inputLabel.append(el('span', 'Wallet or name'), input);
     const assetLabel = el('label'), assetSelect = el('select'); assetSelect.id = 'trader-asset'; assetLabel.append(el('span', 'Open-position asset'), assetSelect);
     const periodLabel = el('label'), periodSelect = el('select'); periodLabel.append(el('span', 'Account PnL period'), periodSelect);
     for (const [value, label] of [['month', 'Month'], ['all', 'All time']]) { const option = el('option', label); option.value = value; periodSelect.append(option); }
     controls.append(inputLabel, assetLabel, periodLabel);
+    $('trader-observed-filter').prepend(observationIcon());
+    $('trader-observed-count').textContent = count(M.OBSERVED_TRADER_ADDRESSES.length);
+    $('trader-observed-filter').setAttribute('aria-label', 'Under observation, ' + count(M.OBSERVED_TRADER_ADDRESSES.length) + ' marked account' + (M.OBSERVED_TRADER_ADDRESSES.length === 1 ? '' : 's'));
+    updateObservationControls();
+    function setObservedOnly(value) {
+      traderFilters.observedOnly = value;
+      if (value) { traderFilters.query = ''; traderFilters.asset = 'all'; input.value = ''; assetSelect.value = 'all'; }
+      const url = new URL(location.href); url.searchParams.set('view', 'traders'); url.hash = '';
+      if (value) url.searchParams.set('observed', '1'); else url.searchParams.delete('observed');
+      history.replaceState(null, '', url); updateObservationControls();
+      if (renderedTraders) renderTraderRows(renderedTraders);
+      else if (traderReader.state().error) replace($('trader-list'), [value ? observedEmptyState('No observed position data available. The trader snapshot could not be received. Use Refresh to try again.') : el('p', 'Trader observations are unavailable. Use Refresh to try again.', 'empty-state')]);
+    }
+    $('trader-all-filter').addEventListener('click', () => setObservedOnly(false));
+    $('trader-observed-filter').addEventListener('click', () => setObservedOnly(true));
     const scope = el('p', 'Account-wide PnL and ROI. Open positions are filtered separately.', 'trader-scope'); controls.after(scope);
     const heading = el('div', undefined, 'list-heading trader-heading'); heading.setAttribute('aria-hidden', 'true');
     for (const title of ['Account', 'Account PnL · month', 'Account ROI', 'Account value', 'Permitted shown', 'Positions checked', '']) heading.append(el('span', title));
@@ -236,12 +296,12 @@
         for (const coin of coins) { const option = el('option', coin); option.value = coin; nodes.push(option); }
         replace(assetSelect, nodes); assetSelect.value = traderFilters.asset; renderTraderRows(renderedTraders);
       }
-      if (!state.snapshot && state.error) replace($('trader-list'), [el('p', 'Trader observations are unavailable. Use Refresh to try again.', 'empty-state')]);
+      if (!state.snapshot && state.error) replace($('trader-list'), [traderFilters.observedOnly ? observedEmptyState('No observed position data available. The trader snapshot could not be received. Use Refresh to try again.') : el('p', 'Trader observations are unavailable. Use Refresh to try again.', 'empty-state')]);
     } });
     document.querySelectorAll('button[data-view]').forEach(button => button.addEventListener('click', () => selectView(button.dataset.view, true)));
   }
   setupTraders();
-  window.addEventListener('hashchange', () => selectView(linkedView()));
-  window.addEventListener('popstate', () => selectView(linkedView()));
+  window.addEventListener('hashchange', () => { syncObservationLocation(); selectView(linkedView()); });
+  window.addEventListener('popstate', () => { syncObservationLocation(); selectView(linkedView()); });
   if (linkedView() === 'traders') selectView('traders'); else refreshCurrent();
 })();
