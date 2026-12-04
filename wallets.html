@@ -6,26 +6,25 @@
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Captured wallet flows and Hyperliquid traders, with source dates and coverage.">
-  <title>Wallet Tracker · ITHAC</title>
+  <title>Wallets · ITHAC</title>
   <link rel="icon" type="image/svg+xml" href="./ithac-app-icon.svg?v=20261203-mark3">
   <link rel="apple-touch-icon" sizes="180x180" href="./ithac-app-touch.png?v=20261203-mark3">
-  <link rel="stylesheet" href="./wallets.css?v=20261203-observation1">
+  <link rel="stylesheet" href="./wallets.css?v=20261204-compact7">
   <script src="./wallets-model.js?v=20261203-observation1" defer></script>
-  <script src="./wallets.js?v=20261203-observation1" defer></script>
-  <link rel="stylesheet" href="./suite.css?v=20261203-flow5">
-  <script src="./suite.js?v=20261203-flow5" defer></script>
+  <script src="./wallets.js?v=20261204-compact7" defer></script>
+  <link rel="stylesheet" href="./suite.css?v=20261204-wallets6">
+  <script src="./suite.js?v=20261204-wallets6" defer></script>
 </head>
 <body class="suite-page suite-wallets" data-page="wallets">
-  <a class="skip" href="#wallet-results">Skip to wallet activity</a>
   <header class="hero">
     <div class="wrap">
-      <nav class="top-nav" aria-label="Main navigation"><a class="wordmark" href="./index.html">ITHAC</a><a class="back-link" href="./index.html">← Overview</a></nav>
-      <div class="hero-copy"><p class="eyebrow">ACTIVITY & PERFORMANCE</p><h1>Wallet Tracker<span class="title-dot" aria-hidden="true">.</span></h1><p class="lead">On-chain flows. Hyperliquid traders.</p><img class="ithac-cross" src="./ithac-app-icon.svg?v=20261203-mark3" alt="" width="104" height="98"></div>
+      <nav class="top-nav" aria-label="Main navigation"><a class="wordmark" href="./index.html">ITHAC</a><a class="back-link" href="./overview.html">← Overview</a></nav>
+      <div class="hero-copy"><h1>Wallets<span class="title-dot" aria-hidden="true">.</span></h1><img class="ithac-cross" src="./ithac-app-icon.svg?v=20261203-mark3" alt="" width="104" height="98"></div>
       <div class="source-line"><span id="snapshot-status" class="status-pill">Loading snapshot</span><span id="last-success">Waiting for source data</span><button id="refresh" type="button">Refresh <span aria-hidden="true">↻</span></button></div>
     </div>
   </header>
-  <main class="wrap main">
-    <div class="view-tabs" role="group" aria-label="Tracker view"><button type="button" data-view="activity" aria-controls="activity-view" aria-pressed="true">Wallet activity</button><button type="button" data-view="traders" aria-controls="traders-view" aria-pressed="false">Top traders</button></div>
+  <main class="wrap main" id="wallet-main">
+    <div class="view-tabs" role="group" aria-label="Tracker view"><button type="button" data-view="traders" aria-controls="traders-view" aria-pressed="false">Top traders</button><button type="button" data-view="activity" aria-controls="activity-view" aria-pressed="true">On-chain activity</button></div>
     <div id="request-message" class="request-message" role="status" aria-live="polite" hidden></div>
     <div id="activity-view">
     <section class="filter-panel" aria-label="Filter wallet activity">
@@ -58,7 +57,6 @@
           <button id="trader-all-filter" type="button" aria-controls="trader-list" aria-pressed="true">All sampled</button>
           <button id="trader-observed-filter" class="observation-filter" type="button" aria-controls="trader-list" aria-pressed="false"><span>Under observation</span><span id="trader-observed-count" class="observation-count" aria-hidden="true"></span></button>
         </div>
-        <p>Marked for observation · sampled positions</p>
       </div>
       <div id="trader-controls"></div><p id="trader-window" class="window-label"></p><div id="trader-list" class="wallet-list"><p class="empty-state">Loading sampled traders…</p></div><details class="coverage trader-method"><summary><span><strong>Source & selection</strong></span><span class="disclosure-mark" aria-hidden="true"></span></summary><div id="trader-coverage" class="coverage-body"></div></details></section>
   </main>

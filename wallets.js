@@ -134,7 +134,7 @@
   function linkedView() {
     if (location.hash === '#traders') return 'traders';
     if (location.hash === '#activity') return 'activity';
-    return new URLSearchParams(location.search).get('view') === 'traders' ? 'traders' : 'activity';
+    return new URLSearchParams(location.search).get('view') === 'activity' ? 'activity' : 'traders';
   }
   function selectView(view, updateLocation = false) {
     if (!['activity', 'traders'].includes(view)) return;
@@ -241,7 +241,7 @@
   }
   function renderTraderRows(snapshot) {
     const rows = M.selectTraders(snapshot, traderFilters), monthly = traderFilters.period === 'month';
-    $('trader-window').textContent = (monthly ? 'Month' : 'All-time') + ' account PnL · ' + count(rows.length) + ' matches · monthly-selected sample. Leaderboard: ' + stamp(snapshot.leaderboardAsOf) + '. Positions source: ' + stamp(snapshot.positionsSourceAt) + ' · received ' + stamp(snapshot.positionsObservedAt) + '. ' + (snapshot.coverage.tradersUnavailable ? count(snapshot.coverage.tradersUnavailable) + ' position requests unavailable.' : '');
+    $('trader-window').textContent = (monthly ? 'Month' : 'All-time') + ' PnL ' + stamp(snapshot.leaderboardAsOf) + ' · Positions ' + stamp(snapshot.positionsSourceAt);
     $('trader-pnl-heading').textContent = monthly ? 'Account PnL · month' : 'Account PnL · all time';
     const observedInSnapshot = snapshot.wallets.some(M.isObservedTrader);
     const empty = traderFilters.observedOnly
@@ -257,13 +257,17 @@
     replace($('trader-coverage'), notes);
   }
   function setupTraders() {
-    const controls = $('trader-controls'); controls.className = 'filter-fields trader-controls';
-    const inputLabel = el('label'), input = el('input'); input.id = 'trader-search'; input.type = 'search'; input.placeholder = 'Search sampled accounts'; input.autocomplete = 'off'; input.spellcheck = false; input.maxLength = 180;
-    inputLabel.append(el('span', 'Wallet or name'), input);
+    const controls = $('trader-controls'); controls.className = 'trader-controls';
+    const searchFields = el('div', undefined, 'filter-fields trader-search-fields');
+    const inputLabel = el('label'), input = el('input'); input.id = 'trader-search'; input.type = 'search'; input.placeholder = 'Wallet or name'; input.autocomplete = 'off'; input.spellcheck = false; input.maxLength = 180;
+    inputLabel.append(el('span', 'Search'), input); searchFields.append(inputLabel);
     const assetLabel = el('label'), assetSelect = el('select'); assetSelect.id = 'trader-asset'; assetLabel.append(el('span', 'Open-position asset'), assetSelect);
     const periodLabel = el('label'), periodSelect = el('select'); periodLabel.append(el('span', 'Account PnL period'), periodSelect);
     for (const [value, label] of [['month', 'Month'], ['all', 'All time']]) { const option = el('option', label); option.value = value; periodSelect.append(option); }
-    controls.append(inputLabel, assetLabel, periodLabel);
+    const extraFilters = el('details', undefined, 'trader-extra-filters'), extraFields = el('div', undefined, 'filter-fields trader-extra-fields');
+    extraFilters.id = 'trader-extra-filters'; extraFilters.append(el('summary', 'Filters'));
+    extraFields.append(assetLabel, periodLabel); extraFilters.append(extraFields);
+    controls.append(searchFields, extraFilters);
     $('trader-observed-filter').prepend(observationIcon());
     $('trader-observed-count').textContent = count(M.OBSERVED_TRADER_ADDRESSES.length);
     $('trader-observed-filter').setAttribute('aria-label', 'Under observation, ' + count(M.OBSERVED_TRADER_ADDRESSES.length) + ' marked account' + (M.OBSERVED_TRADER_ADDRESSES.length === 1 ? '' : 's'));
@@ -279,7 +283,6 @@
     }
     $('trader-all-filter').addEventListener('click', () => setObservedOnly(false));
     $('trader-observed-filter').addEventListener('click', () => setObservedOnly(true));
-    const scope = el('p', 'Account-wide PnL and ROI. Open positions are filtered separately.', 'trader-scope'); controls.after(scope);
     const heading = el('div', undefined, 'list-heading trader-heading'); heading.setAttribute('aria-hidden', 'true');
     for (const title of ['Account', 'Account PnL · month', 'Account ROI', 'Account value', 'Permitted shown', 'Positions checked', '']) heading.append(el('span', title));
     heading.children[1].id = 'trader-pnl-heading'; $('trader-list').before(heading);

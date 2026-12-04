@@ -29,7 +29,7 @@
       node('overview-wallet-count').textContent = number(activity.coverage?.walletsTotal);
       node('overview-trade-count').textContent = number(activity.coverage?.tradesTotal);
       const networks = D.networks(activity);
-      node('overview-networks').innerHTML = networks.map(row => `<a class="network-overview" href="./wallets.html" data-state="${row.state}" title="${e(`Last complete success: ${date(row.sourceAt)}${row.gapPossible ? ' · Gaps possible' : ''}`)}"><i aria-hidden="true"></i><span>${row.label}</span><small>${{ ok: 'Available', stale: 'Stale', limited: 'Limited', unavailable: 'Unavailable' }[row.state]}</small></a>`).join('');
+      node('overview-networks').innerHTML = networks.map(row => `<a class="network-overview" href="./wallets.html#activity" data-state="${row.state}" title="${e(`Last complete success: ${date(row.sourceAt)}${row.gapPossible ? ' · Gaps possible' : ''}`)}"><i aria-hidden="true"></i><span>${row.label}</span><small>${{ ok: 'Available', stale: 'Stale', limited: 'Limited', unavailable: 'Unavailable' }[row.state]}</small></a>`).join('');
       const limited = networks.filter(row => row.state !== 'ok');
       const policyOk = activity.policy?.status === 'ok' && D.fresh(activity.policy?.marketCapsAsOf, 3600000);
       source('wallet-source', 'activity', `Snapshot · ${date(activity.generatedAt)}${limited.length ? ` · ${limited.map(row => row.label).join(', ')} limited` : ' · Partial pool sample'}${policyOk ? '' : ' · Asset policy needs verification'}`, limited.length > 0 || !policyOk);

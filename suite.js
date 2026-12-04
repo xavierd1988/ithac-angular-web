@@ -5,7 +5,7 @@
   if (!body || document.getElementById('suite-navigation')) return;
   body.classList.add('suite-page');
   const file = location.pathname.split('/').pop() || 'index.html';
-  const inferred = { 'index.html': 'overview', 'crypto.html': 'crypto', 'market-movers.html': 'market-movers', 'wallets.html': 'wallets', 'status.html': 'system', 'garage.html': 'system' };
+  const inferred = { 'index.html': 'wallets', 'overview.html': 'overview', 'crypto.html': 'crypto', 'market-movers.html': 'market-movers', 'wallets.html': 'wallets', 'status.html': 'system', 'garage.html': 'system' };
   const current = body.dataset.page || inferred[file] || 'overview';
   body.dataset.page = current;
   const icons = {
@@ -17,8 +17,8 @@
   };
   const svg = key => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[key]}</svg>`;
   const links = [
-    ['overview', 'Overview', './index.html'], ['market-movers', 'Market Movers', './market-movers.html'],
-    ['wallets', 'Wallets', './wallets.html'], ['crypto', 'Crypto', './crypto.html'], ['system', 'System', './status.html']
+    ['wallets', 'Wallets', './index.html'], ['crypto', 'Influencers', './crypto.html'],
+    ['market-movers', 'Trends', './market-movers.html'], ['overview', 'Overview', './overview.html'], ['system', 'Sources', './status.html']
   ];
   const linkMarkup = links.map(([key, label, href]) => `<a class="suite-nav-link${current === key ? ' is-current' : ''}" data-nav-key="${key}" href="${href}" aria-label="${label}" title="${label}"${current === key ? ' aria-current="page"' : ''}>${svg(key)}<span>${label}</span></a>`).join('');
   const fragment = document.createDocumentFragment();
@@ -37,11 +37,11 @@
   fragment.append(skip);
   const rail = document.createElement('aside');
   rail.className = 'suite-rail';
-  rail.innerHTML = `<a class="suite-brand" href="./index.html" aria-label="ITHAC overview"><img src="./ithac-app-icon.svg?v=20261203-mark3" alt="" width="48" height="48"><span>ITHAC</span></a><p class="suite-nav-caption">Workspace</p><nav id="suite-navigation" class="suite-primary-nav" aria-label="Main navigation">${linkMarkup}</nav><div class="suite-rail-bottom"><a class="suite-garage-link" href="./garage.html#garage">Garage</a></div>`;
+  rail.innerHTML = `<a class="suite-brand" href="./index.html" aria-label="ITHAC home"><img src="./ithac-app-icon.svg?v=20261203-mark3" alt="" width="48" height="48"><span>ITHAC</span></a><p class="suite-nav-caption">Workspace</p><nav id="suite-navigation" class="suite-primary-nav" aria-label="Main navigation">${linkMarkup}</nav><div class="suite-rail-bottom"><a class="suite-garage-link" href="./garage.html#garage">Tools</a></div>`;
   fragment.append(rail);
   const mobile = document.createElement('header');
   mobile.className = 'suite-mobile-header';
-  mobile.innerHTML = '<a class="suite-brand" href="./index.html" aria-label="ITHAC overview"><img src="./ithac-app-icon.svg?v=20261203-mark3" alt="" width="34" height="34"><span>ITHAC</span></a><a class="suite-mobile-garage" href="./garage.html#garage">Garage</a>';
+  mobile.innerHTML = '<a class="suite-brand" href="./index.html" aria-label="ITHAC home"><img src="./ithac-app-icon.svg?v=20261203-mark3" alt="" width="34" height="34"><span>ITHAC</span></a><a class="suite-mobile-garage" href="./garage.html#garage">Tools</a>';
   fragment.append(mobile);
   body.prepend(fragment);
   window.addEventListener('hashchange', updateSkip);
@@ -49,7 +49,8 @@
   const nav = document.getElementById('suite-navigation');
   const navLinks = [...nav.querySelectorAll('.suite-nav-link')];
   const selectedIndex = Math.max(0, links.findIndex(([key]) => key === current));
-  const colours = ['119,177,255', '83,214,255', '80,226,178', '174,144,255', '255,145,126'];
+  const palette = {wallets: '80,226,178', crypto: '174,144,255', 'market-movers': '83,214,255', overview: '119,177,255', system: '255,145,126'};
+  const colours = links.map(([key]) => palette[key]);
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const storageKey = 'ithac:nav-transition';
   let visualIndex = selectedIndex;
