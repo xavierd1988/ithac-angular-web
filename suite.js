@@ -17,7 +17,7 @@
   };
   const svg = key => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[key]}</svg>`;
   const links = [
-    ['wallets', 'Wallets', './index.html'], ['crypto', 'Influencers', './crypto.html'],
+    ['wallets', 'Wallets', './wallets.html'], ['crypto', 'Influencers', './crypto.html'],
     ['market-movers', 'Trends', './market-movers.html'], ['overview', 'Overview', './overview.html'], ['system', 'Sources', './status.html']
   ];
   const linkMarkup = links.map(([key, label, href]) => `<a class="suite-nav-link${current === key ? ' is-current' : ''}" data-nav-key="${key}" href="${href}" aria-label="${label}" title="${label}"${current === key ? ' aria-current="page"' : ''}>${svg(key)}<span>${label}</span></a>`).join('');
