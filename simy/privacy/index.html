@@ -2,31 +2,65 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081f38">
+  <link rel="apple-touch-icon" href="../simy-icon.png">
+  <link rel="icon" type="image/png" href="../simy-icon.png">
   <title>SIMY Privacy Policy</title>
   <meta name="description" content="How SIMY – Map your life handles your data.">
   <style>
-    :root { color-scheme: light dark; }
-    body { margin: 0; font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #111214; color: #e9e9ec; }
-    main { max-width: 720px; margin: 0 auto; padding: 48px 24px 72px; }
-    h1 { font-size: 34px; line-height: 1.2; margin: 0 0 4px; }
-    h2 { font-size: 21px; margin: 36px 0 8px; }
-    p, li { color: #c9c9cf; }
-    .muted { color: #8d8d96; font-size: 15px; }
-    a { color: #7cc4ff; }
+    :root { color-scheme: dark; --navy:#17191b; --ink:#f7f8f5; --muted:#9ba5ac; --gold:#ffcc33; --cyan:#00d2f2; --surface:rgba(35,39,43,.82); --line:rgba(255,255,255,.08); }
+    * { box-sizing: border-box; }
+    html { background: #081f38; }
+    body { margin: 0; min-height: 100vh; color: var(--ink);
+      font: 17px/1.6 ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,.55) 50%, transparent 51%),
+        radial-gradient(1px 1px at 68% 9%, rgba(255,255,255,.45) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 84% 34%, rgba(0,210,242,.8) 50%, transparent 51%),
+        radial-gradient(1px 1px at 27% 52%, rgba(255,255,255,.4) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 6% 71%, rgba(53,211,107,.75) 50%, transparent 51%),
+        radial-gradient(1px 1px at 52% 83%, rgba(255,255,255,.45) 50%, transparent 51%),
+        radial-gradient(1px 1px at 93% 76%, rgba(255,255,255,.4) 50%, transparent 51%),
+        linear-gradient(180deg, #081f38 0%, #062e4a 55%, #054059 100%) fixed;
+      background-size: 420px 420px, 520px 520px, 610px 610px, 380px 380px, 700px 700px, 460px 460px, 540px 540px, 100% 100%;
+      -webkit-font-smoothing: antialiased; }
+    body::before { content: ""; position: fixed; inset: 8% -20% auto -20%; height: 70vh; pointer-events: none;
+      border: 1px solid rgba(255,255,255,.07); border-radius: 50%; transform: rotate(-24deg); }
+    body::after { content: ""; position: fixed; inset: 22% 4% auto 18%; height: 40vh; pointer-events: none;
+      border: 1px dashed rgba(255,255,255,.06); border-radius: 50%; transform: rotate(-28deg); }
+    main { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; padding: 56px 20px 80px; }
+    .brand { display: flex; align-items: center; gap: 18px; margin-bottom: 14px; }
+    .brand img { border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.08); }
+    .overline { margin: 0 0 2px; font-size: 13px; font-weight: 700; letter-spacing: .12em; color: var(--cyan); }
+    h1 { font-size: 38px; line-height: 1.1; margin: 0; font-weight: 800; letter-spacing: -.01em; }
+    .pill { display: inline-block; margin: 6px 0 22px; padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 700;
+      color: var(--gold); background: rgba(255,204,51,.12); }
+    .card { margin: 16px 0; padding: 22px 24px; border-radius: 24px; background: var(--surface); border: 1px solid var(--line);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+    h2 { font-size: 21px; font-weight: 800; margin: 0 0 8px; color: var(--ink); }
+    p, li { color: #c9d1d6; }
+    .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+    strong { color: var(--ink); }
+    a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
     ul { padding-left: 22px; }
+    li::marker { color: var(--gold); }
+    @media (max-width: 520px) { h1 { font-size: 31px; } .card { padding: 18px 18px; border-radius: 20px; } }
   </style>
 </head>
 <body>
 <main>
-  <h1>SIMY Privacy Policy</h1>
-  <p class="muted">SIMY – Map your life · Effective December 13, 2026</p>
+  <div class="brand"><img src="../simy-icon.png" width="72" height="72" alt="SIMY app icon"><div><p class="overline">SIMY – MAP YOUR LIFE</p><h1>Privacy Policy</h1></div></div>
+  <p class="pill">Effective December 13, 2026</p>
 
   <p>SIMY puts the people you know, the places you've lived and your memories on one map. It is built so that your personal content stays on your iPhone. This policy explains what stays on your device, what leaves it, and the choices you have.</p>
 
+  <section class="card">
   <h2>Who we are</h2>
   <p>SIMY is published on the App Store by Xavier Dinelli ("we"). Contact: <a href="mailto:hello@ithacapp.com">hello@ithacapp.com</a>.</p>
-
+  </section>
+  <section class="card">
   <h2>What stays on your iPhone</h2>
   <p>SIMY does not require an account. The following are read and stored only on your device and are never uploaded by SIMY:</p>
   <ul>
@@ -35,32 +69,39 @@
     <li><strong>Google Maps Timeline exports</strong> you choose to import. Only the normalized visits are kept, on your device.</li>
     <li>Your favorites, notes, hidden contacts and settings.</li>
   </ul>
-
+  </section>
+  <section class="card">
   <h2>What leaves your iPhone</h2>
   <p><strong>Friends on SIMY (optional).</strong> If you turn on this feature, you verify your own phone number by SMS. We then store your phone number and an account identifier, and a keyed hash of your number if you choose to be discoverable. To show which of your contacts are also on SIMY, the app sends their phone numbers over an encrypted connection. They are compared and discarded: we do not store your contact list or build a social graph. Only people who chose to be discoverable can be found. You can turn discovery off or delete this account at any time in the app. This feature runs on Supabase.</p>
   <p><strong>Usage statistics.</strong> In the European Union and EEA, the United Kingdom and Crown dependencies, Switzerland and Brazil, or when your region is unknown, these stay off unless you turn them on. Elsewhere, they are on by default once you continue past the introduction screen that explains them. When on, SIMY sends anonymous usage events such as screens viewed, permission outcomes and purchase outcomes, using PostHog. These events never contain names, contacts, phone numbers, photos, coordinates or search text, and they are not linked to your identity. An optional, separate setting allows a masked screen recording of the introduction screens only. You can turn these off at any time in Settings.</p>
   <p><strong>Purchases.</strong> Subscriptions are processed by Apple. We use RevenueCat to check your SIMY Premium status with an anonymous identifier. We do not receive your payment details.</p>
   <p><strong>Fame.</strong> To show famous people's home cities and the public places where they were seen, SIMY downloads public lists from ithacapp.com, including the list of entries we have hidden on request. These requests contain no personal information. Your crossings and your celebrity twin are computed on your iPhone: your photos and places are never sent.</p>
   <p><strong>Weather.</strong> To show current weather near cities on the map, SIMY requests forecasts for public city locations from Open-Meteo. Your location, contacts and photos are not sent.</p>
-
+  </section>
+  <section class="card">
   <h2>What we don't do</h2>
   <ul>
     <li>We do not sell your data or share it for advertising.</li>
     <li>We do not track you across other companies' apps or websites.</li>
     <li>We do not upload your address book, photo library or location history.</li>
   </ul>
-
+  </section>
+  <section class="card">
   <h2>How long we keep data</h2>
   <p>Friends data is kept until you turn the feature off or delete your account in the app, which removes it from our service. Usage statistics are kept in aggregate for product analysis. Data stored on your device is removed when you delete the app.</p>
-
+  </section>
+  <section class="card">
   <h2>Your rights</h2>
   <p>You can access, correct or delete the data we hold about you, and withdraw your consent at any time, from the app or by emailing <a href="mailto:hello@ithacapp.com">hello@ithacapp.com</a>. Depending on where you live, you may have additional rights under laws such as the GDPR or the CCPA.</p>
-
+  </section>
+  <section class="card">
   <h2>Children</h2>
   <p>SIMY is not directed to children under 13, and we do not knowingly collect their personal information.</p>
-
+  </section>
+  <section class="card">
   <h2>Changes</h2>
   <p>We will update this page if our practices change, and revise the effective date above.</p>
+  </section>
 </main>
 </body>
 </html>
