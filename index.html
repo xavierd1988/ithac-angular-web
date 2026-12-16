@@ -33,7 +33,6 @@
     .name { font-size:17px; font-weight:600; margin:0 0 4px; transition:color .15s; }
     .meta { display:flex; align-items:center; gap:6px; color:var(--muted); font-size:12.5px; }
     .dot { width:8px; height:8px; border-radius:50%; flex:0 0 8px; }
-    .group { color:var(--muted); font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; margin:38px 0 0; }
     footer { max-width:1080px; margin:0 auto; padding:0 22px 40px; color:var(--muted); font-size:12px; display:flex; gap:18px; flex-wrap:wrap; }
     footer a { color:var(--muted); }
     @media (max-width:900px) { .grid { grid-template-columns:repeat(2, 1fr); } }
@@ -41,7 +40,7 @@
   </style>
 </head>
 <body>
-  <header class="bar"><div class="bar-inner"><img src="./apps/ithac.png" alt="">ITHAC<nav aria-label="Shortcuts"><a href="./simy/">SIMY</a><a href="https://www.dinelliscafe.com">Dinelli's Café</a><a href="./overview.html">Markets</a><a href="./status.html">Sources</a></nav></div></header>
+  <header class="bar"><div class="bar-inner"><img src="./apps/ithac.png" alt="">ITHAC<nav aria-label="Shortcuts"><a href="./simy/">SIMY</a><a href="https://www.dinelliscafe.com">Dinelli's Café</a><a href="./overview.html">ITHAC Markets</a></nav></div></header>
   <main>
     <h1>Apps</h1>
     <p class="sub">Everything we make, in one place.</p>
@@ -55,34 +54,14 @@
         <span class="icon"><img src="./apps/dinellis-cafe.png" alt=""></span>
         <span><p class="name">Dinelli's Café</p><span class="meta"><span class="dot" style="background:#ff9f0a"></span>iOS · Website</span></span>
       </a>
+      <a class="app" href="./overview.html">
+        <span class="icon"><img src="./apps/ithac.png" alt=""></span>
+        <span><p class="name">ITHAC Markets</p><span class="meta"><span class="dot" style="background:#cfac69"></span>Web · Wallets, influencers, trends</span></span>
+      </a>
     </div>
-
-    <p class="group">ITHAC · Markets</p>
-    <div class="grid" aria-label="ITHAC tools" id="ithac-tools"></div>
   </main>
   <footer><span>ITHAC</span><a href="./simy/privacy/">SIMY privacy</a><a href="mailto:hello@ithacapp.com">hello@ithacapp.com</a></footer>
   <script>
-    // ITHAC's tools, drawn as app icons with the same glyphs as the site's navigation.
-    const glyphs = {
-      overview: '<path d="M13.5 2.5 4.5 13h6l-1 8.5L19.5 10h-6l.5-7.5Z"/>',
-      wallets: '<path d="M4 7V5a2 2 0 012-2h12M4 7h15a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V9a2 2 0 012-2z"/><path d="M17 12h4v5h-4a2.5 2.5 0 010-5z"/>',
-      crypto: '<circle cx="12" cy="12" r="9"/><path d="M9 6.8v10.4m2-12v1.6m2-1.6v1.6m-2 10.4v1.6m2-1.6v1.6M9 7.5h4a2.3 2.3 0 0 1 0 4.5H9m0 0h4.5a2.5 2.5 0 0 1 0 5H9"/>',
-      trends: '<path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/>',
-      system: '<path d="m9.5 3-.6 2.1-2 .9L5 5.1 3.1 8.4l1.6 1.5-.2 2.2L3 13.6 5 17l2-.8 1.9 1 .6 2.1h4l.6-2.1 2-1 2 .8 1.9-3.4-1.6-1.5.2-2.2 1.5-1.5L18 5.1 16 6l-1.9-.9L13.5 3Z"/><circle cx="11.5" cy="11.2" r="3"/>',
-      garage: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>'
-    };
-    const tools = [
-      ['overview', 'Overview', 'Web · Markets at a glance', './overview.html', '119,177,255'],
-      ['wallets', 'Wallets', 'Web · On-chain flows', './wallets.html', '80,226,178'],
-      ['crypto', 'Influencers', 'Web · Crypto calls', './crypto.html', '174,144,255'],
-      ['trends', 'Trends', 'Web · Search interest', './market-movers.html', '83,214,255'],
-      ['garage', 'Garage', 'Web · Tools', './garage.html#garage/overview', '207,172,105'],
-      ['system', 'Sources', 'Web · Status', './status.html', '255,145,126']
-    ];
-    const icon = (key, rgb) => `<svg viewBox="0 0 96 96" aria-hidden="true"><defs><radialGradient id="g-${key}" cx="30%" cy="20%" r="95%"><stop offset="0" stop-color="#24262b"/><stop offset="1" stop-color="#050506"/></radialGradient></defs><rect width="96" height="96" fill="url(#g-${key})"/><circle cx="48" cy="48" r="30" fill="rgba(${rgb},.12)"/><g transform="translate(24 24) scale(2)" fill="none" stroke="rgb(${rgb})" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${glyphs[key]}</g></svg>`;
-    document.getElementById('ithac-tools').innerHTML = tools.map(([key, name, meta, href, rgb]) =>
-      `<a class="app" href="${href}"><span class="icon">${icon(key, rgb)}</span><span><p class="name">${name}</p><span class="meta"><span class="dot" style="background:rgb(${rgb})"></span>${meta}</span></span></a>`).join('');
-
     // SIMY's tile shows the live count of celebrity spots from the nightly research.
     fetch('./simy/fame-spots.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(feed => {
       if (feed && Array.isArray(feed.spots)) document.getElementById('simy-meta').textContent = `iOS · ${feed.spots.length.toLocaleString('en-US')} celebrity spots`;
