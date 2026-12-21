@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["78984B3K64.com.xavierdinelli.lifemap.test"],
+        "components": [
+          { "/": "/simy/seeyou*", "comment": "See You SIMY invitations open the app when it is installed" }
+        ]
+      }
+    ]
+  }
+}

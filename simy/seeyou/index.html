@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081f38">
+  <meta name="description" content="You & I were here. And there. Get SIMY, open See You SIMY and find out where your paths crossed.">
+  <meta property="og:title" content="See You SIMY">
+  <meta property="og:description" content="You & I were here. And there. Let's find out where.">
+  <meta property="og:image" content="https://ithacapp.com/simy/simy-icon.png">
+  <title>See You SIMY – an invitation</title>
+  <link rel="icon" type="image/png" href="../simy-icon.png">
+  <link rel="apple-touch-icon" href="../simy-icon.png">
+  <style>
+    :root { color-scheme: dark; --ink:#f7f8f5; --muted:#9ba5ac; --gold:#ffcc33; --cyan:#00d2f2; --mint:#35d36b; --surface:rgba(35,39,43,.82); --line:rgba(255,255,255,.08); }
+    * { box-sizing: border-box; }
+    html { background:#081f38; }
+    body { margin:0; min-height:100vh; color:var(--ink); font:16px/1.5 ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing:antialiased;
+      background:
+        radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,.55) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 84% 34%, rgba(0,210,242,.8) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 6% 71%, rgba(53,211,107,.75) 50%, transparent 51%),
+        linear-gradient(180deg, #081f38 0%, #062e4a 55%, #054059 100%) fixed;
+      background-size:420px 420px, 610px 610px, 700px 700px, 100% 100%; }
+    main { max-width:620px; margin:0 auto; padding:20px 20px 72px; }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; font-size:14px; margin-bottom:40px; }
+    .top > a { color:var(--muted); text-decoration:none; font-weight:600; }
+    .site-nav { display:flex; gap:6px; flex-wrap:wrap; }
+    .site-nav a { padding:7px 13px; border-radius:999px; background:rgba(255,255,255,.06); color:var(--muted); text-decoration:none; font-weight:700; }
+    .site-nav a[aria-current=page] { background:rgba(0,210,242,.16); color:var(--ink); }
+    .hero { text-align:center; }
+    .hero img { border-radius:24px; box-shadow:0 14px 40px rgba(0,0,0,.4), 0 0 0 1px rgba(255,255,255,.08); }
+    .overline { margin:20px 0 6px; font-size:13px; font-weight:800; letter-spacing:.14em; color:var(--mint); }
+    h1 { font-size:40px; line-height:1.08; margin:0; font-weight:900; }
+    .lead { color:#c9d1d6; font-size:18px; margin:12px 0 24px; }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:24px; padding:22px; margin-top:16px; }
+    .code-label { color:var(--muted); font-size:13px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; margin:0 0 8px; }
+    .code { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .code b { font:900 34px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing:.18em; color:var(--gold); }
+    .copy { border:0; border-radius:999px; padding:10px 16px; font:inherit; font-weight:800; background:rgba(255,255,255,.1); color:var(--ink); cursor:pointer; }
+    .buttons { display:grid; gap:10px; margin-top:18px; }
+    .btn { display:flex; align-items:center; justify-content:center; min-height:52px; border-radius:999px; font-weight:800; text-decoration:none; }
+    .btn.primary { background:#fff7e6; color:#0b2744; }
+    .btn.ghost { background:rgba(255,255,255,.08); color:var(--ink); }
+    ol { margin:0; padding-left:22px; color:#c9d1d6; } ol li { margin:6px 0; } ol b { color:var(--ink); }
+    .note { color:var(--muted); font-size:13px; margin:14px 0 0; }
+    footer { display:flex; gap:18px; flex-wrap:wrap; justify-content:center; margin-top:44px; color:var(--muted); font-size:14px; }
+    footer a { color:var(--muted); }
+    .robot-link { display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:999px; background:rgba(255,204,51,.12); color:var(--ink) !important; text-decoration:none; font-weight:800; }
+    .robot-link span { font-size:17px; line-height:1; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="top"><a href="../">← SIMY</a>
+    <a class="robot-link" href="../robot/"><span aria-hidden="true">🤖</span>Fame Robot</a></div>
+
+  <section class="hero">
+    <img src="../simy-icon.png" width="96" height="96" alt="SIMY app icon">
+    <p class="overline">SEE YOU SIMY</p>
+    <h1>You &amp; I were here.<br>And there.</h1>
+    <p class="lead" id="lead">A friend invited you to find out where your paths crossed.</p>
+  </section>
+
+  <section class="card" id="code-card" hidden>
+    <p class="code-label">Your friend's code</p>
+    <div class="code"><b id="code"></b><button class="copy" id="copy" type="button">Copy</button></div>
+    <div class="buttons">
+      <a class="btn primary" id="open" href="#">Open in SIMY</a>
+      <a class="btn ghost" href="https://apps.apple.com/us/app/id6846299789">Get SIMY on the App Store</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <p class="code-label">How it works</p>
+    <ol>
+      <li><b>Get SIMY</b> on your iPhone (Android is in development).</li>
+      <li>Open <b>See You SIMY</b> in the app.</li>
+      <li>Enter your friend's code: SIMY shows the places and times you were both there.</li>
+    </ol>
+    <p class="note">Only the places you both visited are shared between the two of you. Your contacts and photos stay on your phone.</p>
+  </section>
+
+  <section class="card" id="no-code" hidden>
+    <p class="code-label">Invite a friend</p>
+    <p style="margin:0;color:#c9d1d6">In SIMY, open See You SIMY and tap <b>Send invite</b>: your friend gets a link to this page with your code.</p>
+    <div class="buttons"><a class="btn primary" href="https://apps.apple.com/us/app/id6846299789">Get SIMY on the App Store</a></div>
+  </section>
+
+  <footer><span>SIMY · by ITHAC</span><a href="../privacy/">Privacy policy</a><a href="mailto:hello@ithacapp.com">Contact</a></footer>
+</main>
+<script>
+  // The same codes as the app: 8 characters, no 0, 1, I or O.
+  const raw = (new URLSearchParams(location.search).get('code') || '').toUpperCase().replace(/[\s-]/g, '');
+  const code = /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{8}$/.test(raw) ? raw : '';
+  if (code) {
+    document.getElementById('code').textContent = code;
+    document.getElementById('open').href = 'simy://seeyou/' + code;
+    document.getElementById('code-card').hidden = false;
+    document.getElementById('copy').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(code); document.getElementById('copy').textContent = 'Copied'; } catch (_) {}
+    });
+  } else {
+    document.getElementById('lead').textContent = 'Find out where your paths crossed with your friends.';
+    document.getElementById('no-code').hidden = false;
+  }
+</script>
+</body>
+</html>
