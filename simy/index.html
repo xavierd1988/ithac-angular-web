@@ -23,7 +23,7 @@
         linear-gradient(180deg, #081f38 0%, #062e4a 55%, #054059 100%) fixed;
       background-size:420px 420px, 520px 520px, 610px 610px, 380px 380px, 700px 700px, 460px 460px, 100% 100%; }
     body::before { content:""; position:fixed; inset:8% -20% auto -20%; height:70vh; pointer-events:none; border:1px solid rgba(255,255,255,.07); border-radius:50%; transform:rotate(-24deg); }
-    main { position:relative; z-index:1; max-width:860px; margin:0 auto; padding:20px 20px 72px; }
+    main { position:relative; z-index:1; max-width:960px; margin:0 auto; padding:20px 20px 72px; }
     .top { display:flex; justify-content:space-between; align-items:center; font-size:14px; margin-bottom:34px; }
     .top a { color:var(--muted); text-decoration:none; font-weight:600; } .top a:hover { color:var(--ink); }
     .brand { display:flex; align-items:center; gap:18px; }
@@ -73,22 +73,90 @@
     .cost .t { justify-self:end; font-size:11px; font-weight:800; padding:1px 8px; border-radius:999px; background:rgba(255,204,51,.14); color:var(--gold); }
     .cost .t.est { background:rgba(0,210,242,.14); color:var(--cyan); }
     .fine { color:var(--muted); font-size:12px; line-height:1.5; margin:14px 2px 0; }
+    /* The night robot */
+    .box { padding:18px 20px; border-radius:22px; background:var(--surface); border:1px solid var(--line); margin-bottom:14px; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+    .hero { display:grid; grid-template-columns:auto 1fr auto; gap:16px; align-items:center; }
+    .badge { width:60px; height:60px; border-radius:20px; display:grid; place-items:center; font-size:32px; background:rgba(53,211,107,.16); }
+    .badge.bad { background:rgba(255,46,117,.16); }
+    .hero h2 { margin:0; font-size:21px; } .hero p { margin:2px 0 0; color:var(--muted); font-size:14px; }
+    .streak { text-align:center; padding:8px 14px; border-radius:18px; background:rgba(255,159,28,.14); }
+    .streak b { display:block; font-size:26px; color:#ff9f1c; line-height:1.1; } .streak span { font-size:12px; color:var(--muted); font-weight:700; }
+    .haul { display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:10px; margin-top:16px; }
+    .loot { padding:12px 14px; border-radius:16px; background:rgba(255,255,255,.05); }
+    .loot .e { font-size:20px; } .loot b { display:block; font-size:24px; font-weight:800; color:var(--gold); font-variant-numeric:tabular-nums; line-height:1.15; }
+    .loot span { color:var(--muted); font-size:13px; font-weight:600; }
+    .grid2 { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:14px; }
+    .box h3 { margin:0 0 12px; font-size:16px; }
+    .bar { margin:0 0 14px; }
+    .bar .label { display:flex; justify-content:space-between; font-size:14px; font-weight:700; margin-bottom:6px; }
+    .bar .label span:last-child { color:var(--muted); font-variant-numeric:tabular-nums; }
+    .track { height:12px; border-radius:999px; background:rgba(255,255,255,.08); overflow:hidden; }
+    .fill { height:100%; border-radius:999px; background:linear-gradient(90deg, var(--cyan), var(--mint)); }
+    .fill.gold { background:linear-gradient(90deg, #ff9f1c, var(--gold)); } .fill.lav { background:linear-gradient(90deg, var(--lav), var(--rose)); }
+    .mission { display:flex; flex-wrap:wrap; gap:8px; }
+    .chipday { padding:6px 12px; border-radius:999px; background:rgba(255,159,28,.12); border:1px solid rgba(255,159,28,.35); font-size:13px; font-weight:700; }
+    .chipday small { color:var(--muted); font-weight:600; }
+    .rank { display:grid; grid-template-columns:28px 1fr auto; gap:10px; align-items:center; padding:7px 0; border-bottom:1px solid var(--line); font-size:14px; }
+    .rank:last-child { border-bottom:0; } .rank .pos { font-weight:800; color:var(--muted); text-align:center; }
+    .rank .v { font-weight:800; color:var(--gold); font-variant-numeric:tabular-nums; }
+    .tabs { display:flex; gap:8px; overflow-x:auto; margin:26px 0 14px; scrollbar-width:none; }
+    .tab { flex:0 0 auto; min-height:40px; padding:0 18px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--ink); font:inherit; font-size:15px; font-weight:800; cursor:pointer; }
+    .tab[aria-selected=true] { background:var(--ink); color:#17191b; }
+    .tab:focus-visible, .chip:focus-visible, .more:focus-visible { outline:2px solid var(--cyan); outline-offset:2px; }
+    .wrap { overflow-x:auto; border-radius:18px; border:1px solid var(--line); background:var(--surface); }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th { text-align:left; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-weight:800; padding:10px 12px; border-bottom:1px solid var(--line); background:#1d2226; white-space:nowrap; }
+    td { padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+    tr:last-child td { border-bottom:0; }
+    td.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; } td.days { min-width:250px; }
+    .muted { color:var(--muted); } .small { font-size:12px; }
+    .tag { display:inline-block; padding:1px 9px; border-radius:999px; font-size:12px; font-weight:800; background:rgba(0,210,242,.14); color:var(--cyan); white-space:nowrap; }
+    .tag.gold { background:rgba(255,204,51,.14); color:var(--gold); } .tag.mint { background:rgba(53,211,107,.14); color:var(--mint); } .tag.rose { background:rgba(255,46,117,.14); color:var(--rose); }
+    .note { color:var(--muted); font-size:14px; margin:0 4px 12px; }
+    .cal { display:grid; grid-template-columns:repeat(auto-fill, minmax(96px, 1fr)); gap:8px; }
+    .day { padding:10px; border-radius:14px; background:var(--surface); border:1px solid var(--line); font-size:13px; }
+    .day b { display:block; font-size:14px; } .day.next { border-color:#ff9f1c; } .day.done { background:rgba(53,211,107,.10); }
+    #costs-dialog { width:min(720px,94vw); }
+    .dhead { justify-content:flex-start; gap:12px; }
+    .lead-row { padding:11px 14px; margin:6px 0; border-radius:16px; background:rgba(255,255,255,.05); font-size:14px; }
+    .lead-row .top2 { display:flex; justify-content:space-between; gap:10px; font-weight:800; }
+    .lead-row a { color:var(--cyan); text-decoration:none; }
+    .dsearch { width:100%; min-height:42px; padding:8px 14px; border-radius:14px; border:1px solid var(--line); background:rgba(0,0,0,.25); color:var(--ink); font:inherit; margin:4px 0 6px; }
+    @media (max-width:560px) { .hero { grid-template-columns:auto 1fr; } .streak { grid-column:1 / -1; } }
   </style>
 </head>
 <body>
 <main>
   <div class="top"><a href="../">← All apps</a><span class="top-links"><a href="./privacy/">Privacy</a><button class="lock" id="open-costs" type="button" aria-haspopup="dialog" aria-label="Coûts (privé)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></span></div>
   <div class="brand"><img src="./simy-icon.png" width="84" height="84" alt="SIMY app icon"><div><p class="overline">SIMY – MAP YOUR LIFE</p><h1>Celebrity spots</h1></div></div>
-  <p class="lead">Where famous people were seen at public events: premieres, concerts, games. Found every night from public sources, checked against the venue's real location. In the app, SIMY compares them with your own photos to find your crossings.</p>
+  <p class="lead">Where famous people were seen at public events: premieres, concerts, games, restaurants. Every night a robot searches public sources for appearances 30 to 60 days old, checks each venue's real location, and adds the spots that pass every rule. Homes are never shown more precisely than the city. In the app, SIMY compares them with your own photos to find your crossings.</p>
   <div class="stats" id="stats"><span class="pill">Loading the spots…</span></div>
+  <section id="robot" hidden>
+    <div class="box" id="hero"></div>
+    <div class="grid2">
+      <section class="box"><h3>🗺️ Progress</h3><div id="bars"></div></section>
+      <section class="box"><h3>🚀 Next mission</h3><p class="muted small" style="margin:-6px 0 10px">The days the robot searches next night</p><div class="mission" id="mission"></div>
+        <h3 style="margin-top:18px">🏆 Most spotted stars</h3><div id="leaders"></div></section>
+    </div>
+  </section>
+  <div class="tabs" id="tabs" role="tablist" hidden>
+    <button class="tab" role="tab" aria-selected="true" data-tab="spots">Spots</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="newstars">New stars</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="stars">All stars</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="nights">Nights</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="calendar">Calendar</button>
+  </div>
+  <section id="panel-spots">
   <div class="tools"><input id="q" type="search" placeholder="Search a name, a city or a venue" autocomplete="off" spellcheck="false" aria-label="Search spots"></div>
   <div class="chips" id="chips" role="group" aria-label="Kind of event"></div>
   <div id="list" aria-live="polite"></div>
   <button class="more" id="more" type="button" hidden>Show more</button>
+  </section>
+  <section id="panel-robot" hidden></section>
   <footer><span>SIMY · by ITHAC</span><a href="./privacy/">Privacy policy</a><a href="mailto:hello@ithacapp.com">Ask to remove a spot</a></footer>
 </main>
 <script>
-  const kinds = { all:'All', event:'Events', concert:'Concerts', premiere:'Premieres', sport:'Sport' };
+  const kinds = { all:'All', event:'Events', concert:'Concerts', premiere:'Premieres', sport:'Sport', restaurant:'Restaurants' };
   const colors = ['#ffcc33','#00d2f2','#35d36b','#ff2e75','#8b5cff','#478dff'];
   const state = { q:'', kind:'all', shown:60 };
   let spots = [], people = {};
@@ -146,9 +214,96 @@
   });
   document.getElementById('more').addEventListener('click', () => { state.shown += 60; render(); });
 </script>
+<script>
+  (() => {
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const day = d => d ? new Date(d.slice(0, 10) + 'T12:00:00Z').toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric', timeZone:'UTC' }) : '—';
+    const short = d => d ? new Date(d.slice(0, 10) + 'T12:00:00Z').toLocaleDateString('en-US', { month:'short', day:'numeric', timeZone:'UTC' }) : '—';
+    const when = t => t ? new Date(t).toLocaleString('en-US', { month:'short', day:'numeric', hour:'numeric', minute:'2-digit' }) : '—';
+    const num = n => (n ?? 0).toLocaleString('en-US');
+    const focus = f => ({ 'film and TV premieres, screenings and award shows':'🎬 Premieres & awards', 'concerts and music festivals':'🎤 Concerts',
+      'sports matches, races and tournaments':'🏟️ Sports', 'fashion shows, galas, launches and charity events':'👗 Fashion & galas',
+      'celebrities seen at named public restaurants and cafés (dated press reports of the visit)':'🍽️ Restaurants' })[f] || f;
+    let data = null, tab = 'spots', query = '', shown = 100;
+    const bar = (label, value, max, cls = '') => `<div class="bar"><div class="label"><span>${label}</span><span>${num(value)} / ${num(max)}</span></div>
+      <div class="track"><div class="fill ${cls}" style="width:${max ? Math.min(100, Math.round(value / max * 100)) : 0}%"></div></div></div>`;
+    const table = (head, rows) => `<div class="wrap"><table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('') || `<tr><td colspan="${head.length}" class="muted">Nothing yet.</td></tr>`}</tbody></table></div>`;
+    const more = total => total > shown ? `<button class="more" id="rmore" type="button">Show more (${num(total - shown)} left)</button>` : '';
+    const match = (...parts) => !query || parts.join(' ').toLowerCase().includes(query);
+
+    function header() {
+      const t = data.totals, last = data.runs[0];
+      let streak = 0; for (const r of data.runs) { if (r.status !== 'ok') break; streak++; }
+      const ok = !last || last.status === 'ok';
+      const homes = last ? last.homes.filter(h => h.homeCity).length : 0;
+      $('hero').innerHTML = `<div class="hero"><div class="badge ${ok ? '' : 'bad'}">${ok ? '🏁' : '⚠️'}</div>
+        <div><h2>${last ? (ok ? 'Last night: mission complete' : 'Last night: something went wrong') : 'The night robot'}</h2>
+        <p>${last ? when(last.at) + (ok ? '' : ' · ' + esc(last.problems.join(', '))) : 'No night recorded yet'}</p></div>
+        <div class="streak"><b>🔥 ${streak}</b><span>night${streak === 1 ? '' : 's'} in a row</span></div></div>` +
+        (last ? `<div class="haul">
+          <div class="loot"><span class="e">🔎</span><b>${last.days.length}</b><span>days searched</span></div>
+          <div class="loot"><span class="e">🎯</span><b>${num(last.leads)}</b><span>new leads</span></div>
+          <div class="loot"><span class="e">✅</span><b>${num(last.approved)}</b><span>spots added</span></div>
+          <div class="loot"><span class="e">⭐</span><b>${num(last.newPeople)}</b><span>new stars spotted</span></div>
+          <div class="loot"><span class="e">🏠</span><b>${homes}</b><span>home cities found</span></div></div>` : '');
+      const covered = Object.values(data.calendar).filter(v => v.searches > 0).length;
+      $('bars').innerHTML = bar('⭐ Stars on the map', t.starsWithSpots, t.stars) +
+        bar('📅 Window searched (30–60 days ago)', covered, Object.keys(data.calendar).length, 'gold') +
+        bar('🏠 New stars with a home city', t.newStarsWithCity, t.newStars, 'lav') +
+        `<p class="muted small" style="margin:12px 0 0"><b style="color:var(--gold)">${num(t.pending)}</b> leads being checked · <b>${num(t.rejected)}</b> turned down</p>`;
+      $('mission').innerHTML = data.nextNight.map(d => `<span class="chipday">${short(d.date)} <small>${esc(focus(d.focus))}</small></span>`).join('') || '<span class="muted">—</span>';
+      $('leaders').innerHTML = data.stars.filter(s => s.spots).slice(0, 5).map((s, i) =>
+        `<div class="rank"><span class="pos">${['🥇','🥈','🥉'][i] || i + 1}</span><span>${esc(s.name)} <span class="muted small">${esc(s.homeCity || '')}</span></span><span class="v">${s.spots}</span></div>`).join('');
+    }
+
+    function render() {
+      document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
+      $('panel-spots').hidden = tab !== 'spots'; $('panel-robot').hidden = tab === 'spots';
+      if (tab === 'spots') return;
+      const search = `<div class="tools"><input id="rq" type="search" placeholder="Search a name, a city or a venue" value="${esc(query)}" autocomplete="off" aria-label="Search"></div>`;
+      let html = '';
+      if (tab === 'nights') {
+        html = table(['Night', 'Result', 'Days searched', 'Leads', 'New stars', 'Home cities', 'Spots added', 'Live'], data.runs.map(r =>
+          `<tr><td>${when(r.at)}</td><td><span class="tag ${r.status === 'ok' ? 'mint' : 'rose'}">${r.status === 'ok' ? '🏁 Done' : '⚠️ Problem'}</span></td>
+           <td class="small days">${r.days.map(d => `${short(d.date)} · ${esc(focus(d.focus))}${d.status === 'failed' ? ' <span class="tag rose">failed</span>' : ` · ${d.leads ?? 0} lead${d.leads === 1 ? '' : 's'}`}`).join('<br>')}</td>
+           <td class="n">${num(r.leads)}</td><td class="n">${num(r.newPeople)}</td>
+           <td class="small">${r.homes.length ? r.homes.map(h => `${esc(h.name)} → ${h.homeCity ? esc(h.homeCity) : '<span class="muted">not found</span>'}`).join('<br>') : '<span class="muted">—</span>'}</td>
+           <td class="n">${num(r.approved)}</td><td class="n">${num(r.spots)}</td></tr>`));
+      } else if (tab === 'stars') {
+        const hits = data.stars.filter(s => match(s.name, s.homeCity));
+        html = search + table(['Star', 'Home city', 'Spots', 'Last spot'], hits.slice(0, shown).map(s =>
+          `<tr><td>${esc(s.name)}</td><td>${esc(s.homeCity || '—')}</td><td class="n">${num(s.spots)}</td><td>${day(s.lastSpot)}</td></tr>`)) + more(hits.length);
+      } else if (tab === 'newstars') {
+        const hits = data.newStars.filter(p => match(p.name, p.homeCity, ...p.where.map(w => w.venue + ' ' + w.city)));
+        html = `<p class="note">Famous people the robot saw at public places who are not in SIMY yet. With a home city and 2 appearances, a star is ready for the catalog.</p>` + search +
+          table(['New star', 'Seen', 'Where (public places)', 'Home city', 'Known for', 'Status'], hits.slice(0, shown).map(p =>
+          `<tr><td>${esc(p.name)}<div class="muted small">first seen ${day(p.firstSeen)}</div></td><td class="n">${p.seen}×</td>
+           <td class="small">${p.where.map(w => `${short(w.date)} · ${esc(w.venue)}, ${esc(w.city)}`).join('<br>')}</td>
+           <td>${p.homeCity ? esc(p.homeCity) + (p.homeCountry ? ', ' + esc(p.homeCountry) : '') : '<span class="muted">to find</span>'}</td>
+           <td>${esc(p.industry || '—')}</td><td><span class="tag ${p.ready ? 'mint' : 'gold'}">${p.ready ? '✅ Ready' : '⏳ Waiting'}</span></td></tr>`)) + more(hits.length);
+      } else if (tab === 'calendar') {
+        const next = new Set(data.nextNight.map(d => d.date));
+        html = `<p class="note">Every day from 30 to 60 days ago, and how many times the robot searched it. Green: searched. Orange frame: next night.</p><div class="cal">` +
+          Object.entries(data.calendar).sort((a, b) => b[0].localeCompare(a[0])).map(([d, v]) =>
+            `<div class="day${next.has(d) ? ' next' : ''}${v.searches ? ' done' : ''}"><b>${short(d)}</b>${v.searches ? '🔎'.repeat(Math.min(v.searches, 4)) : '<span class="muted">not yet</span>'}</div>`).join('') + '</div>';
+      }
+      $('panel-robot').innerHTML = html;
+      if ($('rq')) $('rq').addEventListener('input', e => { query = e.target.value.trim().toLowerCase(); shown = 100; render(); $('rq').focus(); $('rq').setSelectionRange(9e9, 9e9); });
+      if ($('rmore')) $('rmore').addEventListener('click', () => { shown += 100; render(); });
+    }
+
+    $('tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (!b) return; tab = b.dataset.tab; query = ''; shown = 100; render(); });
+    // Before the robot's first night publishes robot.json, the page stays the plain spot list.
+    fetch('./robot.json', { cache:'no-cache' }).then(r => r.ok ? r.json() : null).then(d => {
+      if (!d || !d.totals) return;
+      data = d; header(); $('robot').hidden = false; $('tabs').hidden = false;
+    }).catch(() => {});
+  })();
+</script>
 <dialog id="costs-dialog" aria-labelledby="costs-title">
-  <div class="dhead"><h2 id="costs-title">Coûts Groq</h2><button class="x" id="close-costs" type="button" aria-label="Fermer">×</button></div>
-  <form id="unlock"><p class="hint">Fenêtre privée et chiffrée. Entre le mot de passe pour l’ouvrir.</p>
+  <div class="dhead"><button class="x" id="close-costs" type="button" aria-label="Fermer">×</button><h2 id="costs-title">Coûts et pistes</h2></div>
+  <form id="unlock"><p class="hint">Fenêtre privée et chiffrée : les coûts Groq et les pistes pas encore vérifiées. Entre le mot de passe pour l’ouvrir.</p>
     <input id="pw" type="password" autocomplete="current-password" placeholder="Mot de passe" aria-label="Mot de passe">
     <button class="open" type="submit">Ouvrir</button><p class="bad" id="bad" hidden>Mot de passe incorrect.</p></form>
   <div id="costs" hidden></div>
@@ -165,6 +320,30 @@
       const key = await crypto.subtle.deriveKey({ name:'PBKDF2', salt:b64(box.salt), iterations:box.iterations, hash:'SHA-256' }, base, { name:'AES-GCM', length:256 }, false, ['decrypt']);
       return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name:'AES-GCM', iv:b64(box.iv) }, key, b64(box.data))));
     }
+    function showLeads(all) {
+      const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+      const box = el('div'), search = el('input', 'dsearch'), list = el('div'), more = el('button', 'more');
+      search.type = 'search'; search.placeholder = 'Chercher une piste'; search.setAttribute('aria-label', 'Chercher une piste');
+      let shown = 50;
+      const draw = () => {
+        const q = search.value.trim().toLowerCase();
+        const hits = all.filter(l => !q || [l.names.join(' '), l.venue, l.city, l.reason || ''].join(' ').toLowerCase().includes(q));
+        list.replaceChildren(...hits.slice(0, shown).map(l => {
+          const row = el('div', 'lead-row'), top = el('div', 'top2');
+          top.append(el('span', null, l.names.join(', ')), el('span', 'tag ' + (l.status === 'pending' ? 'gold' : 'rose'), l.status === 'pending' ? 'En cours' : 'Refusée'));
+          const where = el('div', 'muted', `${l.venue} · ${l.city}, ${l.country} · ${l.date ? dateFr(l.date) : 'sans date'}`);
+          row.append(top, where);
+          if (l.reason) row.append(el('div', 'small muted', l.reason));
+          if (/^https:\/\//.test(l.sourceUrl || '')) { const a = el('a', 'small', 'source'); a.href = l.sourceUrl; a.target = '_blank'; a.rel = 'noopener noreferrer'; row.append(a); }
+          return row; }));
+        more.hidden = hits.length <= shown; more.textContent = `Voir plus (${hits.length - shown} restantes)`;
+      };
+      search.addEventListener('input', () => { shown = 50; draw(); });
+      more.type = 'button'; more.addEventListener('click', () => { shown += 50; draw(); });
+      box.append(el('h2', null, `Pistes pas publiées (${all.length})`), search, list, more);
+      box.firstChild.style.cssText = 'font-size:18px;margin:22px 0 6px';
+      $('costs').append(box); draw();
+    }
     function show(c) {
       const total = c.rows.reduce((s, r) => s + r.usd, 0), billed = c.rows.filter(r => r.kind === 'billed').reduce((s, r) => s + r.usd, 0);
       const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -173,7 +352,8 @@
         row.append(el('span', 'd', dateFr(r.date)), el('span', 'v', usd(r.usd)), el('span', 'm', r.model.replace('openai/', '') + (r.calls ? ` · ${r.calls} appels` : '')), tag); return row; });
       $('costs').replaceChildren(el('p', 'total', usd(total)),
         el('p', 'sub', `dont ${usd(billed)} facturés par Groq jusqu’au ${dateFr(c.billedThrough)}, puis ${usd(total - billed)} estimés d’après les tokens.`),
-        ...rows, el('p', 'fine', `${c.billedNote} Estimations : ${c.pricesNote}`));
+        ...rows, el('p', 'fine', `${c.billedNote} Estimations : ${c.pricesNote} Les jours estimés ne comptent que les tokens : la recherche web de Groq est facturée en plus, environ 0,08 $ par recherche.`));
+      if (c.leads) showLeads(c.leads);
     }
     $('open-costs').addEventListener('click', () => { dialog.showModal(); if (!$('unlock').hidden) $('pw').focus(); });
     $('close-costs').addEventListener('click', () => dialog.close());
