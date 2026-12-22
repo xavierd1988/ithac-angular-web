@@ -342,7 +342,7 @@
   <div id="panel-plan" role="tabpanel" aria-labelledby="tab-plan">
   <section class="plan" aria-labelledby="plan-title">
     <h3 id="plan-title">Nightly run</h3>
-    <p class="next" id="next-run">Every day at 2:17 AM New York time</p>
+    <p class="next" id="next-run">Every night, to be ready by 6 AM New York time</p>
     <ol>
       <li>Sync the star catalog <span class="muted">· free</span></li>
       <li>Read event photo captions from the last 6 days <span class="muted">· Groq</span></li>
@@ -416,13 +416,12 @@
         ...rows, el('p', 'fine', `${c.billedNote} Estimates: ${c.pricesNote} Estimated days count tokens only: Groq bills web search on top, about $0.08 per search.`));
       if (c.leads) showLeads(c.leads);
     }
-    // Next run: every day at 07:17 UTC (the GitHub schedule), shown in New York time.
-    (() => {
-      const now = new Date(), next = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 7, 17));
-      if (next <= now) next.setUTCDate(next.getUTCDate() + 1);
-      const mins = Math.round((next - now) / 60000), h = Math.floor(mins / 60), m = mins % 60;
-      $('next-run').textContent = `Every day at ${next.toLocaleTimeString('en-US', { hour:'numeric', minute:'2-digit', timeZone:'America/New_York' })} New York time · next run in ${h ? h + ' h ' : ''}${m} min`;
-    })();
+    // The night's work starts between 11 PM and 6 AM New York time; the last real run comes from the robot itself.
+    fetch('../robot.json', { cache:'no-cache' }).then(r => r.json()).then(d => {
+      const last = d.runs && d.runs[0] && d.runs[0].at; if (!last) return;
+      const at = new Date(last).toLocaleString('en-US', { weekday:'short', month:'short', day:'numeric', hour:'numeric', minute:'2-digit', timeZone:'America/New_York' });
+      $('next-run').textContent = `Every night, to be ready by 6 AM New York time · last run finished ${at}`;
+    }).catch(() => {});
     const pick = costs => {
       $('tab-plan').setAttribute('aria-selected', String(!costs)); $('tab-costs').setAttribute('aria-selected', String(costs));
       $('panel-plan').hidden = costs; $('panel-costs').hidden = !costs;
