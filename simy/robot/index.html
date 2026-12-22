@@ -290,15 +290,15 @@
            <td class="small">${r.homes.length ? r.homes.map(h => `${esc(h.name)} → ${h.homeCity ? esc(h.homeCity) : '<span class="muted">not found</span>'}`).join('<br>') : '<span class="muted">—</span>'}</td>
            <td class="n">${num(r.approved)}</td><td class="n">${num(r.spots)}</td></tr>`));
       } else if (tab === 'stars') {
-        const hits = data.stars.filter(s => match(s.name, s.homeCity));
+        const hits = data.stars.filter(s => match(s.name, s.homeCity, s.industry || ''));
         if (starSort === 'influence') hits.sort((a, b) => (a.influenceRank ?? 1e9) - (b.influenceRank ?? 1e9) || a.name.localeCompare(b.name));
         if (starSort === 'trending') hits.sort((a, b) => (b.trending - a.trending) || (b.trend ?? 0) - (a.trend ?? 0) || a.name.localeCompare(b.name));
         const sorts = `<div class="tools"><button class="chip" type="button" data-sort="spots" aria-pressed="${starSort === 'spots'}">By spots</button>` +
           `<button class="chip" type="button" data-sort="influence" aria-pressed="${starSort === 'influence'}">By influence</button>` +
           `<button class="chip" type="button" data-sort="trending" aria-pressed="${starSort === 'trending'}">🔥 Trending</button></div>`;
         html = `<p class="note">Influence: how many times the star's Wikipedia pages were read these last 2 years, in 8 main languages, refreshed every month. 🔥 Trending: their last 90 days run 1.5 times above their usual pace.</p>` + sorts + search +
-          table(['#', 'Star', 'Home city', 'Influence', 'Spots', 'Last spot'], hits.slice(0, shown).map(s =>
-          `<tr><td class="n muted">${s.influenceRank ?? '—'}</td><td>${esc(s.name)}${s.trending ? ` <span class="tag rose" title="Last 90 days ×${s.trend ?? 'new'}">🔥 Trending</span>` : ''}</td><td>${esc(s.homeCity || '—')}</td><td class="n">${views(s.influence)}</td><td class="n">${num(s.spots)}</td><td>${day(s.lastSpot)}</td></tr>`)) + more(hits.length);
+          table(['#', 'Star', 'Industry', 'Home city', 'Influence', 'Spots', 'Last spot'], hits.slice(0, shown).map(s =>
+          `<tr><td class="n muted">${s.influenceRank ?? '—'}</td><td>${esc(s.name)}${s.trending ? ` <span class="tag rose" title="Last 90 days ×${s.trend ?? 'new'}">🔥 Trending</span>` : ''}</td><td>${esc(s.industry || '—')}</td><td>${esc(s.homeCity || '—')}</td><td class="n">${views(s.influence)}</td><td class="n">${num(s.spots)}</td><td>${day(s.lastSpot)}</td></tr>`)) + more(hits.length);
       } else if (tab === 'newstars') {
         const hits = data.newStars.filter(p => match(p.name, p.homeCity, ...p.where.map(w => w.venue + ' ' + w.city)));
         html = `<p class="note">Famous people the robot saw at public places who are not in SIMY yet. With a home city and 2 appearances, a star is ready for the catalog.</p>` + search +
@@ -328,38 +328,38 @@
   })();
 </script>
 <dialog id="costs-dialog" aria-labelledby="costs-title">
-  <div class="dhead"><button class="x" id="close-costs" type="button" aria-label="Fermer">×</button><h2 id="costs-title">Le robot : planning et coûts</h2></div>
+  <div class="dhead"><button class="x" id="close-costs" type="button" aria-label="Close">×</button><h2 id="costs-title">The robot: schedule and costs</h2></div>
   <div class="dtabs" role="tablist">
-    <button type="button" role="tab" id="tab-plan" aria-selected="true" aria-controls="panel-plan">🗓 Planning</button>
-    <button type="button" role="tab" id="tab-costs" aria-selected="false" aria-controls="panel-costs">$ Coûts</button>
+    <button type="button" role="tab" id="tab-plan" aria-selected="true" aria-controls="panel-plan">🗓 Schedule</button>
+    <button type="button" role="tab" id="tab-costs" aria-selected="false" aria-controls="panel-costs">$ Costs</button>
   </div>
   <div id="panel-plan" role="tabpanel" aria-labelledby="tab-plan">
   <section class="plan" aria-labelledby="plan-title">
-    <h3 id="plan-title">Tâche planifiée</h3>
-    <p class="next" id="next-run">Tous les jours à 8 h 17 (heure de Paris)</p>
+    <h3 id="plan-title">Nightly run</h3>
+    <p class="next" id="next-run">Every day at 2:17 AM New York time</p>
     <ol>
-      <li>Synchroniser le catalogue des stars <span class="muted">· gratuit</span></li>
-      <li>Lire les légendes des photos d’événements des 6 derniers jours <span class="muted">· Groq</span></li>
-      <li>Chercher de nouvelles apparitions publiques : 2 dates par nuit, focus restaurants <span class="muted">· Groq + recherche web</span></li>
-      <li>Trouver la ville de 3 nouvelles stars (jamais d’adresse) <span class="muted">· Groq</span></li>
-      <li>Retrouver les dates manquantes, valider les spots qui passent toutes les règles</li>
-      <li>Mesurer la popularité des stars (vues Wikipédia, 2 ans, 8 langues) <span class="muted">· gratuit</span></li>
-      <li>Construire le fil de l’app, chiffrer les coûts, publier sur ithacapp.com <span class="muted">· gratuit</span></li>
+      <li>Sync the star catalog <span class="muted">· free</span></li>
+      <li>Read event photo captions from the last 6 days <span class="muted">· Groq</span></li>
+      <li>Search for new public appearances: 2 dates a night, restaurants first <span class="muted">· Groq + web search</span></li>
+      <li>Find the home city of 3 new stars (never an address) <span class="muted">· Groq</span></li>
+      <li>Recover missing dates, approve the spots that pass every rule</li>
+      <li>Measure star popularity (Wikipedia views, 2 years, 8 languages) <span class="muted">· free</span></li>
+      <li>Build the app feed, encrypt the costs, publish to ithacapp.com <span class="muted">· free</span></li>
     </ol>
   </section>
   </div>
   <div id="panel-costs" role="tabpanel" aria-labelledby="tab-costs" hidden>
-  <form id="unlock"><p class="hint">Fenêtre privée et chiffrée : les coûts Groq et les pistes pas encore vérifiées. Entre le mot de passe pour l’ouvrir.</p>
-    <input id="pw" type="password" autocomplete="current-password" placeholder="Mot de passe" aria-label="Mot de passe">
-    <button class="open" type="submit">Ouvrir</button><p class="bad" id="bad" hidden>Mot de passe incorrect.</p></form>
+  <form id="unlock"><p class="hint">Private and encrypted: Groq costs and leads not verified yet. Enter the password to open it.</p>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password">
+    <button class="open" type="submit">Open</button><p class="bad" id="bad" hidden>Wrong password.</p></form>
   <div id="costs" hidden></div>
   </div>
 </dialog>
 <script>
   (() => {
     const $ = id => document.getElementById(id), dialog = $('costs-dialog');
-    const usd = n => n.toLocaleString('fr-FR', { style:'currency', currency:'USD' });
-    const dateFr = d => new Date(d + 'T12:00:00Z').toLocaleDateString('fr-FR', { day:'numeric', month:'short', year:'numeric', timeZone:'UTC' });
+    const usd = n => n.toLocaleString('en-US', { style:'currency', currency:'USD' });
+    const dateEn = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric', timeZone:'UTC' });
     const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
     async function decrypt(password) {
       const box = await (await fetch('../costs.enc.json', { cache:'no-cache' })).json();
@@ -370,24 +370,24 @@
     function showLeads(all) {
       const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
       const box = el('div'), search = el('input', 'dsearch'), list = el('div'), more = el('button', 'more');
-      search.type = 'search'; search.placeholder = 'Chercher une piste'; search.setAttribute('aria-label', 'Chercher une piste');
+      search.type = 'search'; search.placeholder = 'Search leads'; search.setAttribute('aria-label', 'Search leads');
       let shown = 50;
       const draw = () => {
         const q = search.value.trim().toLowerCase();
         const hits = all.filter(l => !q || [l.names.join(' '), l.venue, l.city, l.reason || ''].join(' ').toLowerCase().includes(q));
         list.replaceChildren(...hits.slice(0, shown).map(l => {
           const row = el('div', 'lead-row'), top = el('div', 'top2');
-          top.append(el('span', null, l.names.join(', ')), el('span', 'tag ' + (l.status === 'pending' ? 'gold' : 'rose'), l.status === 'pending' ? 'En cours' : 'Refusée'));
-          const where = el('div', 'muted', `${l.venue} · ${l.city}, ${l.country} · ${l.date ? dateFr(l.date) : 'sans date'}`);
+          top.append(el('span', null, l.names.join(', ')), el('span', 'tag ' + (l.status === 'pending' ? 'gold' : 'rose'), l.status === 'pending' ? 'Pending' : 'Rejected'));
+          const where = el('div', 'muted', `${l.venue} · ${l.city}, ${l.country} · ${l.date ? dateEn(l.date) : 'no date'}`);
           row.append(top, where);
           if (l.reason) row.append(el('div', 'small muted', l.reason));
           if (/^https:\/\//.test(l.sourceUrl || '')) { const a = el('a', 'small', 'source'); a.href = l.sourceUrl; a.target = '_blank'; a.rel = 'noopener noreferrer'; row.append(a); }
           return row; }));
-        more.hidden = hits.length <= shown; more.textContent = `Voir plus (${hits.length - shown} restantes)`;
+        more.hidden = hits.length <= shown; more.textContent = `Show more (${hits.length - shown} left)`;
       };
       search.addEventListener('input', () => { shown = 50; draw(); });
       more.type = 'button'; more.addEventListener('click', () => { shown += 50; draw(); });
-      box.append(el('h2', null, `Pistes pas publiées (${all.length})`), search, list, more);
+      box.append(el('h2', null, `Unpublished leads (${all.length})`), search, list, more);
       box.firstChild.style.cssText = 'font-size:18px;margin:22px 0 6px';
       $('costs').append(box); draw();
     }
@@ -395,27 +395,27 @@
       const total = c.rows.reduce((s, r) => s + r.usd, 0), billed = c.rows.filter(r => r.kind === 'billed').reduce((s, r) => s + r.usd, 0);
       const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
       const rows = c.rows.map(r => { const row = el('div', 'cost');
-        const tag = el('span', 't' + (r.kind === 'billed' ? '' : ' est'), r.kind === 'billed' ? 'Facturé' : 'Estimé');
-        row.append(el('span', 'd', dateFr(r.date)), el('span', 'v', usd(r.usd)), el('span', 'm', r.model.replace('openai/', '') + (r.calls ? ` · ${r.calls} appels` : '')), tag); return row; });
+        const tag = el('span', 't' + (r.kind === 'billed' ? '' : ' est'), r.kind === 'billed' ? 'Billed' : 'Estimated');
+        row.append(el('span', 'd', dateEn(r.date)), el('span', 'v', usd(r.usd)), el('span', 'm', r.model.replace('openai/', '') + (r.calls ? ` · ${r.calls} calls` : '')), tag); return row; });
       const perDay = new Map(); c.rows.forEach(r => perDay.set(r.date, (perDay.get(r.date) || 0) + r.usd));
       const days = [...perDay.entries()].sort((a, b) => b[0].localeCompare(a[0]));
       const week = days.slice(0, 7), avg = week.length ? week.reduce((s, d) => s + d[1], 0) / week.length : 0;
       const month = new Date().toISOString().slice(0, 7), thisMonth = days.filter(d => d[0].startsWith(month)).reduce((s, d) => s + d[1], 0);
       const tile = (v, label) => { const d = el('div'); d.append(el('b', null, v), el('span', null, label)); return d; };
       const nights = el('div', 'nights');
-      nights.append(tile(days[0] ? usd(days[0][1]) : '—', days[0] ? 'dernière nuit (' + dateFr(days[0][0]) + ')' : 'dernière nuit'),
-        tile(usd(avg), 'moyenne par nuit (7 nuits)'), tile(usd(thisMonth), 'ce mois-ci'));
+      nights.append(tile(days[0] ? usd(days[0][1]) : '—', days[0] ? 'last night (' + dateEn(days[0][0]) + ')' : 'last night'),
+        tile(usd(avg), 'average per night (7 nights)'), tile(usd(thisMonth), 'this month'));
       $('costs').replaceChildren(nights, el('p', 'total', usd(total)),
-        el('p', 'sub', `dont ${usd(billed)} facturés par Groq jusqu’au ${dateFr(c.billedThrough)}, puis ${usd(total - billed)} estimés d’après les tokens.`),
-        ...rows, el('p', 'fine', `${c.billedNote} Estimations : ${c.pricesNote} Les jours estimés ne comptent que les tokens : la recherche web de Groq est facturée en plus, environ 0,08 $ par recherche.`));
+        el('p', 'sub', `${usd(billed)} billed by Groq through ${dateEn(c.billedThrough)}, then ${usd(total - billed)} estimated from tokens.`),
+        ...rows, el('p', 'fine', `${c.billedNote} Estimates: ${c.pricesNote} Estimated days count tokens only: Groq bills web search on top, about $0.08 per search.`));
       if (c.leads) showLeads(c.leads);
     }
-    // Next run: every day at 07:17 UTC (the GitHub schedule), shown in Paris time.
+    // Next run: every day at 07:17 UTC (the GitHub schedule), shown in New York time.
     (() => {
       const now = new Date(), next = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 7, 17));
       if (next <= now) next.setUTCDate(next.getUTCDate() + 1);
       const mins = Math.round((next - now) / 60000), h = Math.floor(mins / 60), m = mins % 60;
-      $('next-run').textContent = `Tous les jours à ${next.toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit', timeZone:'Europe/Paris' })} (heure de Paris) · prochain passage dans ${h ? h + ' h ' : ''}${m} min`;
+      $('next-run').textContent = `Every day at ${next.toLocaleTimeString('en-US', { hour:'numeric', minute:'2-digit', timeZone:'America/New_York' })} New York time · next run in ${h ? h + ' h ' : ''}${m} min`;
     })();
     const pick = costs => {
       $('tab-plan').setAttribute('aria-selected', String(!costs)); $('tab-costs').setAttribute('aria-selected', String(costs));
