@@ -60,6 +60,15 @@
     .lock:focus-visible, .x:focus-visible, .open:focus-visible, #pw:focus-visible { outline:2px solid var(--cyan); outline-offset:2px; }
     .lock svg { width:15px; height:15px; }
     #costs-dialog { width:min(560px,92vw); max-height:86vh; overflow:auto; padding:22px 22px 20px; border-radius:24px; border:1px solid var(--line); color:var(--ink); background:rgba(23,27,31,.94); -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); box-shadow:0 24px 70px rgba(0,0,0,.5); }
+    .plan { margin:4px 0 18px; padding:14px 16px; border-radius:18px; border:1px solid var(--line); background:rgba(255,255,255,.04); }
+    .plan h3 { margin:0 0 4px; font-size:16px; }
+    .plan .next { margin:0 0 10px; color:var(--gold); font-weight:800; }
+    .plan ol { margin:0; padding-left:20px; display:grid; gap:5px; font-size:14px; }
+    .plan ol .muted { font-size:12.5px; }
+    .nights { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:12px 0 16px; }
+    .nights div { padding:10px 12px; border-radius:14px; background:rgba(255,204,51,.08); border:1px solid rgba(255,204,51,.25); }
+    .nights b { display:block; font-size:18px; color:var(--gold); }
+    .nights span { font-size:12px; color:var(--muted); }
     #costs-dialog::backdrop { background:rgba(4,16,30,.6); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); }
     .dhead { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
     .dhead h2 { margin:0; font-size:20px; font-weight:800; }
@@ -316,7 +325,20 @@
   })();
 </script>
 <dialog id="costs-dialog" aria-labelledby="costs-title">
-  <div class="dhead"><button class="x" id="close-costs" type="button" aria-label="Fermer">×</button><h2 id="costs-title">Coûts et pistes</h2></div>
+  <div class="dhead"><button class="x" id="close-costs" type="button" aria-label="Fermer">×</button><h2 id="costs-title">Le robot : planning et coûts</h2></div>
+  <section class="plan" aria-labelledby="plan-title">
+    <h3 id="plan-title">Tâche planifiée</h3>
+    <p class="next" id="next-run">Tous les jours à 8 h 17 (heure de Paris)</p>
+    <ol>
+      <li>Synchroniser le catalogue des stars <span class="muted">· gratuit</span></li>
+      <li>Lire les légendes des photos d’événements des 6 derniers jours <span class="muted">· Groq</span></li>
+      <li>Chercher de nouvelles apparitions publiques : 2 dates par nuit, focus restaurants <span class="muted">· Groq + recherche web</span></li>
+      <li>Trouver la ville de 3 nouvelles stars (jamais d’adresse) <span class="muted">· Groq</span></li>
+      <li>Retrouver les dates manquantes, valider les spots qui passent toutes les règles</li>
+      <li>Mesurer la popularité des stars (vues Wikipédia, 2 ans, 8 langues) <span class="muted">· gratuit</span></li>
+      <li>Construire le fil de l’app, chiffrer les coûts, publier sur ithacapp.com <span class="muted">· gratuit</span></li>
+    </ol>
+  </section>
   <form id="unlock"><p class="hint">Fenêtre privée et chiffrée : les coûts Groq et les pistes pas encore vérifiées. Entre le mot de passe pour l’ouvrir.</p>
     <input id="pw" type="password" autocomplete="current-password" placeholder="Mot de passe" aria-label="Mot de passe">
     <button class="open" type="submit">Ouvrir</button><p class="bad" id="bad" hidden>Mot de passe incorrect.</p></form>
@@ -364,11 +386,26 @@
       const rows = c.rows.map(r => { const row = el('div', 'cost');
         const tag = el('span', 't' + (r.kind === 'billed' ? '' : ' est'), r.kind === 'billed' ? 'Facturé' : 'Estimé');
         row.append(el('span', 'd', dateFr(r.date)), el('span', 'v', usd(r.usd)), el('span', 'm', r.model.replace('openai/', '') + (r.calls ? ` · ${r.calls} appels` : '')), tag); return row; });
-      $('costs').replaceChildren(el('p', 'total', usd(total)),
+      const perDay = new Map(); c.rows.forEach(r => perDay.set(r.date, (perDay.get(r.date) || 0) + r.usd));
+      const days = [...perDay.entries()].sort((a, b) => b[0].localeCompare(a[0]));
+      const week = days.slice(0, 7), avg = week.length ? week.reduce((s, d) => s + d[1], 0) / week.length : 0;
+      const month = new Date().toISOString().slice(0, 7), thisMonth = days.filter(d => d[0].startsWith(month)).reduce((s, d) => s + d[1], 0);
+      const tile = (v, label) => { const d = el('div'); d.append(el('b', null, v), el('span', null, label)); return d; };
+      const nights = el('div', 'nights');
+      nights.append(tile(days[0] ? usd(days[0][1]) : '—', days[0] ? 'dernière nuit (' + dateFr(days[0][0]) + ')' : 'dernière nuit'),
+        tile(usd(avg), 'moyenne par nuit (7 nuits)'), tile(usd(thisMonth), 'ce mois-ci'));
+      $('costs').replaceChildren(nights, el('p', 'total', usd(total)),
         el('p', 'sub', `dont ${usd(billed)} facturés par Groq jusqu’au ${dateFr(c.billedThrough)}, puis ${usd(total - billed)} estimés d’après les tokens.`),
         ...rows, el('p', 'fine', `${c.billedNote} Estimations : ${c.pricesNote} Les jours estimés ne comptent que les tokens : la recherche web de Groq est facturée en plus, environ 0,08 $ par recherche.`));
       if (c.leads) showLeads(c.leads);
     }
+    // Next run: every day at 07:17 UTC (the GitHub schedule), shown in Paris time.
+    (() => {
+      const now = new Date(), next = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 7, 17));
+      if (next <= now) next.setUTCDate(next.getUTCDate() + 1);
+      const mins = Math.round((next - now) / 60000), h = Math.floor(mins / 60), m = mins % 60;
+      $('next-run').textContent = `Tous les jours à ${next.toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit', timeZone:'Europe/Paris' })} (heure de Paris) · prochain passage dans ${h ? h + ' h ' : ''}${m} min`;
+    })();
     $('open-costs').addEventListener('click', () => { dialog.showModal(); if (!$('unlock').hidden) $('pw').focus(); });
     $('close-costs').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
