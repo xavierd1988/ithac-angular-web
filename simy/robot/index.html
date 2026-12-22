@@ -293,9 +293,15 @@
         const hits = data.stars.filter(s => match(s.name, s.homeCity, s.industry || ''));
         if (starSort === 'influence') hits.sort((a, b) => (a.influenceRank ?? 1e9) - (b.influenceRank ?? 1e9) || a.name.localeCompare(b.name));
         if (starSort === 'trending') hits.sort((a, b) => (b.trending - a.trending) || (b.trend ?? 0) - (a.trend ?? 0) || a.name.localeCompare(b.name));
-        const sorts = `<div class="tools"><button class="chip" type="button" data-sort="spots" aria-pressed="${starSort === 'spots'}">By spots</button>` +
-          `<button class="chip" type="button" data-sort="influence" aria-pressed="${starSort === 'influence'}">By influence</button>` +
-          `<button class="chip" type="button" data-sort="trending" aria-pressed="${starSort === 'trending'}">🔥 Trending</button></div>`;
+        // Text sorts put the empty ones last; within a group, the most spotted stars first.
+        const text = (key) => (a, b) => (!a[key]) - (!b[key]) || String(a[key] || '').localeCompare(String(b[key] || '')) || b.spots - a.spots || a.name.localeCompare(b.name);
+        if (starSort === 'name') hits.sort((a, b) => a.name.localeCompare(b.name));
+        if (starSort === 'industry') hits.sort(text('industry'));
+        if (starSort === 'city') hits.sort(text('homeCity'));
+        if (starSort === 'last') hits.sort((a, b) => String(b.lastSpot || '').localeCompare(String(a.lastSpot || '')) || a.name.localeCompare(b.name));
+        const chip = (key, label) => `<button class="chip" type="button" data-sort="${key}" aria-pressed="${starSort === key}">${label}</button>`;
+        const sorts = `<div class="tools">` + chip('name', 'A–Z') + chip('industry', 'By industry') + chip('city', 'By home city') +
+          chip('influence', 'By influence') + chip('spots', 'By spots') + chip('last', 'By last spot') + chip('trending', '🔥 Trending') + `</div>`;
         html = `<p class="note">Influence: how many times the star's Wikipedia pages were read these last 2 years, in 8 main languages, refreshed every month. 🔥 Trending: their last 90 days run 1.5 times above their usual pace.</p>` + sorts + search +
           table(['#', 'Star', 'Industry', 'Home city', 'Influence', 'Spots', 'Last spot'], hits.slice(0, shown).map(s =>
           `<tr><td class="n muted">${s.influenceRank ?? '—'}</td><td>${esc(s.name)}${s.trending ? ` <span class="tag rose" title="Last 90 days ×${s.trend ?? 'new'}">🔥 Trending</span>` : ''}</td><td>${esc(s.industry || '—')}</td><td>${esc(s.homeCity || '—')}</td><td class="n">${views(s.influence)}</td><td class="n">${num(s.spots)}</td><td>${day(s.lastSpot)}</td></tr>`)) + more(hits.length);
