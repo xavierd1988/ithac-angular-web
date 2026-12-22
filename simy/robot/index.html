@@ -412,8 +412,8 @@
       nights.append(tile(days[0] ? usd(days[0][1]) : '—', days[0] ? 'last night (' + dateEn(days[0][0]) + ')' : 'last night'),
         tile(usd(avg), 'average per night (7 nights)'), tile(usd(thisMonth), 'this month'));
       $('costs').replaceChildren(nights, el('p', 'total', usd(total)),
-        el('p', 'sub', `${usd(billed)} billed by Groq through ${dateEn(c.billedThrough)}, then ${usd(total - billed)} estimated from tokens.`),
-        ...rows, el('p', 'fine', `${c.billedNote} Estimates: ${c.pricesNote} Estimated days count tokens only: Groq bills web search on top, about $0.08 per search.`));
+        el('p', 'sub', `${usd(billed)} billed by Groq through ${dateEn(c.billedThrough)}, then ${usd(total - billed)} estimated from tokens and web searches.`),
+        ...rows, el('p', 'fine', `${c.billedNote} Estimates: ${c.pricesNote}`));
       if (c.leads) showLeads(c.leads);
     }
     // The night's work starts between 11 PM and 6 AM New York time; the last real run comes from the robot itself.
