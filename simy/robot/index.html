@@ -60,6 +60,9 @@
     .lock:focus-visible, .x:focus-visible, .open:focus-visible, #pw:focus-visible { outline:2px solid var(--cyan); outline-offset:2px; }
     .lock svg { width:15px; height:15px; }
     #costs-dialog { width:min(560px,92vw); max-height:86vh; overflow:auto; padding:22px 22px 20px; border-radius:24px; border:1px solid var(--line); color:var(--ink); background:rgba(23,27,31,.94); -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); box-shadow:0 24px 70px rgba(0,0,0,.5); }
+    .dtabs { display:flex; gap:6px; margin:2px 0 14px; padding:4px; border-radius:999px; background:rgba(255,255,255,.06); }
+    .dtabs button { flex:1; height:36px; border:0; border-radius:999px; font:inherit; font-size:14px; font-weight:800; color:var(--muted); background:transparent; cursor:pointer; }
+    .dtabs button[aria-selected="true"] { color:#1b1d20; background:var(--gold); }
     .plan { margin:4px 0 18px; padding:14px 16px; border-radius:18px; border:1px solid var(--line); background:rgba(255,255,255,.04); }
     .plan h3 { margin:0 0 4px; font-size:16px; }
     .plan .next { margin:0 0 10px; color:var(--gold); font-weight:800; }
@@ -326,6 +329,11 @@
 </script>
 <dialog id="costs-dialog" aria-labelledby="costs-title">
   <div class="dhead"><button class="x" id="close-costs" type="button" aria-label="Fermer">×</button><h2 id="costs-title">Le robot : planning et coûts</h2></div>
+  <div class="dtabs" role="tablist">
+    <button type="button" role="tab" id="tab-plan" aria-selected="true" aria-controls="panel-plan">🗓 Planning</button>
+    <button type="button" role="tab" id="tab-costs" aria-selected="false" aria-controls="panel-costs">$ Coûts</button>
+  </div>
+  <div id="panel-plan" role="tabpanel" aria-labelledby="tab-plan">
   <section class="plan" aria-labelledby="plan-title">
     <h3 id="plan-title">Tâche planifiée</h3>
     <p class="next" id="next-run">Tous les jours à 8 h 17 (heure de Paris)</p>
@@ -339,10 +347,13 @@
       <li>Construire le fil de l’app, chiffrer les coûts, publier sur ithacapp.com <span class="muted">· gratuit</span></li>
     </ol>
   </section>
+  </div>
+  <div id="panel-costs" role="tabpanel" aria-labelledby="tab-costs" hidden>
   <form id="unlock"><p class="hint">Fenêtre privée et chiffrée : les coûts Groq et les pistes pas encore vérifiées. Entre le mot de passe pour l’ouvrir.</p>
     <input id="pw" type="password" autocomplete="current-password" placeholder="Mot de passe" aria-label="Mot de passe">
     <button class="open" type="submit">Ouvrir</button><p class="bad" id="bad" hidden>Mot de passe incorrect.</p></form>
   <div id="costs" hidden></div>
+  </div>
 </dialog>
 <script>
   (() => {
@@ -406,7 +417,14 @@
       const mins = Math.round((next - now) / 60000), h = Math.floor(mins / 60), m = mins % 60;
       $('next-run').textContent = `Tous les jours à ${next.toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit', timeZone:'Europe/Paris' })} (heure de Paris) · prochain passage dans ${h ? h + ' h ' : ''}${m} min`;
     })();
-    $('open-costs').addEventListener('click', () => { dialog.showModal(); if (!$('unlock').hidden) $('pw').focus(); });
+    const pick = costs => {
+      $('tab-plan').setAttribute('aria-selected', String(!costs)); $('tab-costs').setAttribute('aria-selected', String(costs));
+      $('panel-plan').hidden = costs; $('panel-costs').hidden = !costs;
+      if (costs && !$('unlock').hidden) $('pw').focus();
+    };
+    $('tab-plan').addEventListener('click', () => pick(false));
+    $('tab-costs').addEventListener('click', () => pick(true));
+    $('open-costs').addEventListener('click', () => { pick(false); dialog.showModal(); });
     $('close-costs').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
     $('unlock').addEventListener('submit', async e => {
