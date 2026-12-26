@@ -1,0 +1,14 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.ithac.simy",
+      "sha256_cert_fingerprints": [
+        "70:1C:F4:DD:D6:C8:F8:66:4E:F0:4D:DB:3C:BD:46:8E:46:BA:FE:3A:64:BE:12:09:D0:56:9C:15:BA:BC:10:7C",
+        "10:79:D8:B5:A8:A3:06:64:33:24:1C:50:16:51:2A:E8:25:59:0B:3C:C4:DF:F3:A4:54:27:5D:89:ED:0D:63:9F",
+        "4B:88:12:3E:57:C7:A4:01:E6:8D:03:19:68:14:16:2B:8A:3E:C0:F8:4F:08:6F:AE:03:AA:99:41:B9:2D:95:02"
+      ]
+    }
+  }
+]
